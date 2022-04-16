@@ -1,0 +1,1309 @@
+/home/bardh/anaconda3/envs/ppuda/bin/python /home/bardh/Research/ppuda/experiments/train_ghn.py --name ghn1
+
+Environment:
+WARNING: pytorch >= 1.9 is strongly recommended for this repo!
+git commit          : 22783ac
+hostname            : bardh
+torch               : 1.11.0
+cuda available      : False
+cudnn enabled       : True
+cuda version        : 11.3
+start time          : 20220322-185741
+
+Script Arguments (train_ghn mode):
+amp                 : False
+batch_size          : 64
+ckpt                : None
+data_dir            : ../data
+dataset             : cifar10
+debug               : 1
+decoder             : conv
+device              : cpu
+epochs              : 300
+gamma               : 0.1
+grad_clip           : 5
+hid                 : 32
+hypernet            : gatedgnn
+ln                  : False
+log_interval        : 100
+lr                  : 0.001
+lr_steps            : [200, 250]
+max_shape           : (64, 64, 11, 11)
+meta_batch_size     : 1
+multigpu            : False
+name                : ghn1
+num_nets            : 1000000
+num_workers         : 0
+save_dir            : ../checkpoints
+seed                : 1111
+split               : train
+test_batch_size     : 64
+virtual_edges       : 1
+wd                  : 1e-05
+weight_norm         : False
+
+
+Experiment dir: ../checkpoints/ghn1-22783ac-1111
+
+Files already downloaded and verified
+Files already downloaded and verified
+loaded CIFAR10: 10 classes, 45000 train samples (checksum=120.709), 5000 val samples (checksum=120.698)
+
+loading TRAIN nets...
+loaded 1000000/1000000 nets with 21-827 nodes (mean±std: 187.2±91.6)
+
+Starting training GHN with 1620668 parameters!
+
+epoch=001/300, lr=1.000000e-03
+/home/bardh/anaconda3/envs/ppuda/lib/python3.9/site-packages/torch/autocast_mode.py:162: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn('User provided device_type of \'cuda\', but CUDA is not available. Disabling')
+[W NNPACK.cpp:51] Could not initialize NNPACK! Reason: Unsupported hardware.
+batch=0100/0704 	 loss=2803.21	top1=10.08	top5=49.78 	 1.00 sec/batch (10.0 min left)
+batch=0200/0704 	 loss=1402.99	top1=10.16	top5=49.97 	 0.90 sec/batch (7.5 min left)
+batch=0300/0704 	 loss=936.10	top1=10.20	top5=50.36 	 0.92 sec/batch (6.2 min left)
+batch=0400/0704 	 loss=704.42	top1=10.30	top5=50.64 	 0.95 sec/batch (4.8 min left)
+batch=0500/0704 	 loss=564.00	top1=10.32	top5=50.49 	 0.98 sec/batch (3.3 min left)
+batch=0600/0704 	 loss=470.47	top1=10.18	top5=50.28 	 1.05 sec/batch (1.8 min left)
+batch=0700/0704 	 loss=403.59	top1=10.06	top5=50.26 	 1.05 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=401.88	top1=10.06	top5=50.26 	 1.05 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=401.81	top1=10.06	top5=50.26 	 1.05 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+704 unique architectures seen
+
+epoch=002/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.29	top1=11.23	top5=53.28 	 1.06 sec/batch (10.7 min left)
+batch=0200/0704 	 loss=2.39	top1=12.66	top5=56.02 	 0.97 sec/batch (8.2 min left)
+batch=0300/0704 	 loss=3.40	top1=13.88	top5=59.84 	 1.01 sec/batch (6.8 min left)
+batch=0400/0704 	 loss=3.10	top1=14.61	top5=62.29 	 1.00 sec/batch (5.0 min left)
+batch=0500/0704 	 loss=2.94	top1=15.20	top5=63.86 	 0.99 sec/batch (3.4 min left)
+batch=0600/0704 	 loss=4.56	top1=15.66	top5=65.25 	 1.00 sec/batch (1.7 min left)
+batch=0700/0704 	 loss=4.24	top1=16.06	top5=66.27 	 0.99 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=4.23	top1=16.07	top5=66.28 	 0.99 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=4.23	top1=16.07	top5=66.28 	 0.99 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+1408 unique architectures seen
+
+epoch=003/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.12	top1=18.84	top5=74.12 	 0.94 sec/batch (9.4 min left)
+batch=0200/0704 	 loss=2.12	top1=18.91	top5=74.68 	 0.95 sec/batch (8.0 min left)
+batch=0300/0704 	 loss=4.29	top1=19.05	top5=74.74 	 0.95 sec/batch (6.4 min left)
+batch=0400/0704 	 loss=3.76	top1=18.72	top5=74.72 	 0.96 sec/batch (4.9 min left)
+batch=0500/0704 	 loss=3.44	top1=18.86	top5=74.96 	 0.96 sec/batch (3.2 min left)
+batch=0600/0704 	 loss=3.22	top1=18.92	top5=75.13 	 0.95 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=3.06	top1=18.92	top5=75.31 	 0.96 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=3.05	top1=18.91	top5=75.32 	 0.96 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=3.05	top1=18.91	top5=75.32 	 0.96 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+2112 unique architectures seen
+
+epoch=004/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.11	top1=18.62	top5=76.19 	 0.89 sec/batch (8.9 min left)
+batch=0200/0704 	 loss=2.72	top1=19.17	top5=76.49 	 0.90 sec/batch (7.5 min left)
+batch=0300/0704 	 loss=7.00	top1=19.46	top5=76.91 	 0.92 sec/batch (6.2 min left)
+batch=0400/0704 	 loss=6.04	top1=19.34	top5=76.95 	 0.93 sec/batch (4.7 min left)
+batch=0500/0704 	 loss=5.43	top1=19.48	top5=77.16 	 0.95 sec/batch (3.2 min left)
+batch=0600/0704 	 loss=4.95	top1=19.51	top5=77.12 	 38.58 sec/batch (66.9 min left)
+batch=0700/0704 	 loss=4.54	top1=19.33	top5=77.16 	 33.24 sec/batch (2.2 min left)
+batch=0703/0704 	 loss=4.53	top1=19.32	top5=77.15 	 33.10 sec/batch (0.6 min left)
+batch=0704/0704 	 loss=4.53	top1=19.33	top5=77.16 	 33.05 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+2816 unique architectures seen
+
+epoch=005/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.07	top1=19.55	top5=77.11 	 1.23 sec/batch (12.4 min left)
+batch=0200/0704 	 loss=2.04	top1=19.91	top5=78.19 	 1.14 sec/batch (9.5 min left)
+batch=0300/0704 	 loss=7.12	top1=19.84	top5=77.87 	 1.04 sec/batch (7.0 min left)
+batch=0400/0704 	 loss=5.86	top1=19.82	top5=77.71 	 1.01 sec/batch (5.1 min left)
+batch=0500/0704 	 loss=5.09	top1=20.02	top5=78.03 	 1.01 sec/batch (3.4 min left)
+batch=0600/0704 	 loss=4.61	top1=20.06	top5=77.99 	 0.99 sec/batch (1.7 min left)
+batch=0700/0704 	 loss=4.31	top1=19.93	top5=77.90 	 0.98 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=4.30	top1=19.91	top5=77.86 	 0.98 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=4.30	top1=19.91	top5=77.86 	 0.98 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+3520 unique architectures seen
+
+epoch=006/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.08	top1=19.91	top5=77.19 	 1.03 sec/batch (10.4 min left)
+batch=0200/0704 	 loss=2.09	top1=19.88	top5=78.34 	 0.94 sec/batch (7.9 min left)
+batch=0300/0704 	 loss=2.07	top1=19.71	top5=78.71 	 0.95 sec/batch (6.4 min left)
+batch=0400/0704 	 loss=2.06	top1=20.02	top5=78.73 	 0.97 sec/batch (4.9 min left)
+batch=0500/0704 	 loss=2.06	top1=20.18	top5=78.83 	 0.97 sec/batch (3.3 min left)
+batch=0600/0704 	 loss=2.06	top1=20.20	top5=78.78 	 0.97 sec/batch (1.7 min left)
+batch=0700/0704 	 loss=2.05	top1=20.18	top5=78.90 	 0.96 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.05	top1=20.19	top5=78.92 	 0.96 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.05	top1=20.19	top5=78.92 	 0.96 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+4224 unique architectures seen
+
+epoch=007/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.05	top1=21.45	top5=80.33 	 0.88 sec/batch (8.9 min left)
+batch=0200/0704 	 loss=2.10	top1=20.88	top5=79.90 	 0.96 sec/batch (8.0 min left)
+batch=0300/0704 	 loss=2.17	top1=20.80	top5=79.85 	 0.95 sec/batch (6.4 min left)
+batch=0400/0704 	 loss=2.38	top1=20.85	top5=79.60 	 0.95 sec/batch (4.8 min left)
+batch=0500/0704 	 loss=2.67	top1=20.90	top5=79.43 	 0.95 sec/batch (3.2 min left)
+batch=0600/0704 	 loss=2.73	top1=21.03	top5=79.45 	 0.94 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=2.65	top1=21.07	top5=79.77 	 0.95 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.64	top1=21.06	top5=79.77 	 0.95 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.64	top1=21.06	top5=79.77 	 0.95 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+4928 unique architectures seen
+
+epoch=008/300, lr=1.000000e-03
+batch=0100/0704 	 loss=4.42	top1=21.48	top5=79.39 	 0.95 sec/batch (9.6 min left)
+batch=0200/0704 	 loss=3.22	top1=21.48	top5=79.23 	 0.90 sec/batch (7.6 min left)
+batch=0300/0704 	 loss=2.83	top1=21.38	top5=79.40 	 0.94 sec/batch (6.3 min left)
+batch=0400/0704 	 loss=3.06	top1=21.77	top5=79.45 	 0.94 sec/batch (4.8 min left)
+batch=0500/0704 	 loss=3.23	top1=21.86	top5=79.81 	 0.95 sec/batch (3.2 min left)
+batch=0600/0704 	 loss=3.02	top1=21.85	top5=80.05 	 0.96 sec/batch (1.7 min left)
+batch=0700/0704 	 loss=2.89	top1=21.82	top5=80.05 	 0.95 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.89	top1=21.82	top5=80.05 	 0.95 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.89	top1=21.82	top5=80.04 	 0.95 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+5632 unique architectures seen
+
+epoch=009/300, lr=1.000000e-03
+batch=0100/0704 	 loss=3770.85	top1=20.80	top5=80.72 	 1.14 sec/batch (11.4 min left)
+batch=0200/0704 	 loss=1887.01	top1=21.52	top5=80.84 	 1.07 sec/batch (9.0 min left)
+batch=0300/0704 	 loss=1258.67	top1=21.48	top5=80.97 	 1.02 sec/batch (6.9 min left)
+batch=0400/0704 	 loss=946.72	top1=21.95	top5=81.09 	 1.02 sec/batch (5.2 min left)
+batch=0500/0704 	 loss=759.01	top1=22.05	top5=80.89 	 1.04 sec/batch (3.5 min left)
+batch=0600/0704 	 loss=632.86	top1=22.30	top5=80.96 	 1.03 sec/batch (1.8 min left)
+batch=0700/0704 	 loss=542.73	top1=22.42	top5=81.08 	 1.04 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=540.43	top1=22.41	top5=81.09 	 1.04 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=540.33	top1=22.41	top5=81.08 	 1.04 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+6336 unique architectures seen
+
+epoch=010/300, lr=1.000000e-03
+batch=0100/0704 	 loss=7.92	top1=23.53	top5=81.53 	 1.05 sec/batch (10.5 min left)
+batch=0200/0704 	 loss=5.03	top1=22.96	top5=81.38 	 0.99 sec/batch (8.3 min left)
+batch=0300/0704 	 loss=4.01	top1=22.84	top5=81.63 	 1.04 sec/batch (7.0 min left)
+batch=0400/0704 	 loss=4.50	top1=22.80	top5=81.57 	 1.05 sec/batch (5.3 min left)
+batch=0500/0704 	 loss=4.16	top1=22.54	top5=80.93 	 1.03 sec/batch (3.5 min left)
+batch=0600/0704 	 loss=3.79	top1=22.80	top5=81.04 	 1.21 sec/batch (2.1 min left)
+batch=0700/0704 	 loss=3.58	top1=22.86	top5=81.07 	 1.18 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=3.57	top1=22.86	top5=81.09 	 1.18 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=3.57	top1=22.86	top5=81.08 	 1.17 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+7040 unique architectures seen
+
+epoch=011/300, lr=1.000000e-03
+batch=0100/0704 	 loss=4.69	top1=23.84	top5=81.30 	 0.99 sec/batch (9.9 min left)
+batch=0200/0704 	 loss=5.06	top1=23.64	top5=81.36 	 1.01 sec/batch (8.5 min left)
+batch=0300/0704 	 loss=4.02	top1=23.56	top5=81.93 	 1.00 sec/batch (6.7 min left)
+batch=0400/0704 	 loss=3.55	top1=23.55	top5=81.93 	 1.00 sec/batch (5.1 min left)
+batch=0500/0704 	 loss=4.19	top1=23.36	top5=81.83 	 0.97 sec/batch (3.3 min left)
+batch=0600/0704 	 loss=3.81	top1=23.64	top5=81.87 	 0.99 sec/batch (1.7 min left)
+batch=0700/0704 	 loss=3.59	top1=23.64	top5=82.03 	 0.99 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=3.58	top1=23.63	top5=82.01 	 0.99 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=3.58	top1=23.63	top5=82.01 	 0.99 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+7744 unique architectures seen
+
+epoch=012/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.07	top1=21.61	top5=81.88 	 0.97 sec/batch (9.7 min left)
+batch=0200/0704 	 loss=2.06	top1=22.70	top5=82.13 	 1.02 sec/batch (8.6 min left)
+batch=0300/0704 	 loss=2.21	top1=23.30	top5=82.38 	 1.02 sec/batch (6.9 min left)
+batch=0400/0704 	 loss=2.13	top1=23.62	top5=82.78 	 1.03 sec/batch (5.2 min left)
+batch=0500/0704 	 loss=2.09	top1=23.71	top5=82.83 	 1.02 sec/batch (3.5 min left)
+batch=0600/0704 	 loss=4.83	top1=23.47	top5=82.27 	 5.28 sec/batch (9.2 min left)
+batch=0700/0704 	 loss=4.42	top1=23.50	top5=82.36 	 4.70 sec/batch (0.3 min left)
+batch=0703/0704 	 loss=4.41	top1=23.50	top5=82.36 	 4.69 sec/batch (0.1 min left)
+batch=0704/0704 	 loss=4.41	top1=23.50	top5=82.36 	 4.68 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+8448 unique architectures seen
+
+epoch=013/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.91	top1=24.62	top5=82.86 	 1.11 sec/batch (11.2 min left)
+batch=0200/0704 	 loss=1.91	top1=24.44	top5=83.23 	 8.90 sec/batch (74.8 min left)
+batch=0300/0704 	 loss=1.92	top1=24.16	top5=82.82 	 6.39 sec/batch (43.0 min left)
+batch=0400/0704 	 loss=1.99	top1=24.12	top5=82.51 	 5.12 sec/batch (25.9 min left)
+batch=0500/0704 	 loss=2.05	top1=24.07	top5=82.23 	 4.34 sec/batch (14.8 min left)
+batch=0600/0704 	 loss=2.06	top1=24.19	top5=82.31 	 3.79 sec/batch (6.6 min left)
+batch=0700/0704 	 loss=3.57	top1=24.41	top5=82.41 	 3.41 sec/batch (0.2 min left)
+batch=0703/0704 	 loss=3.56	top1=24.40	top5=82.42 	 3.40 sec/batch (0.1 min left)
+batch=0704/0704 	 loss=3.56	top1=24.40	top5=82.42 	 3.40 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+9152 unique architectures seen
+
+epoch=014/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.91	top1=24.67	top5=82.23 	 0.97 sec/batch (9.8 min left)
+batch=0200/0704 	 loss=1.92	top1=24.34	top5=82.15 	 1.04 sec/batch (8.7 min left)
+batch=0300/0704 	 loss=2.40	top1=24.73	top5=82.84 	 1.06 sec/batch (7.1 min left)
+batch=0400/0704 	 loss=2.27	top1=24.87	top5=83.29 	 1.05 sec/batch (5.3 min left)
+batch=0500/0704 	 loss=2.79	top1=24.96	top5=83.36 	 1.07 sec/batch (3.7 min left)
+batch=0600/0704 	 loss=2.68	top1=25.05	top5=83.42 	 1.07 sec/batch (1.9 min left)
+batch=0700/0704 	 loss=3.16	top1=25.05	top5=83.27 	 1.07 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=3.16	top1=25.04	top5=83.27 	 1.07 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=3.16	top1=25.04	top5=83.27 	 1.07 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+9856 unique architectures seen
+
+epoch=015/300, lr=1.000000e-03
+batch=0100/0704 	 loss=6.26	top1=25.44	top5=83.56 	 1.10 sec/batch (11.0 min left)
+batch=0200/0704 	 loss=4.32	top1=25.01	top5=83.30 	 0.99 sec/batch (8.3 min left)
+batch=0300/0704 	 loss=3.51	top1=25.08	top5=83.11 	 0.97 sec/batch (6.6 min left)
+batch=0400/0704 	 loss=6.25	top1=25.21	top5=83.18 	 0.98 sec/batch (5.0 min left)
+batch=0500/0704 	 loss=5.38	top1=25.38	top5=83.22 	 0.97 sec/batch (3.3 min left)
+batch=0600/0704 	 loss=5.15	top1=25.54	top5=83.22 	 0.98 sec/batch (1.7 min left)
+batch=0700/0704 	 loss=4.69	top1=25.61	top5=83.22 	 0.99 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=4.67	top1=25.60	top5=83.22 	 0.99 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=4.67	top1=25.60	top5=83.22 	 0.99 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+704 unique architectures seen
+
+epoch=016/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.86	top1=26.73	top5=84.42 	 1.01 sec/batch (10.2 min left)
+batch=0200/0704 	 loss=3.72	top1=26.09	top5=83.77 	 0.94 sec/batch (7.9 min left)
+batch=0300/0704 	 loss=5.04	top1=26.39	top5=83.98 	 0.96 sec/batch (6.5 min left)
+batch=0400/0704 	 loss=4.25	top1=26.35	top5=84.06 	 0.94 sec/batch (4.8 min left)
+batch=0500/0704 	 loss=3.78	top1=26.47	top5=83.97 	 0.93 sec/batch (3.2 min left)
+batch=0600/0704 	 loss=5.44	top1=26.82	top5=84.03 	 0.94 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=5.57	top1=26.83	top5=83.91 	 0.93 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=5.56	top1=26.84	top5=83.89 	 0.93 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=5.56	top1=26.83	top5=83.89 	 0.93 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+1408 unique architectures seen
+
+epoch=017/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.83	top1=29.20	top5=85.39 	 0.88 sec/batch (8.9 min left)
+batch=0200/0704 	 loss=1.82	top1=28.80	top5=85.60 	 0.90 sec/batch (7.6 min left)
+batch=0300/0704 	 loss=3.33	top1=28.74	top5=85.43 	 0.90 sec/batch (6.1 min left)
+batch=0400/0704 	 loss=2.97	top1=28.58	top5=85.28 	 0.91 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=2.78	top1=28.57	top5=85.18 	 0.90 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=2.62	top1=28.59	top5=84.97 	 0.93 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=2.51	top1=28.81	top5=85.14 	 0.94 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.50	top1=28.80	top5=85.16 	 0.94 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.50	top1=28.80	top5=85.16 	 0.94 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+2112 unique architectures seen
+
+epoch=018/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.84	top1=29.33	top5=83.94 	 0.84 sec/batch (8.5 min left)
+batch=0200/0704 	 loss=2.13	top1=29.56	top5=85.09 	 0.86 sec/batch (7.2 min left)
+batch=0300/0704 	 loss=4.47	top1=30.09	top5=85.27 	 0.88 sec/batch (5.9 min left)
+batch=0400/0704 	 loss=4.25	top1=29.85	top5=85.30 	 0.89 sec/batch (4.5 min left)
+batch=0500/0704 	 loss=4.28	top1=29.99	top5=85.60 	 0.91 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=3.91	top1=30.07	top5=85.69 	 0.91 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=3.62	top1=30.02	top5=85.63 	 0.92 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=3.61	top1=30.01	top5=85.62 	 0.93 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=3.61	top1=30.02	top5=85.62 	 0.92 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+2816 unique architectures seen
+
+epoch=019/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.80	top1=29.72	top5=85.77 	 0.95 sec/batch (9.6 min left)
+batch=0200/0704 	 loss=1.78	top1=30.84	top5=86.40 	 0.96 sec/batch (8.1 min left)
+batch=0300/0704 	 loss=10.85	top1=30.96	top5=86.27 	 0.92 sec/batch (6.2 min left)
+batch=0400/0704 	 loss=8.58	top1=31.36	top5=86.48 	 0.91 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=7.26	top1=31.48	top5=86.58 	 0.92 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=6.35	top1=31.46	top5=86.52 	 0.92 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=5.72	top1=31.39	top5=86.43 	 0.91 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=5.70	top1=31.36	top5=86.39 	 0.91 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=5.70	top1=31.36	top5=86.39 	 0.91 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+3520 unique architectures seen
+
+epoch=020/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.84	top1=31.30	top5=84.78 	 0.88 sec/batch (8.8 min left)
+batch=0200/0704 	 loss=2.14	top1=31.28	top5=85.60 	 0.85 sec/batch (7.2 min left)
+batch=0300/0704 	 loss=2.02	top1=31.18	top5=85.85 	 0.87 sec/batch (5.8 min left)
+batch=0400/0704 	 loss=1.97	top1=31.08	top5=86.03 	 0.89 sec/batch (4.5 min left)
+batch=0500/0704 	 loss=1.92	top1=31.38	top5=86.19 	 0.90 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=1.89	top1=31.59	top5=86.38 	 0.90 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=1.87	top1=31.85	top5=86.54 	 0.90 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=1.87	top1=31.86	top5=86.55 	 0.90 sec/batch (0.0 min left)
+
+batch=0704/0704 	 loss=1.87	top1=31.86	top5=86.55 	 0.90 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+4224 unique architectures seen
+
+epoch=021/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.81	top1=34.16	top5=86.97 	 0.85 sec/batch (8.6 min left)
+batch=0200/0704 	 loss=1.83	top1=33.12	top5=86.73 	 0.92 sec/batch (7.7 min left)
+batch=0300/0704 	 loss=1.89	top1=32.74	top5=86.53 	 0.90 sec/batch (6.1 min left)
+batch=0400/0704 	 loss=1.96	top1=32.54	top5=86.20 	 0.90 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=10.48	top1=32.52	top5=86.13 	 0.91 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=9.31	top1=32.43	top5=86.23 	 0.90 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=8.28	top1=32.52	top5=86.54 	 0.91 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=8.25	top1=32.51	top5=86.54 	 0.91 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=8.25	top1=32.51	top5=86.54 	 0.91 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+4928 unique architectures seen
+
+epoch=022/300, lr=1.000000e-03
+batch=0100/0704 	 loss=5.16	top1=32.25	top5=86.42 	 0.90 sec/batch (9.1 min left)
+batch=0200/0704 	 loss=3.47	top1=32.18	top5=86.34 	 0.87 sec/batch (7.3 min left)
+batch=0300/0704 	 loss=2.92	top1=32.04	top5=86.55 	 0.91 sec/batch (6.1 min left)
+batch=0400/0704 	 loss=2.75	top1=32.23	top5=86.61 	 0.91 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=2.87	top1=32.59	top5=86.90 	 0.92 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=2.68	top1=32.76	top5=86.97 	 0.92 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=2.63	top1=32.81	top5=86.91 	 0.90 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.62	top1=32.81	top5=86.90 	 0.90 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.62	top1=32.80	top5=86.90 	 0.90 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+5632 unique architectures seen
+
+epoch=023/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.85	top1=32.61	top5=87.42 	 0.95 sec/batch (9.6 min left)
+batch=0200/0704 	 loss=2.32	top1=32.90	top5=87.66 	 0.91 sec/batch (7.6 min left)
+batch=0300/0704 	 loss=2.13	top1=32.80	top5=87.45 	 0.88 sec/batch (5.9 min left)
+batch=0400/0704 	 loss=4.04	top1=32.81	top5=87.23 	 0.88 sec/batch (4.4 min left)
+batch=0500/0704 	 loss=4.07	top1=32.86	top5=87.21 	 0.90 sec/batch (3.0 min left)
+batch=0600/0704 	 loss=3.72	top1=33.02	top5=87.17 	 0.88 sec/batch (1.5 min left)
+batch=0700/0704 	 loss=3.43	top1=33.07	top5=87.28 	 0.89 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=3.43	top1=33.07	top5=87.29 	 0.89 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=3.43	top1=33.07	top5=87.29 	 0.89 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+6336 unique architectures seen
+
+epoch=024/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.88	top1=33.97	top5=87.17 	 0.84 sec/batch (8.4 min left)
+batch=0200/0704 	 loss=2.36	top1=33.09	top5=86.38 	 0.81 sec/batch (6.8 min left)
+batch=0300/0704 	 loss=2.15	top1=33.45	top5=86.84 	 0.86 sec/batch (5.8 min left)
+batch=0400/0704 	 loss=2.53	top1=33.48	top5=86.83 	 0.89 sec/batch (4.5 min left)
+batch=0500/0704 	 loss=2.66	top1=33.13	top5=86.38 	 0.88 sec/batch (3.0 min left)
+batch=0600/0704 	 loss=2.51	top1=33.15	top5=86.57 	 0.91 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=2.42	top1=33.38	top5=86.63 	 0.91 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.42	top1=33.40	top5=86.65 	 0.90 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.42	top1=33.40	top5=86.65 	 0.90 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+7040 unique architectures seen
+
+epoch=025/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.93	top1=34.16	top5=86.95 	 0.89 sec/batch (8.9 min left)
+batch=0200/0704 	 loss=2.16	top1=33.04	top5=86.81 	 0.93 sec/batch (7.8 min left)
+batch=0300/0704 	 loss=2.02	top1=32.72	top5=87.11 	 0.92 sec/batch (6.2 min left)
+batch=0400/0704 	 loss=1.97	top1=32.74	top5=87.16 	 0.92 sec/batch (4.7 min left)
+batch=0500/0704 	 loss=3.09	top1=32.90	top5=87.24 	 0.92 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=2.86	top1=33.27	top5=87.19 	 0.93 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=2.74	top1=33.36	top5=87.32 	 0.93 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.74	top1=33.35	top5=87.30 	 0.93 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.74	top1=33.35	top5=87.30 	 0.93 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+7744 unique architectures seen
+
+epoch=026/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.82	top1=32.53	top5=87.14 	 0.88 sec/batch (8.9 min left)
+batch=0200/0704 	 loss=1.80	top1=33.87	top5=87.58 	 0.94 sec/batch (7.9 min left)
+batch=0300/0704 	 loss=2.06	top1=34.31	top5=87.64 	 0.93 sec/batch (6.3 min left)
+batch=0400/0704 	 loss=1.96	top1=34.62	top5=87.93 	 0.94 sec/batch (4.8 min left)
+batch=0500/0704 	 loss=1.91	top1=34.85	top5=88.03 	 0.93 sec/batch (3.2 min left)
+batch=0600/0704 	 loss=2.03	top1=34.48	top5=87.46 	 0.93 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=2.01	top1=34.43	top5=87.44 	 0.93 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.01	top1=34.43	top5=87.46 	 0.93 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.01	top1=34.43	top5=87.46 	 0.93 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+8448 unique architectures seen
+
+epoch=027/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.77	top1=34.38	top5=88.30 	 0.80 sec/batch (8.1 min left)
+batch=0200/0704 	 loss=1.73	top1=35.17	top5=88.34 	 0.85 sec/batch (7.2 min left)
+batch=0300/0704 	 loss=1.73	top1=34.94	top5=87.98 	 0.89 sec/batch (6.0 min left)
+batch=0400/0704 	 loss=1.89	top1=34.75	top5=87.57 	 0.91 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=1.90	top1=34.66	top5=87.58 	 0.91 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=2.21	top1=34.62	top5=87.52 	 0.91 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=2.86	top1=34.74	top5=87.58 	 0.92 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.85	top1=34.71	top5=87.58 	 0.92 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.85	top1=34.71	top5=87.58 	 0.92 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+9152 unique architectures seen
+
+epoch=028/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.70	top1=35.47	top5=88.12 	 0.85 sec/batch (8.6 min left)
+batch=0200/0704 	 loss=1.69	top1=35.07	top5=87.91 	 0.90 sec/batch (7.5 min left)
+batch=0300/0704 	 loss=2.29	top1=35.24	top5=88.06 	 0.90 sec/batch (6.0 min left)
+batch=0400/0704 	 loss=2.14	top1=35.34	top5=88.27 	 0.92 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=18.78	top1=35.54	top5=88.44 	 0.92 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=15.93	top1=35.71	top5=88.47 	 0.91 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=14.69	top1=35.71	top5=88.32 	 0.91 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=14.63	top1=35.71	top5=88.32 	 0.91 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=14.63	top1=35.72	top5=88.32 	 0.91 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+9856 unique architectures seen
+
+epoch=029/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.39	top1=35.28	top5=89.23 	 0.86 sec/batch (8.6 min left)
+batch=0200/0704 	 loss=2.78	top1=35.52	top5=88.73 	 0.87 sec/batch (7.3 min left)
+batch=0300/0704 	 loss=2.41	top1=35.85	top5=88.97 	 0.89 sec/batch (6.0 min left)
+batch=0400/0704 	 loss=4.47	top1=35.99	top5=89.14 	 0.91 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=3.95	top1=35.83	top5=88.98 	 0.90 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=3.57	top1=36.10	top5=88.89 	 0.91 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=3.30	top1=36.14	top5=89.08 	 0.91 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=3.30	top1=36.13	top5=89.08 	 0.91 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=3.30	top1=36.13	top5=89.08 	 0.91 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+10560 unique architectures seen
+
+epoch=030/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.82	top1=36.66	top5=88.97 	 0.83 sec/batch (8.3 min left)
+batch=0200/0704 	 loss=593787.85	top1=36.76	top5=89.00 	 0.87 sec/batch (7.3 min left)
+batch=0300/0704 	 loss=395859.21	top1=36.09	top5=88.40 	 0.90 sec/batch (6.0 min left)
+batch=0400/0704 	 loss=296894.84	top1=35.88	top5=88.45 	 0.90 sec/batch (4.5 min left)
+batch=0500/0704 	 loss=237516.26	top1=35.93	top5=88.40 	 0.90 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=197930.51	top1=36.02	top5=88.41 	 0.90 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=169655.10	top1=35.78	top5=88.26 	 0.91 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=168931.11	top1=35.76	top5=88.26 	 0.91 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=168901.08	top1=35.76	top5=88.26 	 0.91 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+11264 unique architectures seen
+
+epoch=031/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.92	top1=35.45	top5=87.80 	 0.91 sec/batch (9.2 min left)
+batch=0200/0704 	 loss=1.78	top1=36.12	top5=88.58 	 0.90 sec/batch (7.6 min left)
+batch=0300/0704 	 loss=1.78	top1=35.91	top5=88.17 	 0.91 sec/batch (6.1 min left)
+batch=0400/0704 	 loss=1.95	top1=35.79	top5=87.94 	 0.90 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=2.10	top1=35.87	top5=87.87 	 0.91 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=2.58	top1=35.94	top5=87.87 	 0.91 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=2.48	top1=36.12	top5=87.94 	 0.92 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.48	top1=36.14	top5=87.95 	 0.92 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.48	top1=36.14	top5=87.95 	 0.91 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+11968 unique architectures seen
+
+epoch=032/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.96	top1=33.89	top5=87.05 	 0.85 sec/batch (8.6 min left)
+batch=0200/0704 	 loss=1.81	top1=34.89	top5=87.40 	 0.83 sec/batch (7.0 min left)
+batch=0300/0704 	 loss=1.79	top1=35.03	top5=87.74 	 0.90 sec/batch (6.1 min left)
+batch=0400/0704 	 loss=1.76	top1=35.22	top5=87.82 	 0.90 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=1.73	top1=35.66	top5=88.19 	 0.90 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=1.75	top1=35.99	top5=88.31 	 0.90 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=2.05	top1=36.05	top5=88.40 	 0.90 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.05	top1=36.07	top5=88.39 	 0.89 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.05	top1=36.07	top5=88.39 	 0.89 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+12672 unique architectures seen
+
+epoch=033/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.65	top1=37.23	top5=88.66 	 0.90 sec/batch (9.0 min left)
+batch=0200/0704 	 loss=15.72	top1=36.73	top5=88.74 	 0.91 sec/batch (7.7 min left)
+batch=0300/0704 	 loss=11.12	top1=36.78	top5=88.74 	 0.90 sec/batch (6.1 min left)
+batch=0400/0704 	 loss=8.75	top1=36.62	top5=88.64 	 0.88 sec/batch (4.5 min left)
+batch=0500/0704 	 loss=7.36	top1=36.54	top5=88.52 	 0.87 sec/batch (2.9 min left)
+batch=0600/0704 	 loss=6.41	top1=36.46	top5=88.46 	 0.88 sec/batch (1.5 min left)
+batch=0700/0704 	 loss=5.74	top1=36.43	top5=88.49 	 0.89 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=5.72	top1=36.43	top5=88.51 	 0.89 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=5.72	top1=36.43	top5=88.51 	 0.89 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+13376 unique architectures seen
+
+epoch=034/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.98	top1=36.67	top5=89.12 	 0.94 sec/batch (9.5 min left)
+batch=0200/0704 	 loss=2.30	top1=37.30	top5=89.63 	 0.98 sec/batch (8.2 min left)
+batch=0300/0704 	 loss=2.14	top1=36.94	top5=89.19 	 0.94 sec/batch (6.3 min left)
+batch=0400/0704 	 loss=2.02	top1=37.11	top5=89.24 	 0.91 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=2.00	top1=37.20	top5=89.29 	 0.90 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=1.99	top1=37.13	top5=89.06 	 0.90 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=2.04	top1=37.07	top5=88.71 	 0.89 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.04	top1=37.08	top5=88.72 	 0.89 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.04	top1=37.08	top5=88.72 	 0.89 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+14080 unique architectures seen
+
+epoch=035/300, lr=1.000000e-03
+batch=0100/0704 	 loss=6.86	top1=36.34	top5=86.86 	 0.85 sec/batch (8.6 min left)
+batch=0200/0704 	 loss=4.47	top1=36.80	top5=87.84 	 0.85 sec/batch (7.1 min left)
+batch=0300/0704 	 loss=3.57	top1=36.85	top5=87.83 	 0.92 sec/batch (6.2 min left)
+batch=0400/0704 	 loss=3.08	top1=37.27	top5=88.32 	 0.89 sec/batch (4.5 min left)
+batch=0500/0704 	 loss=2.98	top1=37.10	top5=88.29 	 0.92 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=2.84	top1=37.17	top5=88.21 	 0.92 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=2.72	top1=37.28	top5=88.42 	 0.92 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=2.71	top1=37.29	top5=88.42 	 0.92 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=2.71	top1=37.30	top5=88.42 	 0.92 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+14784 unique architectures seen
+
+epoch=036/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.63	top1=38.33	top5=90.00 	 0.96 sec/batch (9.6 min left)
+batch=0200/0704 	 loss=1.80	top1=37.24	top5=89.13 	 0.95 sec/batch (8.0 min left)
+batch=0300/0704 	 loss=1.74	top1=37.68	top5=89.13 	 0.90 sec/batch (6.1 min left)
+batch=0400/0704 	 loss=1.71	top1=37.95	top5=89.43 	 0.90 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=1.70	top1=37.79	top5=89.09 	 0.89 sec/batch (3.0 min left)
+batch=0600/0704 	 loss=1.68	top1=38.01	top5=89.26 	 0.89 sec/batch (1.5 min left)
+batch=0700/0704 	 loss=1.88	top1=37.90	top5=89.20 	 0.89 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=1.87	top1=37.91	top5=89.22 	 0.89 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=1.87	top1=37.91	top5=89.23 	 0.89 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+15488 unique architectures seen
+
+epoch=037/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.77	top1=35.02	top5=86.94 	 0.95 sec/batch (9.6 min left)
+batch=0200/0704 	 loss=1.71	top1=36.70	top5=87.71 	 0.99 sec/batch (8.3 min left)
+batch=0300/0704 	 loss=1.97	top1=36.77	top5=87.92 	 0.95 sec/batch (6.4 min left)
+batch=0400/0704 	 loss=1.88	top1=37.11	top5=88.51 	 0.94 sec/batch (4.8 min left)
+batch=0500/0704 	 loss=1.83	top1=37.05	top5=88.32 	 0.92 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=1.86	top1=37.21	top5=88.35 	 0.90 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=1.83	top1=37.46	top5=88.56 	 0.91 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=1.83	top1=37.47	top5=88.57 	 0.91 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=1.83	top1=37.46	top5=88.57 	 0.91 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+16192 unique architectures seen
+
+epoch=038/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.77	top1=36.23	top5=87.52 	 0.77 sec/batch (7.7 min left)
+batch=0200/0704 	 loss=1.79	top1=37.61	top5=88.69 	 0.82 sec/batch (6.9 min left)
+batch=0300/0704 	 loss=1.74	top1=37.93	top5=88.82 	 0.87 sec/batch (5.9 min left)
+batch=0400/0704 	 loss=1.71	top1=38.59	top5=89.07 	 0.87 sec/batch (4.4 min left)
+batch=0500/0704 	 loss=1.69	top1=38.76	top5=89.10 	 0.87 sec/batch (3.0 min left)
+batch=0600/0704 	 loss=1.92	top1=38.94	top5=89.34 	 0.87 sec/batch (1.5 min left)
+batch=0700/0704 	 loss=3.64	top1=38.91	top5=89.35 	 0.88 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=3.78	top1=38.91	top5=89.31 	 0.88 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=3.78	top1=38.91	top5=89.31 	 0.88 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+16896 unique architectures seen
+
+epoch=039/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.72	top1=38.58	top5=88.84 	 0.79 sec/batch (8.0 min left)
+batch=0200/0704 	 loss=1.90	top1=38.80	top5=89.40 	 0.92 sec/batch (7.8 min left)
+batch=0300/0704 	 loss=1.83	top1=39.00	top5=89.42 	 0.89 sec/batch (6.0 min left)
+batch=0400/0704 	 loss=1.98	top1=38.70	top5=88.96 	 0.90 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=1.91	top1=38.78	top5=89.04 	 0.89 sec/batch (3.0 min left)
+batch=0600/0704 	 loss=1.87	top1=38.96	top5=89.17 	 0.87 sec/batch (1.5 min left)
+batch=0700/0704 	 loss=1.89	top1=39.17	top5=89.25 	 0.87 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=1.89	top1=39.21	top5=89.26 	 0.87 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=1.89	top1=39.21	top5=89.27 	 0.87 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+17600 unique architectures seen
+
+epoch=040/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.64	top1=39.06	top5=89.25 	 0.95 sec/batch (9.6 min left)
+batch=0200/0704 	 loss=2.25	top1=38.38	top5=88.95 	 0.91 sec/batch (7.6 min left)
+batch=0300/0704 	 loss=2.04	top1=38.93	top5=89.28 	 0.91 sec/batch (6.2 min left)
+batch=0400/0704 	 loss=1.93	top1=39.25	top5=89.63 	 0.91 sec/batch (4.6 min left)
+batch=0500/0704 	 loss=69.51	top1=39.12	top5=89.19 	 0.90 sec/batch (3.1 min left)
+batch=0600/0704 	 loss=58.18	top1=39.58	top5=89.65 	 0.92 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=50.09	top1=39.76	top5=89.75 	 0.93 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=49.89	top1=39.76	top5=89.76 	 0.93 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=49.88	top1=39.76	top5=89.77 	 0.93 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+18304 unique architectures seen
+
+epoch=041/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.57	top1=41.31	top5=90.89 	 0.96 sec/batch (9.7 min left)
+batch=0200/0704 	 loss=1.63	top1=40.48	top5=89.81 	 1.00 sec/batch (8.4 min left)
+batch=0300/0704 	 loss=1.61	top1=41.03	top5=90.31 	 0.97 sec/batch (6.6 min left)
+batch=0400/0704 	 loss=2.85	top1=41.00	top5=89.95 	 0.97 sec/batch (4.9 min left)
+batch=0500/0704 	 loss=4.96	top1=41.03	top5=89.63 	 0.95 sec/batch (3.2 min left)
+batch=0600/0704 	 loss=5.41	top1=41.04	top5=89.70 	 0.95 sec/batch (1.6 min left)
+batch=0700/0704 	 loss=6.24	top1=40.93	top5=89.51 	 0.95 sec/batch (0.1 min left)
+batch=0703/0704 	 loss=6.22	top1=40.94	top5=89.51 	 0.95 sec/batch (0.0 min left)
+batch=0704/0704 	 loss=6.22	top1=40.94	top5=89.51 	 0.95 sec/batch (0.0 min left)
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+19008 unique architectures seen
+
+epoch=042/300, lr=1.000000e-03
+batch=0100/0704 	 loss=5.68	top1=39.17	top5=89.12 	 1.04 sec/batch (10.5 min left) 
+batch=0200/0704 	 loss=3.64	top1=39.79	top5=89.12 	 0.92 sec/batch (7.7 min left) 
+batch=0300/0704 	 loss=2.96	top1=39.74	top5=88.99 	 0.91 sec/batch (6.1 min left) 
+batch=0400/0704 	 loss=5.00	top1=39.86	top5=89.04 	 1.04 sec/batch (5.3 min left) 
+batch=0500/0704 	 loss=4.31	top1=40.15	top5=89.31 	 1.04 sec/batch (3.5 min left) 
+batch=0600/0704 	 loss=7.23	top1=40.27	top5=89.39 	 1.03 sec/batch (1.8 min left) 
+batch=0700/0704 	 loss=6.42	top1=40.40	top5=89.35 	 1.02 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=6.40	top1=40.43	top5=89.37 	 1.02 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=6.40	top1=40.42	top5=89.36 	 1.02 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+704 unique architectures seen
+
+epoch=043/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.56	top1=42.33	top5=90.56 	 1.01 sec/batch (10.2 min left) 
+batch=0200/0704 	 loss=1.98	top1=41.83	top5=89.99 	 0.94 sec/batch (7.9 min left) 
+batch=0300/0704 	 loss=1.84	top1=41.76	top5=90.07 	 0.96 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=1.78	top1=41.23	top5=89.94 	 0.94 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=1.74	top1=41.33	top5=90.07 	 0.94 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=3.18	top1=41.46	top5=90.12 	 0.95 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=3.24	top1=41.29	top5=90.00 	 0.95 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=3.24	top1=41.29	top5=89.95 	 0.95 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=3.24	top1=41.28	top5=89.95 	 0.95 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+1408 unique architectures seen
+
+epoch=044/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.58	top1=42.53	top5=91.30 	 0.93 sec/batch (9.3 min left) 
+batch=0200/0704 	 loss=1.57	top1=41.77	top5=90.90 	 0.94 sec/batch (7.9 min left) 
+batch=0300/0704 	 loss=5.78	top1=41.88	top5=90.67 	 0.94 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=4.73	top1=41.90	top5=90.45 	 0.95 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=4.14	top1=41.68	top5=90.24 	 0.94 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=3.72	top1=41.58	top5=90.18 	 0.94 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=3.42	top1=41.59	top5=90.17 	 0.95 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=3.41	top1=41.61	top5=90.18 	 0.95 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=3.41	top1=41.60	top5=90.18 	 0.95 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+2112 unique architectures seen
+
+epoch=045/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.59	top1=40.72	top5=89.27 	 0.88 sec/batch (8.9 min left) 
+batch=0200/0704 	 loss=1.59	top1=41.11	top5=90.05 	 0.89 sec/batch (7.5 min left) 
+batch=0300/0704 	 loss=4.07	top1=41.59	top5=90.32 	 0.92 sec/batch (6.2 min left) 
+batch=0400/0704 	 loss=3.64	top1=41.67	top5=90.43 	 0.93 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=3.24	top1=41.74	top5=90.54 	 0.94 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=3.01	top1=41.84	top5=90.42 	 0.95 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=2.92	top1=41.62	top5=90.29 	 0.95 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.91	top1=41.62	top5=90.30 	 0.95 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.91	top1=41.62	top5=90.31 	 0.95 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+2816 unique architectures seen
+
+epoch=046/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.60	top1=42.73	top5=90.09 	 0.98 sec/batch (9.9 min left) 
+batch=0200/0704 	 loss=1.56	top1=43.29	top5=90.85 	 0.99 sec/batch (8.4 min left) 
+batch=0300/0704 	 loss=22.35	top1=43.19	top5=90.82 	 0.95 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=17.15	top1=43.15	top5=90.93 	 0.94 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=14.15	top1=43.46	top5=90.87 	 0.95 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=12.05	top1=43.29	top5=90.74 	 0.95 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=10.59	top1=43.15	top5=90.64 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=10.56	top1=43.09	top5=90.58 	 0.94 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=10.56	top1=43.08	top5=90.58 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+3520 unique architectures seen
+
+epoch=047/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.62	top1=40.91	top5=88.86 	 0.93 sec/batch (9.4 min left) 
+batch=0200/0704 	 loss=1.60	top1=41.96	top5=89.40 	 0.91 sec/batch (7.6 min left) 
+batch=0300/0704 	 loss=1.58	top1=42.24	top5=89.88 	 0.92 sec/batch (6.2 min left) 
+batch=0400/0704 	 loss=1.57	top1=41.84	top5=89.90 	 0.94 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=1.56	top1=42.11	top5=90.14 	 0.95 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=1.56	top1=42.25	top5=90.27 	 0.95 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=1.55	top1=42.49	top5=90.44 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.55	top1=42.49	top5=90.44 	 0.94 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.55	top1=42.49	top5=90.45 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+4224 unique architectures seen
+
+epoch=048/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.53	top1=44.73	top5=90.97 	 0.88 sec/batch (8.8 min left) 
+batch=0200/0704 	 loss=1.64	top1=43.33	top5=90.56 	 0.96 sec/batch (8.0 min left) 
+batch=0300/0704 	 loss=1.64	top1=42.96	top5=90.26 	 0.94 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=2.70	top1=42.77	top5=89.76 	 0.94 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=38.85	top1=42.59	top5=89.66 	 0.94 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=32.84	top1=42.58	top5=89.67 	 0.93 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=28.36	top1=42.97	top5=89.93 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=28.24	top1=42.95	top5=89.93 	 0.94 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=28.24	top1=42.96	top5=89.93 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+4928 unique architectures seen
+
+epoch=049/300, lr=1.000000e-03
+batch=0100/0704 	 loss=10.18	top1=42.67	top5=89.77 	 0.93 sec/batch (9.4 min left) 
+batch=0200/0704 	 loss=5.87	top1=42.63	top5=89.85 	 0.89 sec/batch (7.5 min left) 
+batch=0300/0704 	 loss=4.46	top1=42.82	top5=89.95 	 0.93 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=3.95	top1=42.73	top5=89.85 	 0.94 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=4.15	top1=43.16	top5=90.17 	 0.95 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=3.71	top1=43.23	top5=90.27 	 0.95 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=3.44	top1=43.09	top5=90.23 	 0.93 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=3.43	top1=43.09	top5=90.25 	 0.93 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=3.43	top1=43.08	top5=90.25 	 0.93 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+5632 unique architectures seen
+
+epoch=050/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.85	top1=42.88	top5=90.42 	 0.99 sec/batch (10.0 min left) 
+batch=0200/0704 	 loss=2.22	top1=42.98	top5=90.58 	 0.95 sec/batch (8.0 min left) 
+batch=0300/0704 	 loss=2.00	top1=42.97	top5=90.39 	 0.93 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=2.25	top1=43.13	top5=90.29 	 0.93 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=2.12	top1=43.03	top5=90.13 	 0.95 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=2.04	top1=43.20	top5=90.13 	 0.93 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=1.97	top1=43.22	top5=90.26 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.97	top1=43.18	top5=90.27 	 0.94 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.97	top1=43.18	top5=90.27 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+6336 unique architectures seen
+
+epoch=051/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.39	top1=43.17	top5=90.09 	 0.87 sec/batch (8.7 min left) 
+batch=0200/0704 	 loss=3.29	top1=42.32	top5=89.10 	 0.85 sec/batch (7.1 min left) 
+batch=0300/0704 	 loss=2.70	top1=43.07	top5=89.57 	 0.89 sec/batch (6.0 min left) 
+batch=0400/0704 	 loss=2.43	top1=43.08	top5=89.54 	 0.92 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=2.63	top1=42.72	top5=89.08 	 0.91 sec/batch (3.1 min left) 
+batch=0600/0704 	 loss=2.44	top1=42.95	top5=89.25 	 0.93 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=2.31	top1=43.14	top5=89.44 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.31	top1=43.18	top5=89.46 	 0.93 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.31	top1=43.18	top5=89.46 	 0.93 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+7040 unique architectures seen
+
+epoch=052/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.55	top1=42.39	top5=89.97 	 0.93 sec/batch (9.4 min left) 
+batch=0200/0704 	 loss=1.78	top1=42.37	top5=89.88 	 0.98 sec/batch (8.2 min left) 
+batch=0300/0704 	 loss=1.71	top1=42.43	top5=90.07 	 0.96 sec/batch (6.5 min left) 
+batch=0400/0704 	 loss=1.69	top1=42.36	top5=89.89 	 0.96 sec/batch (4.9 min left) 
+batch=0500/0704 	 loss=3.59	top1=42.63	top5=89.96 	 0.95 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=3.25	top1=42.96	top5=90.01 	 0.97 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=3.12	top1=43.19	top5=90.18 	 0.97 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=3.11	top1=43.17	top5=90.15 	 0.97 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=3.11	top1=43.16	top5=90.15 	 0.97 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+7744 unique architectures seen
+
+epoch=053/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.66	top1=43.33	top5=90.58 	 0.90 sec/batch (9.1 min left) 
+batch=0200/0704 	 loss=1.61	top1=43.88	top5=90.44 	 0.96 sec/batch (8.1 min left) 
+batch=0300/0704 	 loss=1.93	top1=44.33	top5=90.64 	 0.96 sec/batch (6.5 min left) 
+batch=0400/0704 	 loss=1.81	top1=44.79	top5=90.90 	 0.97 sec/batch (4.9 min left) 
+batch=0500/0704 	 loss=1.75	top1=44.86	top5=90.77 	 0.96 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=2.11	top1=44.34	top5=90.14 	 0.96 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=2.03	top1=44.23	top5=90.19 	 0.96 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.03	top1=44.21	top5=90.18 	 0.96 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.03	top1=44.22	top5=90.18 	 0.96 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+8448 unique architectures seen
+
+epoch=054/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.54	top1=44.61	top5=91.44 	 0.84 sec/batch (8.4 min left) 
+batch=0200/0704 	 loss=1.53	top1=44.93	top5=91.25 	 0.89 sec/batch (7.4 min left) 
+batch=0300/0704 	 loss=1.53	top1=44.52	top5=90.75 	 0.92 sec/batch (6.2 min left) 
+batch=0400/0704 	 loss=1.58	top1=43.96	top5=90.45 	 0.94 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=1.59	top1=43.83	top5=90.42 	 0.94 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=2.69	top1=43.97	top5=90.37 	 0.95 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=3.64	top1=44.01	top5=90.43 	 0.95 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=3.63	top1=43.99	top5=90.44 	 0.95 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=3.63	top1=43.99	top5=90.44 	 0.95 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+9152 unique architectures seen
+
+epoch=055/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.54	top1=45.98	top5=90.11 	 0.89 sec/batch (9.0 min left) 
+batch=0200/0704 	 loss=1.53	top1=44.61	top5=89.92 	 0.93 sec/batch (7.8 min left) 
+batch=0300/0704 	 loss=2.11	top1=44.78	top5=90.30 	 0.93 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=1.95	top1=45.04	top5=90.55 	 0.95 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=4.57	top1=45.05	top5=90.81 	 0.96 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=4.13	top1=45.16	top5=90.85 	 0.95 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=4.25	top1=45.09	top5=90.71 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=4.24	top1=45.09	top5=90.71 	 0.95 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=4.24	top1=45.09	top5=90.71 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+9856 unique architectures seen
+
+epoch=056/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.65	top1=45.72	top5=91.69 	 0.91 sec/batch (9.2 min left) 
+batch=0200/0704 	 loss=2.44	top1=45.73	top5=91.18 	 0.92 sec/batch (7.8 min left) 
+batch=0300/0704 	 loss=2.11	top1=46.05	top5=91.67 	 0.94 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=3.28	top1=45.99	top5=91.71 	 0.94 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=2.94	top1=45.78	top5=91.53 	 0.94 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=2.69	top1=45.85	top5=91.51 	 0.94 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=2.52	top1=45.88	top5=91.64 	 0.95 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.51	top1=45.86	top5=91.63 	 0.95 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.51	top1=45.86	top5=91.63 	 0.95 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+10560 unique architectures seen
+
+epoch=057/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.97	top1=46.58	top5=92.02 	 0.84 sec/batch (8.4 min left) 
+batch=0200/0704 	 loss=19227298.99	top1=46.26	top5=91.84 	 0.88 sec/batch (7.4 min left) 
+batch=0300/0704 	 loss=12818199.84	top1=45.32	top5=91.09 	 0.90 sec/batch (6.1 min left) 
+batch=0400/0704 	 loss=9613650.27	top1=45.21	top5=91.34 	 0.90 sec/batch (4.6 min left) 
+batch=0500/0704 	 loss=7690920.56	top1=45.29	top5=91.33 	 0.91 sec/batch (3.1 min left) 
+batch=0600/0704 	 loss=6409100.72	top1=45.60	top5=91.41 	 0.91 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=5493515.22	top1=45.29	top5=91.21 	 0.91 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=5470072.06	top1=45.27	top5=91.21 	 0.91 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=5469099.60	top1=45.27	top5=91.20 	 0.91 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+11264 unique architectures seen
+
+epoch=058/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.71	top1=43.69	top5=90.03 	 0.96 sec/batch (9.7 min left) 
+batch=0200/0704 	 loss=1.58	top1=44.97	top5=90.85 	 0.95 sec/batch (7.9 min left) 
+batch=0300/0704 	 loss=1.58	top1=44.44	top5=90.45 	 0.94 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=1.63	top1=44.52	top5=90.41 	 0.94 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=1.61	top1=44.58	top5=90.22 	 0.94 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=1.95	top1=44.65	top5=90.17 	 0.93 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=1.89	top1=44.74	top5=90.27 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.89	top1=44.74	top5=90.28 	 0.94 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.89	top1=44.74	top5=90.28 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+11968 unique architectures seen
+
+epoch=059/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.67	top1=43.97	top5=88.92 	 0.89 sec/batch (9.0 min left) 
+batch=0200/0704 	 loss=1.58	top1=43.84	top5=89.34 	 0.88 sec/batch (7.4 min left) 
+batch=0300/0704 	 loss=1.56	top1=44.40	top5=89.97 	 0.94 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=1.55	top1=44.48	top5=90.06 	 0.94 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=1.54	top1=44.89	top5=90.39 	 0.93 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=1.56	top1=45.03	top5=90.58 	 0.93 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=1.64	top1=45.15	top5=90.69 	 0.93 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.64	top1=45.17	top5=90.69 	 0.93 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.64	top1=45.17	top5=90.69 	 0.93 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+12672 unique architectures seen
+
+epoch=060/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.48	top1=45.91	top5=91.36 	 0.95 sec/batch (9.5 min left) 
+batch=0200/0704 	 loss=1.74	top1=45.65	top5=91.17 	 0.95 sec/batch (8.0 min left) 
+batch=0300/0704 	 loss=1.66	top1=45.68	top5=91.28 	 0.93 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=1.61	top1=45.56	top5=91.25 	 0.91 sec/batch (4.6 min left) 
+batch=0500/0704 	 loss=1.60	top1=45.48	top5=90.91 	 0.90 sec/batch (3.0 min left) 
+batch=0600/0704 	 loss=1.59	top1=45.46	top5=90.83 	 0.90 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=1.58	top1=45.56	top5=90.87 	 0.91 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.58	top1=45.56	top5=90.88 	 0.91 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.58	top1=45.56	top5=90.88 	 0.91 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+13376 unique architectures seen
+
+epoch=061/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.94	top1=46.84	top5=91.70 	 0.98 sec/batch (9.9 min left) 
+batch=0200/0704 	 loss=2.19	top1=47.23	top5=92.12 	 1.00 sec/batch (8.4 min left) 
+batch=0300/0704 	 loss=2.03	top1=45.99	top5=91.62 	 0.96 sec/batch (6.5 min left) 
+batch=0400/0704 	 loss=1.89	top1=46.08	top5=91.67 	 0.94 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=1.88	top1=46.06	top5=91.55 	 0.92 sec/batch (3.1 min left) 
+batch=0600/0704 	 loss=2.38	top1=45.94	top5=91.32 	 0.92 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=2.91	top1=45.63	top5=90.98 	 0.91 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.90	top1=45.63	top5=90.99 	 0.91 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.90	top1=45.63	top5=90.98 	 0.91 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+14080 unique architectures seen
+
+epoch=062/300, lr=1.000000e-03
+batch=0100/0704 	 loss=11.81	top1=44.91	top5=89.27 	 0.87 sec/batch (8.8 min left) 
+batch=0200/0704 	 loss=7.15	top1=45.31	top5=90.35 	 0.87 sec/batch (7.3 min left) 
+batch=0300/0704 	 loss=5.26	top1=45.44	top5=90.28 	 0.95 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=4.31	top1=45.77	top5=90.75 	 0.93 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=3.77	top1=45.67	top5=90.66 	 0.97 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=3.45	top1=45.97	top5=90.60 	 0.97 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=3.23	top1=46.07	top5=90.76 	 0.97 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=3.22	top1=46.07	top5=90.78 	 0.97 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=3.22	top1=46.08	top5=90.78 	 0.97 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+14784 unique architectures seen
+
+epoch=063/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.44	top1=47.39	top5=91.91 	 1.03 sec/batch (10.4 min left) 
+batch=0200/0704 	 loss=1.80	top1=46.45	top5=91.30 	 1.00 sec/batch (8.4 min left) 
+batch=0300/0704 	 loss=1.69	top1=46.43	top5=91.41 	 0.95 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=1.63	top1=46.74	top5=91.60 	 0.95 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=1.60	top1=46.51	top5=91.34 	 0.93 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=1.57	top1=46.79	top5=91.46 	 0.93 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=1.77	top1=46.68	top5=91.32 	 0.93 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.77	top1=46.69	top5=91.33 	 0.93 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.77	top1=46.69	top5=91.33 	 0.93 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+15488 unique architectures seen
+
+epoch=064/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.64	top1=43.61	top5=88.70 	 0.97 sec/batch (9.8 min left) 
+batch=0200/0704 	 loss=1.55	top1=45.11	top5=89.99 	 1.01 sec/batch (8.5 min left) 
+batch=0300/0704 	 loss=1.62	top1=45.37	top5=90.13 	 0.97 sec/batch (6.6 min left) 
+batch=0400/0704 	 loss=1.57	top1=45.96	top5=90.74 	 0.97 sec/batch (4.9 min left) 
+batch=0500/0704 	 loss=1.56	top1=45.81	top5=90.66 	 0.95 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=1.67	top1=45.89	top5=90.66 	 0.93 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=1.65	top1=45.94	top5=90.79 	 0.95 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.65	top1=45.97	top5=90.81 	 0.95 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.65	top1=45.96	top5=90.80 	 0.95 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+16192 unique architectures seen
+
+epoch=065/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.51	top1=44.34	top5=89.83 	 0.83 sec/batch (8.3 min left) 
+batch=0200/0704 	 loss=1.53	top1=45.58	top5=90.86 	 0.86 sec/batch (7.2 min left) 
+batch=0300/0704 	 loss=1.52	top1=45.88	top5=90.84 	 0.91 sec/batch (6.1 min left) 
+batch=0400/0704 	 loss=1.50	top1=46.36	top5=91.11 	 0.90 sec/batch (4.6 min left) 
+batch=0500/0704 	 loss=1.49	top1=46.57	top5=91.19 	 0.91 sec/batch (3.1 min left) 
+batch=0600/0704 	 loss=1.48	top1=46.70	top5=91.35 	 0.91 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=2.63	top1=46.80	top5=91.34 	 0.92 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.78	top1=46.77	top5=91.28 	 0.92 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.78	top1=46.77	top5=91.28 	 0.92 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+16896 unique architectures seen
+
+epoch=066/300, lr=1.000000e-03
+batch=0100/0704 	 loss=9.35	top1=46.59	top5=90.61 	 1.02 sec/batch (10.3 min left) 
+batch=0200/0704 	 loss=5.41	top1=46.30	top5=90.70 	 0.91 sec/batch (7.6 min left) 
+batch=0300/0704 	 loss=4.10	top1=46.15	top5=90.81 	 0.91 sec/batch (6.1 min left) 
+batch=0400/0704 	 loss=6.27	top1=46.12	top5=90.77 	 0.93 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=5.30	top1=46.52	top5=91.00 	 0.92 sec/batch (3.1 min left) 
+batch=0600/0704 	 loss=4.66	top1=46.42	top5=91.00 	 0.94 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=4.20	top1=46.53	top5=90.98 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=4.19	top1=46.55	top5=90.99 	 0.95 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=4.19	top1=46.54	top5=90.98 	 0.95 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+704 unique architectures seen
+
+epoch=067/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.42	top1=47.66	top5=92.39 	 1.04 sec/batch (10.5 min left) 
+batch=0200/0704 	 loss=11.53	top1=47.14	top5=91.56 	 0.98 sec/batch (8.2 min left) 
+batch=0300/0704 	 loss=8.17	top1=47.08	top5=91.65 	 1.00 sec/batch (6.7 min left) 
+batch=0400/0704 	 loss=6.51	top1=46.74	top5=91.59 	 0.99 sec/batch (5.0 min left) 
+batch=0500/0704 	 loss=5.49	top1=47.00	top5=91.56 	 0.98 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=6.44	top1=47.08	top5=91.60 	 0.98 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=5.83	top1=47.04	top5=91.46 	 0.98 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=5.82	top1=47.03	top5=91.42 	 0.98 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=5.82	top1=47.02	top5=91.42 	 0.98 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+1408 unique architectures seen
+
+epoch=068/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.43	top1=48.03	top5=92.42 	 0.96 sec/batch (9.7 min left) 
+batch=0200/0704 	 loss=1.43	top1=47.54	top5=92.31 	 0.99 sec/batch (8.3 min left) 
+batch=0300/0704 	 loss=14.67	top1=47.29	top5=91.85 	 0.98 sec/batch (6.6 min left) 
+batch=0400/0704 	 loss=11.37	top1=47.52	top5=91.79 	 1.00 sec/batch (5.1 min left) 
+batch=0500/0704 	 loss=9.40	top1=47.45	top5=91.66 	 0.98 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=8.11	top1=47.26	top5=91.53 	 0.98 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=7.16	top1=47.28	top5=91.58 	 0.98 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=7.13	top1=47.28	top5=91.59 	 0.98 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=7.13	top1=47.28	top5=91.60 	 0.98 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+2112 unique architectures seen
+
+epoch=069/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.45	top1=46.94	top5=91.06 	 0.90 sec/batch (9.0 min left) 
+batch=0200/0704 	 loss=1.55	top1=47.03	top5=91.50 	 0.92 sec/batch (7.7 min left) 
+batch=0300/0704 	 loss=4.40	top1=47.33	top5=91.84 	 0.94 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=3.78	top1=47.43	top5=91.78 	 0.95 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=3.34	top1=47.69	top5=91.73 	 0.97 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=3.08	top1=47.82	top5=91.67 	 0.97 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=2.85	top1=47.53	top5=91.55 	 0.98 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.85	top1=47.54	top5=91.56 	 0.98 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.85	top1=47.54	top5=91.56 	 0.98 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+2816 unique architectures seen
+
+epoch=070/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.53	top1=47.19	top5=90.98 	 1.02 sec/batch (10.2 min left) 
+batch=0200/0704 	 loss=1.46	top1=48.20	top5=91.94 	 1.02 sec/batch (8.6 min left) 
+batch=0300/0704 	 loss=25.39	top1=47.88	top5=91.94 	 0.99 sec/batch (6.6 min left) 
+batch=0400/0704 	 loss=19.40	top1=48.15	top5=91.97 	 0.97 sec/batch (4.9 min left) 
+batch=0500/0704 	 loss=15.86	top1=48.25	top5=92.01 	 0.97 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=13.45	top1=48.10	top5=91.88 	 0.97 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=11.75	top1=47.98	top5=91.87 	 0.97 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=11.71	top1=47.92	top5=91.83 	 0.97 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=11.70	top1=47.91	top5=91.83 	 0.96 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+3520 unique architectures seen
+
+epoch=071/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.54	top1=45.53	top5=90.61 	 0.95 sec/batch (9.5 min left) 
+batch=0200/0704 	 loss=1.52	top1=46.67	top5=90.84 	 0.93 sec/batch (7.8 min left) 
+batch=0300/0704 	 loss=1.49	top1=46.97	top5=91.16 	 0.95 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=1.48	top1=46.60	top5=91.16 	 0.97 sec/batch (4.9 min left) 
+batch=0500/0704 	 loss=1.47	top1=46.76	top5=91.30 	 0.97 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=1.46	top1=46.95	top5=91.41 	 0.97 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=1.45	top1=47.19	top5=91.65 	 0.96 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.45	top1=47.20	top5=91.65 	 0.96 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.45	top1=47.20	top5=91.66 	 0.96 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+4224 unique architectures seen
+
+epoch=072/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.42	top1=49.00	top5=92.42 	 0.88 sec/batch (8.9 min left) 
+batch=0200/0704 	 loss=1.56	top1=47.73	top5=92.09 	 0.95 sec/batch (8.0 min left) 
+batch=0300/0704 	 loss=1.53	top1=47.29	top5=91.73 	 0.94 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=1.61	top1=47.18	top5=91.09 	 0.94 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=2.09	top1=47.00	top5=90.96 	 0.94 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=2.19	top1=47.01	top5=91.02 	 0.93 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=2.08	top1=47.40	top5=91.28 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.08	top1=47.40	top5=91.29 	 0.94 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.08	top1=47.40	top5=91.29 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+4928 unique architectures seen
+
+epoch=073/300, lr=1.000000e-03
+batch=0100/0704 	 loss=5.99	top1=47.61	top5=91.25 	 0.96 sec/batch (9.7 min left) 
+batch=0200/0704 	 loss=3.73	top1=47.36	top5=91.24 	 0.91 sec/batch (7.6 min left) 
+batch=0300/0704 	 loss=2.99	top1=47.15	top5=91.18 	 0.94 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=3.35	top1=47.03	top5=91.20 	 0.95 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=3.40	top1=47.57	top5=91.48 	 0.96 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=3.07	top1=47.61	top5=91.55 	 0.96 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=2.99	top1=47.48	top5=91.47 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.98	top1=47.51	top5=91.49 	 0.94 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.98	top1=47.51	top5=91.48 	 0.93 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+5632 unique architectures seen
+
+epoch=074/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.53	top1=47.89	top5=91.83 	 1.02 sec/batch (10.2 min left) 
+batch=0200/0704 	 loss=1.97	top1=47.98	top5=91.69 	 0.96 sec/batch (8.1 min left) 
+batch=0300/0704 	 loss=1.80	top1=47.83	top5=91.62 	 0.94 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=2.41	top1=47.82	top5=91.34 	 0.93 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=2.23	top1=47.62	top5=91.20 	 0.95 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=2.11	top1=47.76	top5=91.25 	 0.93 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=2.02	top1=47.83	top5=91.36 	 0.95 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.02	top1=47.82	top5=91.37 	 0.95 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.02	top1=47.82	top5=91.37 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+6336 unique architectures seen
+
+epoch=075/300, lr=1.000000e-03
+batch=0100/0704 	 loss=8.97	top1=48.09	top5=91.23 	 0.91 sec/batch (9.1 min left) 
+batch=0200/0704 	 loss=5.41	top1=46.62	top5=90.23 	 0.88 sec/batch (7.4 min left) 
+batch=0300/0704 	 loss=4.08	top1=47.24	top5=90.66 	 0.92 sec/batch (6.2 min left) 
+batch=0400/0704 	 loss=4.44	top1=47.00	top5=90.59 	 0.95 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=4.18	top1=46.63	top5=90.14 	 0.93 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=3.73	top1=46.86	top5=90.35 	 0.95 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=3.40	top1=47.06	top5=90.50 	 0.95 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=3.39	top1=47.10	top5=90.52 	 0.94 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=3.39	top1=47.10	top5=90.52 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+7040 unique architectures seen
+
+epoch=076/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.53	top1=46.83	top5=90.61 	 0.92 sec/batch (9.3 min left) 
+batch=0200/0704 	 loss=1.74	top1=46.52	top5=90.53 	 0.96 sec/batch (8.1 min left) 
+batch=0300/0704 	 loss=1.65	top1=46.59	top5=90.73 	 0.95 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=1.61	top1=46.25	top5=90.70 	 0.95 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=2.71	top1=46.59	top5=90.77 	 0.94 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=2.49	top1=46.85	top5=90.82 	 0.96 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=2.44	top1=47.15	top5=90.99 	 0.97 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.43	top1=47.12	top5=90.97 	 0.97 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.43	top1=47.11	top5=90.97 	 0.96 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+7744 unique architectures seen
+
+epoch=077/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.45	top1=46.66	top5=91.83 	 0.95 sec/batch (9.6 min left) 
+batch=0200/0704 	 loss=1.44	top1=47.42	top5=91.58 	 1.01 sec/batch (8.5 min left) 
+batch=0300/0704 	 loss=1.60	top1=47.87	top5=91.71 	 1.01 sec/batch (6.8 min left) 
+batch=0400/0704 	 loss=1.55	top1=48.54	top5=91.95 	 1.02 sec/batch (5.1 min left) 
+batch=0500/0704 	 loss=1.52	top1=48.79	top5=91.90 	 1.00 sec/batch (3.4 min left) 
+batch=0600/0704 	 loss=110.73	top1=48.22	top5=91.20 	 0.99 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=95.33	top1=48.02	top5=91.23 	 0.99 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=94.93	top1=48.00	top5=91.22 	 0.99 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=94.91	top1=48.00	top5=91.22 	 0.99 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+8448 unique architectures seen
+
+epoch=078/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.41	top1=47.83	top5=92.44 	 0.87 sec/batch (8.7 min left) 
+batch=0200/0704 	 loss=1.42	top1=48.32	top5=92.52 	 0.92 sec/batch (7.7 min left) 
+batch=0300/0704 	 loss=1.43	top1=47.95	top5=91.86 	 0.96 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=1.57	top1=47.70	top5=91.30 	 0.97 sec/batch (4.9 min left) 
+batch=0500/0704 	 loss=1.56	top1=47.57	top5=91.32 	 0.98 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=1.57	top1=47.60	top5=91.31 	 0.98 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=2.70	top1=47.70	top5=91.38 	 0.98 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.69	top1=47.69	top5=91.38 	 0.98 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.69	top1=47.69	top5=91.38 	 0.98 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+9152 unique architectures seen
+
+epoch=079/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.39	top1=50.69	top5=91.80 	 0.91 sec/batch (9.1 min left) 
+batch=0200/0704 	 loss=1.42	top1=49.22	top5=91.48 	 0.96 sec/batch (8.0 min left) 
+batch=0300/0704 	 loss=2.40	top1=48.92	top5=91.69 	 0.96 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=2.14	top1=49.17	top5=91.95 	 0.97 sec/batch (4.9 min left) 
+batch=0500/0704 	 loss=2.00	top1=49.06	top5=92.10 	 0.98 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=1.92	top1=49.06	top5=92.09 	 0.97 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=2.53	top1=48.98	top5=91.95 	 0.97 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.52	top1=48.99	top5=91.96 	 0.97 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.52	top1=49.00	top5=91.96 	 0.97 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+9856 unique architectures seen
+
+epoch=080/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.50	top1=49.42	top5=92.59 	 0.92 sec/batch (9.3 min left) 
+batch=0200/0704 	 loss=1.97	top1=49.10	top5=91.88 	 0.93 sec/batch (7.8 min left) 
+batch=0300/0704 	 loss=1.77	top1=49.51	top5=92.31 	 0.95 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=1.80	top1=49.41	top5=92.37 	 0.96 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=1.74	top1=49.21	top5=92.31 	 0.95 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=1.68	top1=49.36	top5=92.37 	 0.96 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=1.63	top1=49.45	top5=92.42 	 0.96 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.63	top1=49.42	top5=92.42 	 0.96 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.63	top1=49.42	top5=92.42 	 0.96 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+10560 unique architectures seen
+
+epoch=081/300, lr=1.000000e-03
+batch=0100/0704 	 loss=83.09	top1=49.83	top5=92.58 	 0.88 sec/batch (8.9 min left) 
+batch=0200/0704 	 loss=3165297.94	top1=49.52	top5=92.63 	 0.92 sec/batch (7.7 min left) 
+batch=0300/0704 	 loss=2110199.15	top1=48.78	top5=91.96 	 0.94 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=1582649.79	top1=48.82	top5=92.14 	 0.93 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=1266120.18	top1=49.04	top5=92.20 	 0.93 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=1055100.43	top1=49.28	top5=92.19 	 0.94 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=904372.10	top1=48.92	top5=91.94 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=900512.76	top1=48.90	top5=91.93 	 0.94 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=900352.67	top1=48.90	top5=91.93 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+11264 unique architectures seen
+
+epoch=082/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.61	top1=48.12	top5=91.45 	 0.97 sec/batch (9.8 min left) 
+batch=0200/0704 	 loss=1.48	top1=48.96	top5=92.38 	 0.96 sec/batch (8.1 min left) 
+batch=0300/0704 	 loss=1.47	top1=48.15	top5=91.77 	 0.96 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=1.86	top1=48.29	top5=91.72 	 0.95 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=1.79	top1=48.25	top5=91.53 	 0.95 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=1.88	top1=48.24	top5=91.47 	 0.95 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=1.83	top1=48.35	top5=91.46 	 0.96 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.83	top1=48.37	top5=91.48 	 0.96 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.82	top1=48.37	top5=91.48 	 0.96 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+11968 unique architectures seen
+
+epoch=083/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.65	top1=47.03	top5=90.38 	 0.92 sec/batch (9.2 min left) 
+batch=0200/0704 	 loss=1.53	top1=47.37	top5=90.39 	 0.90 sec/batch (7.6 min left) 
+batch=0300/0704 	 loss=1.50	top1=47.86	top5=90.89 	 0.96 sec/batch (6.5 min left) 
+batch=0400/0704 	 loss=1.48	top1=47.93	top5=90.93 	 0.96 sec/batch (4.9 min left) 
+batch=0500/0704 	 loss=1.46	top1=48.37	top5=91.20 	 0.96 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=1.49	top1=48.52	top5=91.40 	 0.96 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=1.59	top1=48.60	top5=91.50 	 0.95 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.59	top1=48.60	top5=91.52 	 0.95 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.59	top1=48.60	top5=91.52 	 0.95 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+12672 unique architectures seen
+
+epoch=084/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.41	top1=48.69	top5=91.83 	 0.95 sec/batch (9.6 min left) 
+batch=0200/0704 	 loss=2.73	top1=48.43	top5=91.88 	 0.98 sec/batch (8.2 min left) 
+batch=0300/0704 	 loss=2.31	top1=48.69	top5=92.02 	 0.95 sec/batch (6.4 min left) 
+batch=0400/0704 	 loss=2.09	top1=48.72	top5=92.04 	 0.93 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=1.99	top1=48.82	top5=91.84 	 0.91 sec/batch (3.1 min left) 
+batch=0600/0704 	 loss=1.91	top1=48.81	top5=91.72 	 0.92 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=1.83	top1=48.97	top5=91.73 	 0.93 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.83	top1=48.97	top5=91.74 	 0.93 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.83	top1=48.98	top5=91.74 	 0.93 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+13376 unique architectures seen
+
+epoch=085/300, lr=1.000000e-03
+batch=0100/0704 	 loss=2.31	top1=50.70	top5=92.66 	 0.98 sec/batch (9.9 min left) 
+batch=0200/0704 	 loss=1.82	top1=50.82	top5=92.88 	 1.03 sec/batch (8.6 min left) 
+batch=0300/0704 	 loss=1.75	top1=49.44	top5=92.43 	 0.97 sec/batch (6.6 min left) 
+batch=0400/0704 	 loss=1.66	top1=49.53	top5=92.44 	 0.95 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=1.64	top1=49.57	top5=92.32 	 0.94 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=1.70	top1=49.43	top5=92.03 	 0.94 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=1.68	top1=49.08	top5=91.61 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.68	top1=49.08	top5=91.62 	 0.94 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.68	top1=49.08	top5=91.62 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+14080 unique architectures seen
+
+epoch=086/300, lr=1.000000e-03
+batch=0100/0704 	 loss=7.15	top1=48.52	top5=90.11 	 0.89 sec/batch (8.9 min left) 
+batch=0200/0704 	 loss=4.38	top1=48.95	top5=90.90 	 0.91 sec/batch (7.6 min left) 
+batch=0300/0704 	 loss=3.39	top1=48.88	top5=90.81 	 0.96 sec/batch (6.5 min left) 
+batch=0400/0704 	 loss=2.88	top1=49.37	top5=91.43 	 0.93 sec/batch (4.7 min left) 
+batch=0500/0704 	 loss=2.64	top1=49.19	top5=91.35 	 0.96 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=2.52	top1=49.39	top5=91.31 	 0.96 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=2.40	top1=49.38	top5=91.44 	 0.96 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=2.39	top1=49.38	top5=91.46 	 0.96 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=2.39	top1=49.39	top5=91.46 	 0.96 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+14784 unique architectures seen
+
+epoch=087/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.38	top1=51.06	top5=92.91 	 1.00 sec/batch (10.1 min left) 
+batch=0200/0704 	 loss=1.82	top1=49.59	top5=92.13 	 0.99 sec/batch (8.3 min left) 
+batch=0300/0704 	 loss=1.67	top1=49.72	top5=92.23 	 0.94 sec/batch (6.3 min left) 
+batch=0400/0704 	 loss=1.60	top1=49.81	top5=92.48 	 0.95 sec/batch (4.8 min left) 
+batch=0500/0704 	 loss=1.56	top1=49.47	top5=92.17 	 0.94 sec/batch (3.2 min left) 
+batch=0600/0704 	 loss=1.52	top1=49.86	top5=92.35 	 0.95 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=1.69	top1=49.71	top5=92.18 	 0.95 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.69	top1=49.74	top5=92.19 	 0.95 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.69	top1=49.74	top5=92.19 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+15488 unique architectures seen
+
+epoch=088/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.49	top1=47.34	top5=90.06 	 1.00 sec/batch (10.0 min left) 
+batch=0200/0704 	 loss=1.44	top1=48.31	top5=90.72 	 1.03 sec/batch (8.7 min left) 
+batch=0300/0704 	 loss=1.51	top1=48.65	top5=90.76 	 0.99 sec/batch (6.7 min left) 
+batch=0400/0704 	 loss=1.48	top1=49.05	top5=91.45 	 0.99 sec/batch (5.0 min left) 
+batch=0500/0704 	 loss=1.46	top1=48.89	top5=91.33 	 0.97 sec/batch (3.3 min left) 
+batch=0600/0704 	 loss=1.45	top1=49.18	top5=91.38 	 0.96 sec/batch (1.7 min left) 
+batch=0700/0704 	 loss=1.45	top1=49.25	top5=91.48 	 0.97 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=1.45	top1=49.27	top5=91.50 	 0.97 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=1.45	top1=49.26	top5=91.49 	 0.97 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+16192 unique architectures seen
+
+epoch=089/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.44	top1=47.50	top5=90.67 	 0.83 sec/batch (8.3 min left) 
+batch=0200/0704 	 loss=1.47	top1=48.93	top5=91.82 	 0.86 sec/batch (7.3 min left) 
+batch=0300/0704 	 loss=1.44	top1=49.31	top5=91.80 	 0.92 sec/batch (6.2 min left) 
+batch=0400/0704 	 loss=1.43	top1=49.68	top5=92.11 	 0.92 sec/batch (4.6 min left) 
+batch=0500/0704 	 loss=1.42	top1=49.64	top5=92.17 	 0.93 sec/batch (3.1 min left) 
+batch=0600/0704 	 loss=1.42	top1=49.73	top5=92.23 	 0.93 sec/batch (1.6 min left) 
+batch=0700/0704 	 loss=3.20	top1=49.78	top5=92.19 	 0.94 sec/batch (0.1 min left) 
+batch=0703/0704 	 loss=3.39	top1=49.77	top5=92.15 	 0.94 sec/batch (0.0 min left) 
+batch=0704/0704 	 loss=3.39	top1=49.76	top5=92.15 	 0.94 sec/batch (0.0 min left) 
+
+saved the checkpoint to ../checkpoints/ghn1-22783ac-1111/ghn.pt
+16896 unique architectures seen
+
+epoch=090/300, lr=1.000000e-03
+batch=0100/0704 	 loss=1.40	top1=49.88	top5=91.97 	 0.87 sec/batch (8.8 min left) 
+batch=0200/0704 	 loss=1.49	top1=50.04	top5=92.40 	 0.98 sec/batch (8.3 min left) 
