@@ -7,6 +7,7 @@ import torch.nn as nn
 import torch.optim as optim
 import torchvision.transforms as transforms
 
+cuda = torch.device('cuda') if torch.cuda else None
 
 def preprocess(image_size: 32):
     if image_size == 32:
@@ -19,6 +20,7 @@ def preprocess(image_size: 32):
              transforms.ToTensor(),
              transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
 
+    transform = transform
 
     batch_size = 4
 
@@ -70,6 +72,9 @@ def train(modelName, net, criterion, optimizer, trainloader, epochs):
 
             # get the inputs; data is a list of [inputs, labels]
             inputs, labels = data
+            if cuda:
+                inputs = inputs.cuda()
+                labels = labels.cuda()
 
             # zero the parameter gradients
             optimizer.zero_grad()
@@ -113,6 +118,10 @@ def eval(net, testloader):
     with torch.no_grad():
         for data in testloader:
             images, labels = data
+            if cuda:
+                images = images.cuda()
+                labels = labels.cuda()
+
             # calculate outputs by running images through the network
             outputs = net(images)
             # the class with the highest energy is what we choose as prediction
@@ -140,12 +149,16 @@ def launchTraining(modelName, trainloader, PATH, epochs, testloader):
 
         # model = torchvision.models.modelName(pretrained=True)
         model = getattr(torchvision.models, modelName)(pretrained=True)
+        if (cuda):
+            model = model.cuda()
         model.load_state_dict(checkpoint["model_state_dict"])
         startEpoch = checkpoint["epoch"]
         endEpoch = startEpoch + epochs
         epochs = startEpoch, endEpoch
     else:
         model = getattr(torchvision.models, modelName)(pretrained=False)
+        if (cuda):
+            model = model.cuda()
         startEpoch = 0
         endEpoch = startEpoch + epochs
         epochs = startEpoch, endEpoch
@@ -172,6 +185,10 @@ def launchTrainings(allModels, trainloader, PATHS, epochs, testloader):
 
 
 def main():
+    # print(torch.cuda.device_count())
+    # print(torch.cuda.current_device())
+    # cuda = torch.device('cuda')
+
     if not os.path.exists('./checkpoints'):
         os.makedirs("./checkpoints")
     classes = ('plane', 'car', 'bird', 'cat',
