@@ -8,14 +8,21 @@ import torch.optim as optim
 import torchvision.transforms as transforms
 
 
-def preprocess():
-    transform = transforms.Compose(
-        [transforms.ToTensor(),
-         transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+def preprocess(image_size: 32):
+    if image_size == 32:
+        transform = transforms.Compose(
+            [transforms.ToTensor(),
+             transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+    else:
+        transform = transform = transforms.Compose(
+            [transforms.Resize(image_size),
+             transforms.ToTensor(),
+             transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+
 
     batch_size = 4
 
-    if not os.path.exist("./cifar_data"):
+    if not os.path.exists("./cifar_data"):
         trainset = torchvision.datasets.CIFAR10(root='./cifar_data', train=True,
                                                 download=True, transform=transform)
         testset = torchvision.datasets.CIFAR10(root='./cifar_data', train=False,
@@ -57,7 +64,7 @@ def displayTrainingInput(trainloader, classes):
 def train(modelName, net, criterion, optimizer, trainloader, epochs):
     for epoch in range(epochs[0], epochs[1]):  # loop over the dataset multiple times
 
-        running_loss, total, correct = 0.0, 0.0, 0.0
+        running_loss, total, correct = 0.0, 1.0, 0.0
         for i, data in enumerate(trainloader, 0):
             oldAccuracy = 100. * correct / total
 
@@ -131,7 +138,8 @@ def launchTraining(modelName, trainloader, PATH, epochs, testloader):
     if os.path.exists(PATH):
         checkpoint = torch.load(PATH)
 
-        model = torchvision.models.modelName(pretrained=True)
+        # model = torchvision.models.modelName(pretrained=True)
+        model = getattr(torchvision.models, modelName)(pretrained=True)
         model.load_state_dict(checkpoint["model_state_dict"])
         startEpoch = checkpoint["epoch"]
         endEpoch = startEpoch + epochs
@@ -168,9 +176,10 @@ def main():
         os.makedirs("./checkpoints")
     classes = ('plane', 'car', 'bird', 'cat',
                'deer', 'dog', 'frog', 'horse', 'ship', 'truck')
-    trainloader, testloader = preprocess()
 
     if len(sys.argv) == 2:
+        trainloader, testloader = preprocess()
+
         print("The training will go on for all trainings in the pytorch hub models. Models that will be trained are: ")
         allModels = "resnet18", "alexnet", "vgg16", "squeezenet1_0", "densenet161", "googlenet", "shufflenet_v2_x1_0", "mobilenet_v2", \
                     "mobilenet_v3_large", "mobilenet_v3_small", "resnext50_32x4d", "wide_resnet50_2", "mnasnet1_0", "efficientnet_b0", \
@@ -180,8 +189,8 @@ def main():
                     "regnet_x_3_2gf", "regnet_x_8gf", "regnet_x_16gf", "regnet_x_32gf", "vit_b_16", "vit_b_32", "vit_l_16", \
                     "vit_l_32", "convnext_tiny", "convnext_small", "convnext_base", "convnext_large"
 
-        print(allModels)
         epochs = int(sys.argv[1])
+        print(allModels, '\n', epochs)
 
         PATHS = ["./checkpoints/" + model + "_cifar_checkpoint.pth" for model in allModels]
 
@@ -189,11 +198,16 @@ def main():
     else:
         modelName = sys.argv[1]
         epochs = int(sys.argv[2])
+        image_size = int(sys.argv[3])
+
+        trainloader, testloader = preprocess(image_size)
 
         PATH = "./checkpoints/" + modelName + "_cifar_checkpoint.pth"
+
+        print(f'{modelName} will be trained for {epochs} epochs with image size {image_size}')
         launchTraining(modelName, trainloader, PATH, epochs, testloader)
 
-    displayTrainingInput(trainloader, classes)
+    # displayTrainingInput(trainloader, classes)
 
 
 if __name__ == '__main__':
