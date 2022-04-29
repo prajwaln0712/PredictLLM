@@ -1,0 +1,50 @@
+import torch
+import torch.distributed as dist
+import torch.multiprocessing as mp
+import torch.nn as nn
+import torch.optim as optim
+from torch.nn.parallel import DistributedDataParallel as DDP
+import os
+
+
+def example(rank, world_size):
+    # create default process group
+    if dist.is_available():
+        dist.init_process_group("gloo", rank=rank, world_size=world_size)
+        # create local model
+        model = nn.Linear(10, 10)
+        # construct DDP model
+        ddp_model = DDP(model)
+        # define loss function and optimizer
+        loss_fn = nn.MSELoss()
+        optimizer = optim.SGD(ddp_model.parameters(), lr=0.001)
+
+        # forward pass
+        outputs = ddp_model(torch.randn(20, 10))
+        labels = torch.randn(20, 10)
+        # backward pass
+        loss_fn(outputs, labels).backward()
+        # update parameters
+        optimizer.step()
+        # outputs.sum().backward()
+        print('\nOUTPUT: {}'.format(outputs))
+        print('\nGRADIENT: {}'.format(model.weight))
+    else:
+        print("Distributed Package not enabled")
+
+
+def main():
+    world_size = 4
+    mp.spawn(example,
+             args=(world_size,),
+             nprocs=world_size,
+             join=True)
+
+
+if __name__ == "__main__":
+    # Environment variables which need to be
+    # set when using c10d's default "env"
+    # initialization mode.
+    os.environ["MASTER_ADDR"] = "localhost"
+    os.environ["MASTER_PORT"] = "29500"
+    main()
