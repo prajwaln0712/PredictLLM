@@ -29,7 +29,7 @@ shufflenet_v2_x1_0 32   2615.3214490413666
 mobilenet_v2 32         75056.78528785706
 
 
-mobilenet_v3_large      running
+mobilenet_v3_large      66778.78290915489
 
 
 mobilenet_v3_small      
