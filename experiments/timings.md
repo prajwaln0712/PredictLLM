@@ -29,13 +29,112 @@ shufflenet_v2_x1_0 32   2615.3214490413666
 mobilenet_v2 32         75056.78528785706
 
 
-mobilenet_v3_large      66778.78290915489
+mobilenet_v3_large 32   66778.78290915489
 
 
-mobilenet_v3_small      
+mobilenet_v3_small 32   running
 
 
+resnext50_32x4d 32              
 
+
+wide_resnet50_2 32            
+
+
+mnasnet1_0 32           
+
+
+efficientnet_b0 32      
+
+
+efficientnet_b1 32      
+
+
+efficientnet_b2 32      
+
+
+efficientnet_b3 32      
+
+
+efficientnet_b4 32      
+
+
+efficientnet_b5 32      
+
+
+efficientnet_b6 32      
+
+
+efficientnet_b7 32      
+
+
+regnet_y_400mf 32       
+
+
+regnet_y_800mf 32       
+
+
+regnet_y_1_6gf 32       
+
+
+regnet_y_3_2gf 32       
+
+
+regnet_y_8gf 32         
+
+
+regnet_y_16gf 32        
+
+
+regnet_y_32gf 32        
+
+
+regnet_y_128gf 32       
+
+
+regnet_x_400mf 32       
+
+
+regnet_x_800mf 32       
+
+
+regnet_x_1_6gf 32       
+
+
+regnet_x_3_2gf 32       
+
+
+regnet_x_8gf 32         
+
+
+regnet_x_16gf 32        
+
+
+regnet_x_32gf 32                   
+
+
+vit_b_16 32             
+
+
+vit_b_32 32             
+
+
+vit_l_16 32             
+
+
+vit_l_32 32             
+
+
+convnext_tiny 32        
+
+
+convnext_small 32       
+
+
+convnext_base 32        
+
+
+convnext_large 32       
 
 
 
