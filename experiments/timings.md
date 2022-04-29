@@ -32,10 +32,10 @@ mobilenet_v2 32         75056.78528785706
 mobilenet_v3_large 32   66778.78290915489
 
 
-mobilenet_v3_small 32   running
+mobilenet_v3_small 32   2801.848088979721
 
 
-resnext50_32x4d 32              
+resnext50_32x4d 32      error?        
 
 
 wide_resnet50_2 32            
