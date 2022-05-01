@@ -14,14 +14,14 @@ import torch.multiprocessing as mp
  
 # Specify training parameters
 batch_size = 100
-num_epochs = 3
+num_epochs = 1
 momentum = 0.5
 log_interval = 100
 PYTORCH_DIR = './'
 # rank = 1
 # ip = "129.21.175.235"
-ip = "129.21.117.161"
-port = "29500"
+# ip = "129.21.117.161"
+# port = "29500"
 
 class Net(nn.Module):
     def __init__(self):
@@ -84,8 +84,8 @@ def train(rank, world_size,  single_node_log_dir, learning_rate):
   print(torch.distributed.is_available())
   print(torch.distributed.is_initialized())
 
-  dist.init_process_group("gloo", rank=rank, world_size=world_size, init_method=f'tcp://{ip}:{port}')
-  # dist.init_process_group("gloo", rank=rank, world_size=world_size)
+  # dist.init_process_group("gloo", rank=rank, world_size=world_size, init_method=f'tcp://{ip}:{port}')
+  dist.init_process_group("gloo", rank=rank, world_size=world_size)
   print(torch.distributed.is_initialized())
   print(f'rank = {dist.get_rank()}')
   train_dataset = datasets.MNIST(
@@ -126,13 +126,14 @@ def test(log_dir):
 
 
 def main():
-    world_size = 2
     single_node_log_dir = create_log_dir()
     print("Log directory:", single_node_log_dir)
-    # train(learning_rate = 0.001, single_node_log_dir)
-    # test(single_node_log_dir)
+
+
     # rank = 1
+    world_size = 2
     learning_rate = 0.001
+
     # mp.spawn(train,
     #     args=(world_size, single_node_log_dir, learning_rate,),
     #     nprocs=world_size,
@@ -153,13 +154,13 @@ if __name__=="__main__":
     # set when using c10d's default "env"
     # initialization mode.
     os.environ["GLOO_SOCKET_IFNAME"] = "en0"
-    os.environ["MASTER_ADDR"] = "129.21.175.235"
-    # os.environ["MASTER_ADDR"] = "129.21.117.161"
+    # os.environ["MASTER_ADDR"] = "129.21.175.235"
+    os.environ["MASTER_ADDR"] = "129.21.117.161"
     # os.environ["MASTER_ADDR"] = "127.0.0.1"
     os.environ["MASTER_PORT"] = "29500"
     # os.environ["TORCH_DISTRIBUTED_DEBUG"] = "DETAIL"
-    os.environ["WORLD_SIZE"] = "2"
-    os.environ["RANK"] = "1"
+    # os.environ["WORLD_SIZE"] = "2"
+    # os.environ["RANK"] = "1"
 
 
     tic = time()
@@ -169,27 +170,3 @@ if __name__=="__main__":
     toc = time()
     print(toc - tic)
 
-# def spmd_main(local_world_size, local_rank):
-#     # These are the parameters used to initialize the process group
-#     env_dict = {
-#         key: os.environ[key]
-#         for key in ("MASTER_ADDR", "MASTER_PORT", "RANK", "WORLD_SIZE")
-#     }
-#     print(f"[{os.getpid()}] Initializing process group with: {env_dict}")
-#     dist.init_process_group(backend="gloo")
-#     print(
-#         f"[{os.getpid()}] world_size = {dist.get_world_size()}, "
-#         + f"rank = {dist.get_rank()}, backend={dist.get_backend()}"
-#     )
-#
-#     demo_basic(local_world_size, local_rank)
-#
-#     # Tear down the process group
-#     dist.destroy_process_group()
-
-# if __name__ == "__main__":
-#     parser = argparse.ArgumentParser()
-#     parser.add_argument("--local_rank", type=int, default=0)
-#     parser.add_argument("--local_world_size", type=int, default=1)
-#     args = parser.parse_args()
-#     spmd_main(args.local_world_size, args.local_rank)
