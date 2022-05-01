@@ -6,7 +6,8 @@ from time import time
 import os
 import torch.nn.functional as F
 
- 
+tic = time()
+
 # Specify training parameters
 batch_size = 100
 num_epochs = 3
@@ -108,3 +109,6 @@ single_node_log_dir = create_log_dir()
 print("Log directory:", single_node_log_dir)
 train(learning_rate = 0.001)
 test(single_node_log_dir)
+
+toc = time()
+print(toc - tic)

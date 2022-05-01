@@ -129,4 +129,10 @@ if __name__=="__main__":
     # initialization mode.
     os.environ["MASTER_ADDR"] = "localhost"
     os.environ["MASTER_PORT"] = "29500"
+
+    tic = time()
+
     main()
+
+    toc = time()
+    print(toc - tic)
