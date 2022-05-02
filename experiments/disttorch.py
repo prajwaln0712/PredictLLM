@@ -1,4 +1,5 @@
 import argparse
+import logging
 
 import torch
 import torch.nn as nn
@@ -10,17 +11,18 @@ import torch.nn.functional as F
 import torch.distributed as dist
 from torch.nn.parallel import DistributedDataParallel as DDP
 import torch.multiprocessing as mp
+from datetime import timedelta
 
  
 # Specify training parameters
 batch_size = 100
-num_epochs = 1
 momentum = 0.5
 log_interval = 100
 PYTORCH_DIR = './'
 # rank = 1
 # ip = "129.21.175.235"
 # ip = "129.21.117.161"
+# ip = "10.188.75.1"
 # port = "29500"
 
 class Net(nn.Module):
@@ -68,7 +70,7 @@ def save_checkpoint(log_dir, model, optimizer, epoch):
   torch.save(state, filepath)
 
 
-def load_checkpoint(log_dir, epoch=num_epochs):
+def load_checkpoint(log_dir, epoch=1):
   filepath = log_dir + '/checkpoint-{epoch}.pth.tar'.format(epoch=epoch)
   return torch.load(filepath)
 
@@ -79,15 +81,22 @@ def create_log_dir():
   return log_dir
 
 
-def train(rank, world_size,  single_node_log_dir, learning_rate):
+def train(rank, world_size,  single_node_log_dir, learning_rate, ip, port, num_epochs):
   device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-  print(torch.distributed.is_available())
-  print(torch.distributed.is_initialized())
+  # print(f'dist.is_available()={torch.distributed.is_available()}')
+  # print(f'dist.is_initialized()={torch.distributed.is_initialized()}')
 
   # dist.init_process_group("gloo", rank=rank, world_size=world_size, init_method=f'tcp://{ip}:{port}')
-  dist.init_process_group("gloo", rank=rank, world_size=world_size)
-  print(torch.distributed.is_initialized())
-  print(f'rank = {dist.get_rank()}')
+  # server_store = dist.TCPStore(ip, port, 2, True, timedelta(seconds=30))
+  # dist.init_process_group("gloo", rank=rank, world_size=world_size, store=server_store)
+  # dist.init_process_group("gloo", rank=rank, world_size=world_size)
+  # dist.init_process_group("gloo", init_method="env://")
+  dist.init_process_group("gloo")
+
+  # print(f'dist.is_available()={torch.distributed.is_available()}')
+  # print(f'dist.is_initialized()={torch.distributed.is_initialized()}')
+  # print(f'rank = {dist.get_rank()}')
+
   train_dataset = datasets.MNIST(
     'data', 
     train=True,
@@ -128,11 +137,20 @@ def test(log_dir):
 def main():
     single_node_log_dir = create_log_dir()
     print("Log directory:", single_node_log_dir)
-
-
-    # rank = 1
-    world_size = 2
     learning_rate = 0.001
+
+    ip = "10.188.75.1"
+    port = 29500
+    num_epochs = 1
+
+
+
+    # os.environ["TORCH_DISTRIBUTED_DEBUG"] = "DETAIL"
+    # os.environ["TORCH_SHOW_CPP_STACKTRACES"] = "1"
+    # os.environ["TORCH_CPP_LOG_LEVEL"] = "INFO"
+    # logging.basicConfig()
+    # logging.root.setLevel(logging.NOTSET)
+    # logging.getLogger().info('env set')
 
     # mp.spawn(train,
     #     args=(world_size, single_node_log_dir, learning_rate,),
@@ -140,27 +158,36 @@ def main():
     #     join=True)
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("rank", type=int,
-                        help="process rank")
+    parser.add_argument("--rank",  type=int, help="process rank", default=0, required=False)
+    parser.add_argument("--size", type=int, help="world size", default=2, required=False)
+    parser.add_argument("--ip", type=str, help="master ip", default="10.188.75.1", required=False)
+    parser.add_argument("--port", type=int, help="master port", default=29500, required=False)
+    parser.add_argument("--device", type=str, help="network device name", default="mpqemubr0", required=False)
+
     args = parser.parse_args()
     rank = args.rank
-    print(rank)
+    os.environ["RANK"] = str(rank)
+    print(f'rank={rank}')
 
-    train(rank=rank, world_size=world_size, single_node_log_dir=single_node_log_dir, learning_rate=learning_rate)
+    world_size = args.size
+    os.environ["WORLD_SIZE"] = str(world_size)
+
+    ip = args.ip
+    os.environ["MASTER_ADDR"] = str(ip)
+
+    port = args.port
+    os.environ["MASTER_PORT"] = str(port)
+
+    device = args.device
+    os.environ["GLOO_SOCKET_IFNAME"] = str(device)
+
+    train(rank=rank, world_size=world_size, single_node_log_dir=single_node_log_dir, learning_rate=learning_rate, ip=ip, port=port, num_epochs=num_epochs)
 
 
 if __name__=="__main__":
     # Environment variables which need to be
     # set when using c10d's default "env"
     # initialization mode.
-    os.environ["GLOO_SOCKET_IFNAME"] = "en0"
-    # os.environ["MASTER_ADDR"] = "129.21.175.235"
-    os.environ["MASTER_ADDR"] = "129.21.117.161"
-    # os.environ["MASTER_ADDR"] = "127.0.0.1"
-    os.environ["MASTER_PORT"] = "29500"
-    # os.environ["TORCH_DISTRIBUTED_DEBUG"] = "DETAIL"
-    # os.environ["WORLD_SIZE"] = "2"
-    # os.environ["RANK"] = "1"
 
 
     tic = time()
