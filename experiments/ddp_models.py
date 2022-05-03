@@ -1,0 +1,321 @@
+import os
+import time
+import sys
+import torch
+import torchvision
+import torch.nn as nn
+import torch.optim as optim
+import torchvision.transforms as transforms
+import torch.multiprocessing as mp
+from torch.nn.parallel import DistributedDataParallel as DDP
+import argparse
+from torchvision import datasets, transforms
+# from time import time
+import os
+import torch.nn.functional as F
+import torch.distributed as dist
+from torch.nn.parallel import DistributedDataParallel as DDP
+import torch.multiprocessing as mp
+from datetime import timedelta
+import logging
+batch_size = 100
+momentum = 0.5
+log_interval = 100
+PYTORCH_DIR = './'
+
+# cuda = torch.device('cuda') if torch.cuda else None
+cuda = None
+# device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+device = 'cpu'
+
+
+def preprocess(image_size: 32):
+    if image_size == 32:
+        transform = transforms.Compose(
+            [transforms.ToTensor(),
+             transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+    else:
+        transform = transform = transforms.Compose(
+            [transforms.Resize(image_size),
+             transforms.ToTensor(),
+             transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+
+    transform = transform
+
+    batch_size = 4
+
+    if not os.path.exists("./cifar_data"):
+        trainset = torchvision.datasets.CIFAR10(root='./cifar_data', train=True,
+                                                download=True, transform=transform)
+        testset = torchvision.datasets.CIFAR10(root='./cifar_data', train=False,
+                                               download=True, transform=transform)
+    else:
+        trainset = torchvision.datasets.CIFAR10(root='./cifar_data', train=True,
+                                                download=False, transform=transform)
+        testset = torchvision.datasets.CIFAR10(root='./cifar_data', train=False,
+                                               download=False, transform=transform)
+
+    trainloader = torch.utils.data.DataLoader(trainset, batch_size=batch_size,
+                                              shuffle=True, num_workers=2)
+    testloader = torch.utils.data.DataLoader(testset, batch_size=batch_size,
+                                             shuffle=False, num_workers=2)
+
+    return trainloader, testloader
+
+
+def displayTrainingInput(trainloader, classes):
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    # functions to show an image
+
+    def imshow(img):
+        img = img / 2 + 0.5  # unnormalize
+        npimg = img.numpy()
+        plt.imshow(np.transpose(npimg, (1, 2, 0)))
+        plt.show()
+
+    # get some random training images
+    dataiter = iter(trainloader)
+    images, labels = dataiter.next()
+
+    # show images
+    imshow(torchvision.utils.make_grid(images))
+
+
+def train(modelName, net, criterion, optimizer, trainloader, epochs):
+    for epoch in range(epochs[0], epochs[1]):  # loop over the dataset multiple times
+
+        running_loss, total, correct = 0.0, 1.0, 0.0
+        for i, data in enumerate(trainloader, 0):
+            oldAccuracy = 100. * correct / total
+
+            # get the inputs; data is a list of [inputs, labels]
+            inputs, labels = data
+            if cuda:
+                inputs = inputs.cuda()
+                labels = labels.cuda()
+
+            # zero the parameter gradients
+            optimizer.zero_grad()
+
+            # forward + backward + optimize
+            outputs = net(inputs)
+            loss = criterion(outputs, labels)
+            loss.backward()
+            optimizer.step()
+
+            # print statistics
+            running_loss += loss.item()
+            _, predicted = outputs.max(1)
+            total += labels.size(0)
+            correct += predicted.eq(labels).sum().item()
+            accuracy = 100. * correct / total
+            if i % 2000 == 1999:  # print every 2000 mini-batches
+                print(
+                    f'[{epoch + 1}, {i + 1:5d}] - '
+                    f'loss: {running_loss / 2000:.3f} - '
+                    f'accuracy: {accuracy:.3f}%')
+                running_loss = 0.0
+
+        PATH = './checkpoints/' + modelName + '_cifar_checkpoint.pth'
+        torch.save({
+            "epoch": epoch,
+            "model_state_dict": net.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "loss": running_loss,
+            "accuracy:": 100. * correct / total
+        }, PATH)
+        print('Model Saved')
+    print('Finished Training')
+    return net
+
+
+def eval(net, testloader):
+    correct = 0
+    total = 0
+    # since we're not training, we don't need to calculate the gradients for our outputs
+    with torch.no_grad():
+        for data in testloader:
+            images, labels = data
+            if cuda:
+                images = images.cuda()
+                labels = labels.cuda()
+
+            # calculate outputs by running images through the network
+            outputs = net(images)
+            # the class with the highest energy is what we choose as prediction
+            _, predicted = torch.max(outputs.data, 1)
+            total += labels.size(0)
+            correct += (predicted == labels).sum().item()
+
+    print(f'Accuracy of the network on the 10 test images: {100 * correct // total} %')
+
+
+def displayTestingInput(testloader, classes):
+    from matplotlib.pyplot import imshow
+    
+    dataiter = iter(testloader)
+    images, labels = dataiter.next()
+
+    # print images
+    imshow(torchvision.utils.make_grid(images))
+    print('GroundTruth: ', ' '.join(f'{classes[labels[j]]:5s}' for j in range(4)))
+
+
+def launchTraining(modelName, trainloader, PATH, epochs, testloader, rank, world_size, single_node_log_dir, learning_rate, ip, port, num_epochs):
+    if os.path.exists(PATH):
+        checkpoint = torch.load(PATH)
+
+        # model = torchvision.models.modelName(pretrained=True)
+        model = getattr(torchvision.models, modelName)(pretrained=True)
+        if (cuda):
+            model = model.cuda()
+        model.load_state_dict(checkpoint["model_state_dict"])
+        startEpoch = checkpoint["epoch"]
+        endEpoch = startEpoch + epochs
+        epochs = startEpoch, endEpoch
+    else:
+        model = getattr(torchvision.models, modelName)(pretrained=False)
+        if (cuda):
+            model = model.cuda()
+        startEpoch = 0
+        endEpoch = startEpoch + epochs
+        epochs = startEpoch, endEpoch
+
+    # # device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    # device = 'cpu'
+
+    dist.init_process_group("gloo")
+    # train_dataset = datasets.MNIST(
+    #     'data',
+    #     train=True,
+    #     download=True,
+    #     transform=transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.1307,), (0.3081,))]))
+    # data_loader = torch.utils.data.DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
+    ddp_model = DDP(model)
+
+    model.eval()
+
+    criterion = nn.CrossEntropyLoss()
+    optimizer = optim.SGD(model.parameters(), lr=0.001, momentum=0.9)
+
+    print("Training Started")
+    toc = time.time()
+    # net = train(modelName, model, criterion, optimizer, trainloader, epochs)
+    # train(rank=rank, world_size=world_size, single_node_log_dir=single_node_log_dir, learning_rate=learning_rate,
+    #       ip=ip, port=port, num_epochs=epochs)
+    net = model
+    for epoch in range(1, num_epochs + 1):
+        # train_one_epoch(ddp_model, device, data_loader, optimizer, epoch)
+
+        model.train()
+        for batch_idx, (data, target) in enumerate(trainloader):
+            # data, target = data.to(device), target.to(device)
+            optimizer.zero_grad()
+            output = model(data)
+            loss = F.nll_loss(output, target)
+            loss.backward()
+            optimizer.step()
+            if batch_idx % log_interval == 0:
+                print('Train Epoch: {} [{}/{} ({:.0f}%)]\tLoss: {:.6f}'.format(
+                    epoch, batch_idx * len(data), len(trainloader) * len(data),
+                           100. * batch_idx / len(trainloader), loss.item()))
+        # save_checkpoint(single_node_log_dir, model, optimizer, epoch)
+    tic = time.time()
+    print(tic - toc)
+
+    eval(net, testloader)
+
+    # displayTestingInput(testloader, classes)
+
+
+def launchTrainings(allModels, trainloader, PATHS, epochs, testloader):
+    for PATH, modelName in zip(PATHS, allModels):
+        launchTraining(modelName, trainloader, PATH, epochs, testloader)
+
+
+def create_log_dir():
+    log_dir = os.path.join(PYTORCH_DIR, str(time.time()), 'MNISTDemo')
+    os.makedirs(log_dir)
+    return log_dir
+
+
+def main():
+    # print(torch.cuda.device_count())
+    # print(torch.cuda.current_device())
+    # cuda = torch.device('cuda')
+
+    single_node_log_dir = create_log_dir()
+    print("Log directory:", single_node_log_dir)
+    learning_rate = 0.001
+
+    if not os.path.exists('./checkpoints'):
+        os.makedirs("./checkpoints")
+    classes = ('plane', 'car', 'bird', 'cat',
+               'deer', 'dog', 'frog', 'horse', 'ship', 'truck')
+
+    all_models = ["resnet18", "alexnet", "vgg16", "squeezenet1_0", "densenet161", "googlenet", "shufflenet_v2_x1_0", "mobilenet_v2", \
+                "mobilenet_v3_large", "mobilenet_v3_small", "resnext50_32x4d", "wide_resnet50_2", "mnasnet1_0", "efficientnet_b0", \
+                "efficientnet_b1", "efficientnet_b2", "efficientnet_b3", "efficientnet_b4", "efficientnet_b5", "efficientnet_b6", \
+                "efficientnet_b7", "regnet_y_400mf", "regnet_y_800mf", "regnet_y_1_6gf", "regnet_y_3_2gf", "regnet_y_8gf", \
+                "regnet_y_16gf", "regnet_y_32gf", "regnet_y_128gf", "regnet_x_400mf", "regnet_x_800mf", "regnet_x_1_6gf", \
+                "regnet_x_3_2gf", "regnet_x_8gf", "regnet_x_16gf", "regnet_x_32gf", "vit_b_16", "vit_b_32", "vit_l_16", \
+                "vit_l_32", "convnext_tiny", "convnext_small", "convnext_base", "convnext_large"]
+
+    if len(sys.argv) == 2:
+        #TODO review this piece to match else block
+        trainloader, testloader = preprocess()
+
+        print(f"The training will go on for all trainings in the pytorch hub models. Models that will be trained are: {all_models}")
+
+        epochs = int(sys.argv[1])
+        print(all_models, '\n', epochs)
+
+        PATHS = ["./checkpoints/" + model + "_cifar_checkpoint.pth" for model in all_models]
+
+        launchTrainings(all_models, trainloader, PATHS, epochs, testloader)
+    else:
+        # modelName = sys.argv[1]
+        # epochs = int(sys.argv[2])
+        # image_size = int(sys.argv[3])
+
+        parser = argparse.ArgumentParser()
+        parser.add_argument("--model", type=str, help="model name", default="resnet18", required=False, choices=all_models)
+        parser.add_argument("--epochs", type=int, help="number of epochs", default=1, required=False)
+        parser.add_argument("--length", type=int, help="image length (image size = length^2)", default=32, required=False)
+        parser.add_argument("--rank", type=int, help="process rank", default=0, required=False)
+        parser.add_argument("--size", type=int, help="world size", default=2, required=False)
+        parser.add_argument("--ip", type=str, help="master ip", default="10.188.75.1", required=False)
+        parser.add_argument("--port", type=int, help="master port", default=29500, required=False)
+        parser.add_argument("--device", type=str, help="network device name", default="ens3", required=False)
+
+        args = parser.parse_args()
+        rank = args.rank
+        os.environ["RANK"] = str(rank)
+        print(f'rank={rank}')
+        world_size = args.size
+        os.environ["WORLD_SIZE"] = str(world_size)
+        ip = args.ip
+        os.environ["MASTER_ADDR"] = str(ip)
+        port = args.port
+        os.environ["MASTER_PORT"] = str(port)
+        device = args.device
+        os.environ["GLOO_SOCKET_IFNAME"] = str(device)
+        model = args.model
+        epochs = args.epochs
+        length = args.length
+
+        trainloader, testloader = preprocess(length)
+
+        PATH = "./checkpoints/" + model + "_cifar_checkpoint.pth"
+        print(f'{model} will be trained for {epochs} epochs with image size {length}')
+        launchTraining(model, trainloader, PATH, epochs, testloader, rank, world_size, single_node_log_dir, learning_rate, ip, port, epochs)
+
+
+
+    # displayTrainingInput(trainloader, classes)
+
+
+if __name__ == '__main__':
+    main()
