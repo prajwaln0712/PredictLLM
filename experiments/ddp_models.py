@@ -210,17 +210,23 @@ def launchTraining(modelName, trainloader, PATH, epochs, testloader, rank, world
         # train_one_epoch(ddp_model, device, data_loader, optimizer, epoch)
 
         model.train()
+        # epoch_loss = 0.0
         for batch_idx, (data, target) in enumerate(trainloader):
             # data, target = data.to(device), target.to(device)
             optimizer.zero_grad()
             output = model(data)
             loss = F.nll_loss(output, target)
+            # epoch_loss += loss.data[0]
             loss.backward()
+            # average_gradients(model)
             optimizer.step()
             if batch_idx % log_interval == 0:
                 print('Train Epoch: {} [{}/{} ({:.0f}%)]\tLoss: {:.6f}'.format(
                     epoch, batch_idx * len(data), len(trainloader) * len(data),
                            100. * batch_idx / len(trainloader), loss.item()))
+                # print('Rank ',
+                #       dist.get_rank(), ', epoch ', epoch, ': ',
+                #       epoch_loss / num_batches)
         # save_checkpoint(single_node_log_dir, model, optimizer, epoch)
     tic = time.time()
     print(tic - toc)
@@ -281,7 +287,7 @@ def main():
         # image_size = int(sys.argv[3])
 
         parser = argparse.ArgumentParser()
-        parser.add_argument("--model", type=str, help="model name", default="resnet18", required=False, choices=all_models)
+        parser.add_argument("--model", type=str, help="model name", default="squeezenet1_0", required=False, choices=all_models)
         parser.add_argument("--epochs", type=int, help="number of epochs", default=1, required=False)
         parser.add_argument("--length", type=int, help="image length (image size = length^2)", default=32, required=False)
         parser.add_argument("--rank", type=int, help="process rank", default=0, required=False)
