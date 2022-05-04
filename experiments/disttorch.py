@@ -60,7 +60,6 @@ def train_one_epoch(model, device, data_loader, optimizer, epoch):
                 100. * batch_idx / len(data_loader), loss.item()))
 
 
-
 def save_checkpoint(log_dir, model, optimizer, epoch):
   filepath = log_dir + '/checkpoint-{epoch}.pth.tar'.format(epoch=epoch)
   state = {
@@ -98,7 +97,9 @@ def train(rank, world_size,  single_node_log_dir, learning_rate, ip, port, num_e
   for epoch in range(1, num_epochs + 1):
     train_one_epoch(ddp_model, device, data_loader, optimizer, epoch)
     save_checkpoint(single_node_log_dir, model, optimizer, epoch)
-    
+
+  dist.destroy_process_group()
+
 
 def test(log_dir):
   device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -129,9 +130,7 @@ def main():
 
     ip = "10.188.75.1"
     port = 29500
-    num_epochs = 1
-
-
+    # num_epochs = 3
 
     # os.environ["TORCH_DISTRIBUTED_DEBUG"] = "DETAIL"
     # os.environ["TORCH_SHOW_CPP_STACKTRACES"] = "1"
@@ -150,27 +149,25 @@ def main():
     parser.add_argument("--size", type=int, help="world size", default=2, required=False)
     parser.add_argument("--ip", type=str, help="master ip", default="10.188.75.1", required=False)
     parser.add_argument("--port", type=int, help="master port", default=29500, required=False)
-    parser.add_argument("--device", type=str, help="network device name", default="mpqemubr0", required=False)
+    parser.add_argument("--iface", type=str, help="network device name", default="ens3", required=False)
+    parser.add_argument("--epoch", type=int, help="numer of epochs", default="1", required=False)
 
     args = parser.parse_args()
+    num_epochs = args.epoch
     rank = args.rank
     os.environ["RANK"] = str(rank)
     print(f'rank={rank}')
-
     world_size = args.size
     os.environ["WORLD_SIZE"] = str(world_size)
-
     ip = args.ip
     os.environ["MASTER_ADDR"] = str(ip)
-
     port = args.port
     os.environ["MASTER_PORT"] = str(port)
-
-    device = args.device
-    os.environ["GLOO_SOCKET_IFNAME"] = str(device)
+    iface = args.iface
+    os.environ["GLOO_SOCKET_IFNAME"] = str(iface)
 
     train(rank=rank, world_size=world_size, single_node_log_dir=single_node_log_dir, learning_rate=learning_rate, ip=ip, port=port, num_epochs=num_epochs)
-
+    test(single_node_log_dir)
 
 if __name__=="__main__":
     # Environment variables which need to be
