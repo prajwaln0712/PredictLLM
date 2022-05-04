@@ -273,19 +273,19 @@ def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, w
             # average_gradients(model)
             optimizer.step()
 
-            #not sure about this accuracy calculation
-            running_loss += loss.item()
-            _, predicted = output.max(1)
-            total += target.size(0)
-            correct += predicted.eq(target).sum().item()
-            accuracy = 100. * correct / total
-
-            # #test this to see if there is any difference in calculating the accuracy:
+            # # accuracy calculation
             # running_loss += loss.item()
-            # _, predicted = torch.max(output, dim=1)
+            # _, predicted = output.max(1)
             # total += target.size(0)
-            # correct += torch.sum(predicted == target).item()
+            # correct += predicted.eq(target).sum().item()
             # accuracy = 100. * correct / total
+
+            # alternative equivalent accuracy calculation
+            running_loss += loss.item()
+            _, predicted = torch.max(output, dim=1)
+            total += target.size(0)
+            correct += torch.sum(predicted == target).item()
+            accuracy = 100. * correct / total
 
 
             if batch_idx % log_interval == 0:
