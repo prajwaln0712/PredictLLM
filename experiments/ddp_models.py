@@ -21,7 +21,7 @@ import logging
 
 PYTORCH_DIR = './'
 batch_size = 100
-momentum = 0.5
+momentum = 0.25
 log_interval = 100
 learning_rate = 0.00001
 # cuda = torch.device('cuda') if torch.cuda else None
@@ -70,13 +70,15 @@ def preprocess_mnist(image_size: 32):
         transform = transforms.Compose(
             [transforms.Lambda(lambda image: image.convert('RGB')),
              transforms.ToTensor(),
-             transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+             # transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+             transforms.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))])
     else:
         transform = transform = transforms.Compose(
             [transforms.Lambda(lambda image: image.convert('RGB')),
              transforms.Resize(image_size),
              transforms.ToTensor(),
-             transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+             # transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+             transforms.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))])
 
     train_dataset = datasets.MNIST(
         'data',
@@ -275,6 +277,14 @@ def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, w
             total += target.size(0)
             correct += predicted.eq(target).sum().item()
             accuracy = 100. * correct / total
+
+            # #test this to see if there is any difference in calculating the accuracy:
+            # running_loss += loss.item()
+            # _, predicted = torch.max(output, dim=1)
+            # total += target.size(0)
+            # correct += torch.sum(predicted == target).item()
+            # accuracy = 100. * correct / total
+
 
             if batch_idx % log_interval == 0:
                 print('Train Epoch: {} [{}/{} ({:.0f}%)]\tLoss: {:.6f}\tAccuracy: {:.2f}%'.format(
