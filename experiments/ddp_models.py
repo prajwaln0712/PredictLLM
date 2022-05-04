@@ -19,11 +19,13 @@ import torch.multiprocessing as mp
 from datetime import timedelta
 import logging
 
+#TODO: add args for momentum, lr, batch_size, dataset?
 PYTORCH_DIR = './'
+log_interval = 100  # multiple of the batch size (e.g. will print an update every batch_size * log_interval)
 batch_size = 100
 momentum = 0.25
-log_interval = 100
 learning_rate = 0.00001
+
 # cuda = torch.device('cuda') if torch.cuda else None
 # device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 # device = 'cpu'
@@ -112,119 +114,119 @@ def load_checkpoint(log_dir, epoch=1):
   return torch.load(filepath)
 
 
-def displayTrainingInput(trainloader, classes):
-    import matplotlib.pyplot as plt
-    import numpy as np
-
-    # functions to show an image
-    def imshow(img):
-        img = img / 2 + 0.5  # unnormalize
-        npimg = img.numpy()
-        plt.imshow(np.transpose(npimg, (1, 2, 0)))
-        plt.show()
-
-    # get some random training images
-    dataiter = iter(trainloader)
-    images, labels = dataiter.next()
-
-    # show images
-    imshow(torchvision.utils.make_grid(images))
-
-
-def train(modelName, net, criterion, optimizer, trainloader, epochs):
-    for epoch in range(epochs[0], epochs[1]):  # loop over the dataset multiple times
-
-        running_loss, total, correct = 0.0, 1.0, 0.0
-        for i, data in enumerate(trainloader, 0):
-            oldAccuracy = 100. * correct / total
-
-            # get the inputs; data is a list of [inputs, labels]
-            inputs, labels = data
-            if cuda:
-                inputs = inputs.cuda()
-                labels = labels.cuda()
-
-            # zero the parameter gradients
-            optimizer.zero_grad()
-
-            # forward + backward + optimize
-            outputs = net(inputs)
-            loss = criterion(outputs, labels)
-            loss.backward()
-            optimizer.step()
-
-            # print statistics
-            running_loss += loss.item()
-            _, predicted = outputs.max(1)
-            total += labels.size(0)
-            correct += predicted.eq(labels).sum().item()
-            accuracy = 100. * correct / total
-            if i % 2000 == 1999:  # print every 2000 mini-batches
-                print(
-                    f'[{epoch + 1}, {i + 1:5d}] - '
-                    f'loss: {running_loss / 2000:.3f} - '
-                    f'accuracy: {accuracy:.3f}%')
-                running_loss = 0.0
-
-        PATH = './checkpoints/' + modelName + '_cifar_checkpoint.pth'
-        torch.save({
-            "epoch": epoch,
-            "model_state_dict": net.state_dict(),
-            "optimizer_state_dict": optimizer.state_dict(),
-            "loss": running_loss,
-            "accuracy:": 100. * correct / total
-        }, PATH)
-        print('Model Saved')
-    print('Finished Training')
-    return net
+# def displayTrainingInput(trainloader, classes):
+#     import matplotlib.pyplot as plt
+#     import numpy as np
+#
+#     # functions to show an image
+#     def imshow(img):
+#         img = img / 2 + 0.5  # unnormalize
+#         npimg = img.numpy()
+#         plt.imshow(np.transpose(npimg, (1, 2, 0)))
+#         plt.show()
+#
+#     # get some random training images
+#     dataiter = iter(trainloader)
+#     images, labels = dataiter.next()
+#
+#     # show images
+#     imshow(torchvision.utils.make_grid(images))
 
 
-def eval(net, testloader):
-    correct = 0
-    total = 0
-    # since we're not training, we don't need to calculate the gradients for our outputs
-    with torch.no_grad():
-        for data in testloader:
-            images, labels = data
-            # if cuda:
-            #     images = images.cuda()
-            #     labels = labels.cuda()
+# def train(modelName, net, criterion, optimizer, trainloader, epochs):
+#     for epoch in range(epochs[0], epochs[1]):  # loop over the dataset multiple times
+#
+#         running_loss, total, correct = 0.0, 1.0, 0.0
+#         for i, data in enumerate(trainloader, 0):
+#             oldAccuracy = 100. * correct / total
+#
+#             # get the inputs; data is a list of [inputs, labels]
+#             inputs, labels = data
+#             if cuda:
+#                 inputs = inputs.cuda()
+#                 labels = labels.cuda()
+#
+#             # zero the parameter gradients
+#             optimizer.zero_grad()
+#
+#             # forward + backward + optimize
+#             outputs = net(inputs)
+#             loss = criterion(outputs, labels)
+#             loss.backward()
+#             optimizer.step()
+#
+#             # print statistics
+#             running_loss += loss.item()
+#             _, predicted = outputs.max(1)
+#             total += labels.size(0)
+#             correct += predicted.eq(labels).sum().item()
+#             accuracy = 100. * correct / total
+#             if i % 2000 == 1999:  # print every 2000 mini-batches
+#                 print(
+#                     f'[{epoch + 1}, {i + 1:5d}] - '
+#                     f'loss: {running_loss / 2000:.3f} - '
+#                     f'accuracy: {accuracy:.3f}%')
+#                 running_loss = 0.0
+#
+#         PATH = './checkpoints/' + modelName + '_cifar_checkpoint.pth'
+#         torch.save({
+#             "epoch": epoch,
+#             "model_state_dict": net.state_dict(),
+#             "optimizer_state_dict": optimizer.state_dict(),
+#             "loss": running_loss,
+#             "accuracy:": 100. * correct / total
+#         }, PATH)
+#         print('Model Saved')
+#     print('Finished Training')
+#     return net
 
-            # calculate outputs by running images through the network
-            outputs = net(images)
-            # the class with the highest energy is what we choose as prediction
-            _, predicted = torch.max(outputs.data, 1)
-            total += labels.size(0)
-            correct += (predicted == labels).sum().item()
 
-    print(f'Accuracy of the network on {total} test images: {100 * correct // total} %')
+# def eval(net, testloader):
+#     correct = 0
+#     total = 0
+#     # since we're not training, we don't need to calculate the gradients for our outputs
+#     with torch.no_grad():
+#         for data in testloader:
+#             images, labels = data
+#             # if cuda:
+#             #     images = images.cuda()
+#             #     labels = labels.cuda()
+#
+#             # calculate outputs by running images through the network
+#             outputs = net(images)
+#             # the class with the highest energy is what we choose as prediction
+#             _, predicted = torch.max(outputs.data, 1)
+#             total += labels.size(0)
+#             correct += (predicted == labels).sum().item()
+#
+#     print(f'Accuracy of the network on {total} test images: {100 * correct // total} %')
 
 
-def displayTestingInput(testloader, classes):
-    from matplotlib.pyplot import imshow
-    
-    dataiter = iter(testloader)
-    images, labels = dataiter.next()
+# def displayTestingInput(testloader, classes):
+#     from matplotlib.pyplot import imshow
+#
+#     dataiter = iter(testloader)
+#     images, labels = dataiter.next()
+#
+#     # print images
+#     imshow(torchvision.utils.make_grid(images))
+#     print('GroundTruth: ', ' '.join(f'{classes[labels[j]]:5s}' for j in range(4)))
 
-    # print images
-    imshow(torchvision.utils.make_grid(images))
-    print('GroundTruth: ', ' '.join(f'{classes[labels[j]]:5s}' for j in range(4)))
 
-
-def average_gradients(model):
-    """ Gradient averaging. """
-    size = float(dist.get_world_size())
-    for param in model.parameters():
-        # dist.all_reduce(param.grad.data, op=dist.reduce_op.SUM, group=0)
-        dist.all_reduce(param.grad.data, op=dist.reduce_op.SUM)
-        param.grad.data /= size
+# def average_gradients(model):
+#     """ Gradient averaging. """
+#     size = float(dist.get_world_size())
+#     for param in model.parameters():
+#         # dist.all_reduce(param.grad.data, op=dist.reduce_op.SUM, group=0)
+#         dist.all_reduce(param.grad.data, op=dist.reduce_op.SUM)
+#         param.grad.data /= size
 
 
 def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, world_size, single_node_log_dir, learning_rate, ip, port):
     if os.path.exists(PATH):
         checkpoint = torch.load(PATH)
 
-        model = getattr(torchvision.models, modelName)(pretrained=False) #pretrained matters after you load checkpoint? I dont think so
+        model = getattr(torchvision.models, modelName)(pretrained=True) #pretrained matters after you load checkpoint? I dont think so
         # if (cuda):
         #     model = model.cuda()
         model.load_state_dict(checkpoint["model_state_dict"])
@@ -232,7 +234,7 @@ def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, w
         # endEpoch = startEpoch + num_epochs
         # epochs = startEpoch, endEpoch
     else:
-        model = getattr(torchvision.models, modelName)(pretrained=False)
+        model = getattr(torchvision.models, modelName)(pretrained=True)
         # if (cuda):
         #     model = model.cuda()
         # startEpoch = 0
@@ -386,7 +388,7 @@ def main():
         print(f'{model} will be trained for {epochs} epochs with image size {length}')
         launchTraining(model, trainloader, PATH, epochs, testloader, rank, world_size, single_node_log_dir, learning_rate, ip, port)
 
-    # displayTrainingInput(trainloader, classes)
+    displayTrainingInput(trainloader, classes)
 
     # if rank==0:
     #     eval(model, testloader)
