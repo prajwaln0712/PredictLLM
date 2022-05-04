@@ -83,19 +83,7 @@ def create_log_dir():
 
 def train(rank, world_size,  single_node_log_dir, learning_rate, ip, port, num_epochs):
   device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-  # print(f'dist.is_available()={torch.distributed.is_available()}')
-  # print(f'dist.is_initialized()={torch.distributed.is_initialized()}')
-
-  # dist.init_process_group("gloo", rank=rank, world_size=world_size, init_method=f'tcp://{ip}:{port}')
-  # server_store = dist.TCPStore(ip, port, 2, True, timedelta(seconds=30))
-  # dist.init_process_group("gloo", rank=rank, world_size=world_size, store=server_store)
-  # dist.init_process_group("gloo", rank=rank, world_size=world_size)
-  # dist.init_process_group("gloo", init_method="env://")
   dist.init_process_group("gloo")
-
-  # print(f'dist.is_available()={torch.distributed.is_available()}')
-  # print(f'dist.is_initialized()={torch.distributed.is_initialized()}')
-  # print(f'rank = {dist.get_rank()}')
 
   train_dataset = datasets.MNIST(
     'data', 

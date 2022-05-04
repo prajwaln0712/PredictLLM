@@ -40,9 +40,8 @@ def preprocess(image_size: 32):
              transforms.ToTensor(),
              transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
 
-    transform = transform
-
-    batch_size = 4
+    # transform = transform
+    # batch_size = 4
 
     if not os.path.exists("./cifar_data"):
         trainset = torchvision.datasets.CIFAR10(root='./cifar_data', train=True,
@@ -56,11 +55,43 @@ def preprocess(image_size: 32):
                                                download=False, transform=transform)
 
     trainloader = torch.utils.data.DataLoader(trainset, batch_size=batch_size,
-                                              shuffle=True, num_workers=2)
+                                              shuffle=True)
     testloader = torch.utils.data.DataLoader(testset, batch_size=batch_size,
-                                             shuffle=False, num_workers=2)
+                                             shuffle=False)
 
     return trainloader, testloader
+
+
+def preprocess_mnist(image_size: 32):
+    train_dataset = datasets.MNIST(
+        'data',
+        train=True,
+        download=True,
+        transform=transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.1307,), (0.3081,))]))
+    test_dataset = datasets.MNIST(
+        'data',
+        train=False,
+        download=True,
+        transform=transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.1307,), (0.3081,))]))
+
+    train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
+    test_loader = torch.utils.data.DataLoader(test_dataset, batch_size=batch_size, shuffle=True)
+
+    return train_loader, test_loader
+
+
+def save_checkpoint(log_dir, model, optimizer, epoch):
+  filepath = log_dir + '/checkpoint-{epoch}.pth.tar'.format(epoch=epoch)
+  state = {
+    'model': model.state_dict(),
+    'optimizer': optimizer.state_dict(),
+  }
+  torch.save(state, filepath)
+
+
+def load_checkpoint(log_dir, epoch=1):
+  filepath = log_dir + '/checkpoint-{epoch}.pth.tar'.format(epoch=epoch)
+  return torch.load(filepath)
 
 
 def displayTrainingInput(trainloader, classes):
@@ -163,40 +194,39 @@ def displayTestingInput(testloader, classes):
     print('GroundTruth: ', ' '.join(f'{classes[labels[j]]:5s}' for j in range(4)))
 
 
-def launchTraining(modelName, trainloader, PATH, epochs, testloader, rank, world_size, single_node_log_dir, learning_rate, ip, port, num_epochs):
+def average_gradients(model):
+    """ Gradient averaging. """
+    size = float(dist.get_world_size())
+    for param in model.parameters():
+        dist.all_reduce(param.grad.data, op=dist.reduce_op.SUM, group=0)
+        param.grad.data /= size
+
+
+def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, world_size, single_node_log_dir, learning_rate, ip, port):
     if os.path.exists(PATH):
         checkpoint = torch.load(PATH)
 
-        # model = torchvision.models.modelName(pretrained=True)
-        model = getattr(torchvision.models, modelName)(pretrained=True)
-        if (cuda):
-            model = model.cuda()
+        model = getattr(torchvision.models, modelName)(pretrained=True) #pretrained matters after you load checkpoint? I dont think so
+        # if (cuda):
+        #     model = model.cuda()
         model.load_state_dict(checkpoint["model_state_dict"])
-        startEpoch = checkpoint["epoch"]
-        endEpoch = startEpoch + epochs
-        epochs = startEpoch, endEpoch
+        # startEpoch = checkpoint["epoch"]
+        # endEpoch = startEpoch + num_epochs
+        # epochs = startEpoch, endEpoch
     else:
         model = getattr(torchvision.models, modelName)(pretrained=False)
-        if (cuda):
-            model = model.cuda()
-        startEpoch = 0
-        endEpoch = startEpoch + epochs
-        epochs = startEpoch, endEpoch
+        # if (cuda):
+        #     model = model.cuda()
+        # startEpoch = 0
+        # endEpoch = startEpoch + num_epochs
+        # epochs = startEpoch, endEpoch
 
     # # device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     # device = 'cpu'
 
     dist.init_process_group("gloo")
-    # train_dataset = datasets.MNIST(
-    #     'data',
-    #     train=True,
-    #     download=True,
-    #     transform=transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.1307,), (0.3081,))]))
-    # data_loader = torch.utils.data.DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
     ddp_model = DDP(model)
-
-    model.eval()
-
+    # model.eval()
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.SGD(model.parameters(), lr=0.001, momentum=0.9)
 
@@ -205,9 +235,10 @@ def launchTraining(modelName, trainloader, PATH, epochs, testloader, rank, world
     # net = train(modelName, model, criterion, optimizer, trainloader, epochs)
     # train(rank=rank, world_size=world_size, single_node_log_dir=single_node_log_dir, learning_rate=learning_rate,
     #       ip=ip, port=port, num_epochs=epochs)
-    net = model
+    # net = model
     for epoch in range(1, num_epochs + 1):
         # train_one_epoch(ddp_model, device, data_loader, optimizer, epoch)
+        running_loss, total, correct = 0.0, 1.0, 0.0
 
         model.train()
         # epoch_loss = 0.0
@@ -220,18 +251,27 @@ def launchTraining(modelName, trainloader, PATH, epochs, testloader, rank, world
             loss.backward()
             # average_gradients(model)
             optimizer.step()
+
+            running_loss += loss.item()
+            _, predicted = output.max(1)
+            total += target.size(0)
+            correct += predicted.eq(target).sum().item()
+            accuracy = 100. * correct / total
+
             if batch_idx % log_interval == 0:
-                print('Train Epoch: {} [{}/{} ({:.0f}%)]\tLoss: {:.6f}'.format(
+                print('Train Epoch: {} [{}/{} ({:.0f}%)]\tLoss: {:.6f}\tAccuracy: {:.2f}'.format(
                     epoch, batch_idx * len(data), len(trainloader) * len(data),
-                           100. * batch_idx / len(trainloader), loss.item()))
-                # print('Rank ',
-                #       dist.get_rank(), ', epoch ', epoch, ': ',
-                #       epoch_loss / num_batches)
+                           100. * batch_idx / len(trainloader), loss.item(), accuracy))
+                # print(
+                #     f'[{epoch}, {batch_idx:5d}] - '
+                #     f'loss: {running_loss / batch_size:.3f} - '
+                #     f'accuracy: {accuracy:.3f}%')
+                # running_loss = 0.0
         # save_checkpoint(single_node_log_dir, model, optimizer, epoch)
     tic = time.time()
-    print(tic - toc)
+    print(f'Elapsed training time: {tic - toc} (s)')
 
-    eval(net, testloader)
+    eval(model, testloader)
 
     # displayTestingInput(testloader, classes)
 
@@ -242,7 +282,7 @@ def launchTrainings(allModels, trainloader, PATHS, epochs, testloader):
 
 
 def create_log_dir():
-    log_dir = os.path.join(PYTORCH_DIR, str(time.time()), 'MNISTDemo')
+    log_dir = os.path.join(PYTORCH_DIR, str(time.time()), 'log')
     os.makedirs(log_dir)
     return log_dir
 
@@ -258,8 +298,8 @@ def main():
 
     if not os.path.exists('./checkpoints'):
         os.makedirs("./checkpoints")
-    classes = ('plane', 'car', 'bird', 'cat',
-               'deer', 'dog', 'frog', 'horse', 'ship', 'truck')
+    # classes = ('plane', 'car', 'bird', 'cat',
+    #            'deer', 'dog', 'frog', 'horse', 'ship', 'truck')
 
     all_models = ["resnet18", "alexnet", "vgg16", "squeezenet1_0", "densenet161", "googlenet", "shufflenet_v2_x1_0", "mobilenet_v2", \
                 "mobilenet_v3_large", "mobilenet_v3_small", "resnext50_32x4d", "wide_resnet50_2", "mnasnet1_0", "efficientnet_b0", \
@@ -269,56 +309,42 @@ def main():
                 "regnet_x_3_2gf", "regnet_x_8gf", "regnet_x_16gf", "regnet_x_32gf", "vit_b_16", "vit_b_32", "vit_l_16", \
                 "vit_l_32", "convnext_tiny", "convnext_small", "convnext_base", "convnext_large"]
 
-    if len(sys.argv) == 2:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", type=str, help="model name", default="squeezenet1_0", required=False, choices=all_models)
+    parser.add_argument("--epochs", type=int, help="number of epochs", default=1, required=False)
+    parser.add_argument("--length", type=int, help="image length (image size = length^2)", default=32, required=False)
+    parser.add_argument("--rank", type=int, help="process rank", default=0, required=False)
+    parser.add_argument("--size", type=int, help="world size", default=2, required=False)
+    parser.add_argument("--ip", type=str, help="master ip", default="10.188.75.1", required=False)
+    parser.add_argument("--port", type=int, help="master port", default=29500, required=False)
+    parser.add_argument("--device", type=str, help="network device name", default="ens3", required=False)
+    args = parser.parse_args()
+    rank = args.rank
+    os.environ["RANK"] = str(rank)
+    print(f'rank={rank}')
+    world_size = args.size
+    os.environ["WORLD_SIZE"] = str(world_size)
+    ip = args.ip
+    os.environ["MASTER_ADDR"] = str(ip)
+    port = args.port
+    os.environ["MASTER_PORT"] = str(port)
+    device = args.device
+    os.environ["GLOO_SOCKET_IFNAME"] = str(device)
+    model = args.model
+    epochs = args.epochs
+    length = args.length
+
+    if model == "all":
         #TODO review this piece to match else block
-        trainloader, testloader = preprocess()
-
-        print(f"The training will go on for all trainings in the pytorch hub models. Models that will be trained are: {all_models}")
-
-        epochs = int(sys.argv[1])
-        print(all_models, '\n', epochs)
-
+        trainloader, testloader = preprocess(length)
+        print(f'all models will be trained for {epochs} epochs with image size {length}')
         PATHS = ["./checkpoints/" + model + "_cifar_checkpoint.pth" for model in all_models]
-
         launchTrainings(all_models, trainloader, PATHS, epochs, testloader)
     else:
-        # modelName = sys.argv[1]
-        # epochs = int(sys.argv[2])
-        # image_size = int(sys.argv[3])
-
-        parser = argparse.ArgumentParser()
-        parser.add_argument("--model", type=str, help="model name", default="squeezenet1_0", required=False, choices=all_models)
-        parser.add_argument("--epochs", type=int, help="number of epochs", default=1, required=False)
-        parser.add_argument("--length", type=int, help="image length (image size = length^2)", default=32, required=False)
-        parser.add_argument("--rank", type=int, help="process rank", default=0, required=False)
-        parser.add_argument("--size", type=int, help="world size", default=2, required=False)
-        parser.add_argument("--ip", type=str, help="master ip", default="10.188.75.1", required=False)
-        parser.add_argument("--port", type=int, help="master port", default=29500, required=False)
-        parser.add_argument("--device", type=str, help="network device name", default="ens3", required=False)
-
-        args = parser.parse_args()
-        rank = args.rank
-        os.environ["RANK"] = str(rank)
-        print(f'rank={rank}')
-        world_size = args.size
-        os.environ["WORLD_SIZE"] = str(world_size)
-        ip = args.ip
-        os.environ["MASTER_ADDR"] = str(ip)
-        port = args.port
-        os.environ["MASTER_PORT"] = str(port)
-        device = args.device
-        os.environ["GLOO_SOCKET_IFNAME"] = str(device)
-        model = args.model
-        epochs = args.epochs
-        length = args.length
-
         trainloader, testloader = preprocess(length)
-
         PATH = "./checkpoints/" + model + "_cifar_checkpoint.pth"
         print(f'{model} will be trained for {epochs} epochs with image size {length}')
-        launchTraining(model, trainloader, PATH, epochs, testloader, rank, world_size, single_node_log_dir, learning_rate, ip, port, epochs)
-
-
+        launchTraining(model, trainloader, PATH, epochs, testloader, rank, world_size, single_node_log_dir, learning_rate, ip, port)
 
     # displayTrainingInput(trainloader, classes)
 
