@@ -247,7 +247,7 @@ def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, w
     dist.init_process_group("gloo")
     ddp_model = DDP(model)
     # model.eval()
-    criterion = nn.CrossEntropyLoss()
+    # criterion = nn.CrossEntropyLoss()
     # optimizer = optim.SGD(model.parameters(), lr=0.001, momentum=0.9)
     optimizer = optim.SGD(model.parameters(), lr=learning_rate, momentum=momentum)
 
@@ -267,11 +267,14 @@ def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, w
             # data, target = data.to(device), target.to(device)
             optimizer.zero_grad()
             output = model(data)
-            loss = F.nll_loss(output, target)
+            # loss = F.nll_loss(output, target)
+            # loss = nn.CrossEntropyLoss(output, target)
+            loss = F.cross_entropy(output, target)
             # epoch_loss += loss.data[0]
             loss.backward()
             # average_gradients(model)
             optimizer.step()
+
 
             # # accuracy calculation
             # running_loss += loss.item()
@@ -388,7 +391,7 @@ def main():
         print(f'{model} will be trained for {epochs} epochs with image size {length}')
         launchTraining(model, trainloader, PATH, epochs, testloader, rank, world_size, single_node_log_dir, learning_rate, ip, port)
 
-    displayTrainingInput(trainloader, classes)
+    # displayTrainingInput(trainloader, classes)
 
     # if rank==0:
     #     eval(model, testloader)
