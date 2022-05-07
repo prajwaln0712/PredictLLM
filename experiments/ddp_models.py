@@ -311,7 +311,7 @@ def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, w
 
     if rank == 0:
         save_checkpoint(single_node_log_dir, model, optimizer, num_epochs)
-        eval(model, testloader)
+        #eval(model, testloader)
 
     # displayTestingInput(testloader, classes)
     try:
