@@ -15,6 +15,7 @@ import os
 import torch.nn.functional as F
 import torch.distributed as dist
 from torch.nn.parallel import DistributedDataParallel as DDP
+from torch.utils.data.distributed import DistributedSampler
 import torch.multiprocessing as mp
 from datetime import timedelta
 import logging
@@ -32,7 +33,7 @@ learning_rate = 0.00001
 cuda = None
 
 
-def preprocess_cifar(image_size: 32):
+def preprocess_cifar(image_size: 32, world_size, rank):
     if image_size == 32:
         transform = transforms.Compose(
             [transforms.ToTensor(),
@@ -45,9 +46,6 @@ def preprocess_cifar(image_size: 32):
              # transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
              transforms.Normalize((0.49139968, 0.48215827, 0.44653124), (0.24703233, 0.24348505, 0.26158768))])
 
-    # transform = transform
-    # batch_size = 4
-
     if not os.path.exists("./cifar_data"):
         trainset = torchvision.datasets.CIFAR10(root='./cifar_data', train=True,
                                                 download=True, transform=transform)
@@ -59,10 +57,19 @@ def preprocess_cifar(image_size: 32):
         testset = torchvision.datasets.CIFAR10(root='./cifar_data', train=False,
                                                download=False, transform=transform)
 
-    trainloader = torch.utils.data.DataLoader(trainset, batch_size=batch_size,
-                                              shuffle=True)
     testloader = torch.utils.data.DataLoader(testset, batch_size=batch_size,
                                              shuffle=False)
+
+    sampler = DistributedSampler(trainset, num_replicas=world_size, rank=rank, shuffle=False, drop_last=False)
+    trainloader = torch.utils.data.DataLoader(
+            trainset, batch_size=batch_size, shuffle=False, sampler=sampler, pin_memory=False, num_workers=0)
+
+    # def prepare(rank, world_size, batch_size=32, pin_memory=False, num_workers=0):
+    #     dataset = Your_Dataset()
+    #     sampler = DistributedSampler(dataset, num_replicas=world_size, rank=rank, shuffle=False, drop_last=False)
+    #     dataloader = DataLoader(dataset, batch_size=batch_size, pin_memory=pin_memory, num_workers=num_workers,
+    #                             drop_last=False, shuffle=False, sampler=sampler)
+    #     return dataloader
 
     return trainloader, testloader
 
@@ -245,6 +252,7 @@ def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, w
     # device = 'cpu'
 
     dist.init_process_group("gloo")
+    # ddp_model = DDP(model, device_ids=[rank], output_device=rank, find_unused_parameters=True)
     ddp_model = DDP(model)
     # model.eval()
     # criterion = nn.CrossEntropyLoss()
@@ -378,14 +386,14 @@ def main():
     epochs = args.epochs
     length = args.length
 
-    trainloader, testloader = preprocess_cifar(length)
+    trainloader, testloader = preprocess_cifar(length, world_size, rank)
     # trainloader, testloader = preprocess_mnist(length)
 
     if model == "all":
         #TODO review this piece to match else block
         print(f'all models will be trained for {epochs} epochs with image size {length}')
         PATHS = ["./checkpoints/" + model + "_cifar_checkpoint.pth" for model in all_models]
-        launchTrainings(all_models, trainloader, PATHS, epochs, testloader)
+        launchTrainings(all_models, trainloaders, PATHS, epochs, testloader)
     else:
         PATH = "./checkpoints/" + model + "_cifar_checkpoint.pth"
         print(f'{model} will be trained for {epochs} epochs with image size {length}')
