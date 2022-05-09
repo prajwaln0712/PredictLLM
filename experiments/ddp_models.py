@@ -315,7 +315,8 @@ def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, w
 
     dist.destroy_process_group()
     tic = time.time()
-    print(f'Elapsed training time: {(tic - toc):.2f}s')
+    if rank == 0:
+        print(f'Elapsed training time: {(tic - toc):.2f}s')
 
     if rank == 0:
         save_checkpoint(single_node_log_dir, model, optimizer, num_epochs)
