@@ -44,12 +44,17 @@ kw_args = {'aux_logits': False, 'init_weights': False} if arch == 'googlenet' el
 model = ghn(adjust_net(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)),
                        large_input=is_imagenet))
 
-print('\nEvaluation of {} with {} parameters'.format(arch.upper(), capacity(model)[1]))
+# generating embeddings:
+print(f'model {arch} embeddings:')
+print((ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()))
 
-top1, top5 = infer(model, images_val, verbose=True)
-# top5=5.27 for ResNet-50 on ImageNet and top1=58.62 on CIFAR-10
-if arch == 'resnet50':
-    if (is_imagenet and abs(top5 - 5.27) > 0.01) or (not is_imagenet and top1 != 58.62):
-        print('WARNING: results appear to be different from expected!' )
 
-print('\ndone')
+# print('\nEvaluation of {} with {} parameters'.format(arch.upper(), capacity(model)[1]))
+#
+# top1, top5 = infer(model, images_val, verbose=True)
+# # top5=5.27 for ResNet-50 on ImageNet and top1=58.62 on CIFAR-10
+# if arch == 'resnet50':
+#     if (is_imagenet and abs(top5 - 5.27) > 0.01) or (not is_imagenet and top1 != 58.62):
+#         print('WARNING: results appear to be different from expected!' )
+#
+# print('\ndone')
