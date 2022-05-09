@@ -2,7 +2,13 @@
 
 # params = model, image_length, world_size
 
-echo asking $3 nodes to train $1 with image length $2
+
+if [ "$#" -ne 3 ]; then
+    echo "usage: ./setup_vm.sh [model_name] [image_length] [num_nodes]"
+    exit
+fi
+
+echo asking $3 nodes to train $1 model with image length $2
 
 for i in $(seq 1 $3)
 do
