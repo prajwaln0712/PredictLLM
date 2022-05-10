@@ -44,7 +44,7 @@ def GHN2(dataset='imagenet'):
     :return: GHN-2 with trained weights
     """
     path = os.path.dirname(os.path.abspath(__file__))
-    return GHN.load(os.path.join(path, '../../checkpoints/ghn2_%s.pt' % dataset))
+    return GHN.load(os.path.join(path, '../../checkpoints/ghn2_%s.pt' % dataset), debug_level=0)
 
 
 def ghn_parallel(ghn):

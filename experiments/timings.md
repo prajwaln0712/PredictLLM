@@ -1,3 +1,54 @@
+Result(MSE) for seed=0: 1204.888 (33 test samples)
+resnet18 1 node(s), actual=229.6s, pred=99.79983520507812s
+resnet18 2 node(s), actual=116.32s, pred=94.63775634765625s
+resnet18 4 node(s), actual=58.88s, pred=84.31359100341797s
+resnet18 6 node(s), actual=40.36s, pred=73.98942565917969s
+resnet18 8 node(s), actual=30.45s, pred=63.665260314941406s
+resnet18 10 node(s), actual=24.52s, pred=53.341094970703125s
+resnet18 12 node(s), actual=20.55s, pred=43.016929626464844s
+resnet18 14 node(s), actual=17.42s, pred=32.69276428222656s
+resnet18 16 node(s), actual=16.28s, pred=22.36859893798828s
+resnet18 18 node(s), actual=13.99s, pred=12.04443359375s
+resnet18 20 node(s), actual=13.22s, pred=1.7202682495117188s
+squeezenet1_0 1 node(s), actual=60.3s, pred=61.40983200073242s
+squeezenet1_0 2 node(s), actual=30.89s, pred=56.24774932861328s
+squeezenet1_0 4 node(s), actual=16.27s, pred=45.923583984375s
+squeezenet1_0 6 node(s), actual=11.77s, pred=35.59941864013672s
+squeezenet1_0 8 node(s), actual=8.82s, pred=25.275253295898438s
+squeezenet1_0 10 node(s), actual=7.15s, pred=14.951087951660156s
+squeezenet1_0 12 node(s), actual=6.17s, pred=4.626922607421875s
+squeezenet1_0 14 node(s), actual=5.39s, pred=-5.697242736816406s
+squeezenet1_0 16 node(s), actual=4.75s, pred=-16.021408081054688s
+squeezenet1_0 18 node(s), actual=4.12s, pred=-26.34557342529297s
+squeezenet1_0 20 node(s), actual=3.67s, pred=-36.66973114013672s
+alexnet 1 node(s), actual=182.95s, pred=91.00529479980469s
+alexnet 2 node(s), actual=94.59s, pred=85.84321594238281s
+alexnet 4 node(s), actual=49.46s, pred=75.51904296875s
+alexnet 6 node(s), actual=33.99s, pred=65.19488525390625s
+alexnet 8 node(s), actual=26.3s, pred=54.8707160949707s
+alexnet 10 node(s), actual=21.86s, pred=44.54655075073242s
+alexnet 12 node(s), actual=18.66s, pred=34.222381591796875s
+alexnet 14 node(s), actual=16.91s, pred=23.898216247558594s
+alexnet 16 node(s), actual=14.42s, pred=13.574050903320312s
+alexnet 18 node(s), actual=13.38s, pred=3.2498855590820312s
+alexnet 20 node(s), actual=12.33s, pred=-7.07427978515625s
+
+
+Result(MSE) for seed=0: 1778.612 (11 test samples)
+resnet18 1 node(s), actual=229.6s, pred=121.4003677368164s
+resnet18 2 node(s), actual=116.32s, pred=113.86222839355469s
+resnet18 4 node(s), actual=58.88s, pred=98.78594970703125s
+resnet18 6 node(s), actual=40.36s, pred=83.70966339111328s
+resnet18 8 node(s), actual=30.45s, pred=68.63338470458984s
+resnet18 10 node(s), actual=24.52s, pred=53.557106018066406s
+resnet18 12 node(s), actual=20.55s, pred=38.48081970214844s
+resnet18 14 node(s), actual=17.42s, pred=23.404541015625s
+resnet18 16 node(s), actual=16.28s, pred=8.328262329101562s
+resnet18 18 node(s), actual=13.99s, pred=-6.748016357421875s
+resnet18 20 node(s), actual=13.22s, pred=-21.824295043945312s
+
+
+
 # mac m1 = 1st line
 # linux gpu = 2nd line
  

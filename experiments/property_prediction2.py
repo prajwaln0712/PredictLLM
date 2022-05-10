@@ -18,13 +18,21 @@ Example:
 import numpy as np
 import sys, os
 import json
+import torchvision
 from tqdm import tqdm
 from sklearn.svm import SVR
+from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import GridSearchCV
+from sklearn.metrics import mean_squared_error, mean_absolute_error
 from scipy.stats import kendalltau
 from ppuda.ghn.nn import GHN
 from ppuda.deepnets1m.loader import DeepNets1M
 from ppuda.deepnets1m.net import Network
+from ppuda.ghn.nn import GHN2
+from ppuda.utils import capacity, adjust_net, infer
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.pipeline import Pipeline
+from sklearn.neural_network import MLPRegressor
 
 
 def main():
@@ -38,16 +46,19 @@ def main():
         results = json.load(f)
 
     properties = {}
-    for prop in ['val_acc', 'val_acc_noise', 'time', 'converge_time']:
+    # for prop in ['val_acc', 'val_acc_noise', 'time', 'converge_time']:
+    for prop in ['time']:
         properties[prop] = {}
-        for split in ['val', 'test']:
+        for split in ['tailorml_val', 'tailorml_test']:
             properties[prop][split] = np.array([r[prop] for r in results[split].values()])
-    n_train = len(properties['val_acc']['val'])
-    assert n_train == len(properties['val_acc']['test']) == 500, \
-        ('val ({}) and test ({}) splits are expected to be 500 each'.format(n_train, len(properties['val_acc']['test'])))
+    # n_train = len(properties['val_acc']['val'])
+    n_train = len(properties['time']['tailorml_val'])
+    # assert n_train == len(properties['val_acc']['test']) == 500, \
+    #     ('val ({}) and test ({}) splits are expected to be 500 each'.format(n_train, len(properties['val_acc']['test'])))
 
     cache_file = ckpt.replace('.pt', '_embed.npy')  # file with graph embeddings
-    if os.path.exists(cache_file):
+    # if os.path.exists(cache_file):
+    if False:
         print('\nloading graph embeddings from the cache: %s' % cache_file)
         x = np.load(cache_file)
         x_train, x_test, x_search = x[:n_train], x[n_train:n_train*2], x[n_train*2:]
@@ -68,13 +79,51 @@ def main():
             x = np.concatenate(x)
             return x
 
-        print('\nextracting graph embeddings')
+        # generating embeddings:
+        # dataset = sys.argv[1].lower()  # imagenet, cifar10
+        # arch = sys.argv[2].lower()  # resnet50, wide_resnet101_2, etc.
+        def get_embeddings(archs = ["resnet18"]):
+            dataset = "cifar10"
+            num_classes = 10
+            ghn = GHN2(dataset)
 
-        x_train = extract_graph_embeddings(DeepNets1M.loader(split='val', virtual_edges=virtual_edges, large_images=is_imagenet))
-        x_test = extract_graph_embeddings(DeepNets1M.loader(split='test', virtual_edges=virtual_edges, large_images=is_imagenet))
-        assert len(x_train) == len(x_test) == n_train, (x_train.shape, x_test.shape, n_train)
-        x_search = extract_graph_embeddings(DeepNets1M.loader(split='search', virtual_edges=virtual_edges, large_images=is_imagenet))
-        np.save(ckpt.replace('.pt', '_embed.npy'), np.concatenate((x_train, x_test, x_search)))
+            x = []
+            for arch in archs:
+                # arch = "resnet18"
+                # print(f'model {arch} embeddings:')
+                kw_args = {'aux_logits': False,
+                           'init_weights': False} if arch == 'googlenet' else {}  # ignore auxiliary outputs in googlenet for this example
+                model = ghn(adjust_net(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)),
+                                       large_input=is_imagenet))
+                embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
+                # print(embedding)
+                x.append(embedding)
+            x = np.concatenate(x)
+            return x
+
+
+        # print('\nextracting graph embeddings')
+
+        # x_train = extract_graph_embeddings(DeepNets1M.loader(split='val', virtual_edges=virtual_edges, large_images=is_imagenet))
+        x_train_archs = [r['model'] for r in results['tailorml_val'].values()]
+        x_train_envs = [[r["nodes"], r["mflop_per_node"], r["gbram_per_node"]] \
+                        for r in results['tailorml_val'].values()]
+        x_train_envs = np.array(x_train_envs, dtype=np.float32)
+
+        x_train = get_embeddings(x_train_archs)
+        x_train = np.hstack([x_train, x_train_envs])
+
+        # x_test = extract_graph_embeddings(DeepNets1M.loader(split='test', virtual_edges=virtual_edges, large_images=is_imagenet))
+        x_test_archs = [r['model'] for r in results['tailorml_test'].values()]
+        x_test_envs = [[r["nodes"], r["mflop_per_node"], r["gbram_per_node"]] \
+                        for r in results['tailorml_val'].values()]
+        x_test_envs = np.array(x_train_envs, dtype=np.float32)
+        x_test = get_embeddings(x_test_archs)
+        x_test = np.hstack([x_test, x_test_envs])
+
+        # assert len(x_train) == len(x_test) == n_train, (x_train.shape, x_test.shape, n_train)
+        # x_search = extract_graph_embeddings(DeepNets1M.loader(split='search', virtual_edges=virtual_edges, large_images=is_imagenet))
+        # np.save(ckpt.replace('.pt', '_embed.npy'), np.concatenate((x_train, x_test, x_search)))
 
 
     grid_search_params = {
@@ -84,10 +133,18 @@ def main():
         'epsilon': [0.05, 0.1, 0.2]
     }
 
-    for prop, splits in properties.items():
-        y_train, y_test = splits['val'], splits['test']
 
-        seeds = [0, 1, 2, 3, None]
+
+    for prop, splits in properties.items():
+        prop = "time"
+        # y_train, y_test = splits['val'], splits['test']
+        y_train = [r for r in properties['time']['tailorml_val']]
+        y_test = [r for r in properties['time']['tailorml_test']]
+        y_train = np.array(y_train)
+        y_test = np.array(y_test)
+
+        # seeds = [0, 1, 2, 3, None]
+        seeds = [0]
         print('\n{}: running the experiment for {} seeds'.format(prop.upper(), len(seeds)))
 
         scores = []
@@ -99,35 +156,50 @@ def main():
                 ind_rand = np.arange(n_train)
 
             # Find the best hyperparameters of SVR on the training set using cross-validation
-            clf = GridSearchCV(SVR(), grid_search_params, cv=5, n_jobs=4)
-            clf.fit(x_train[ind_rand], y_train[ind_rand])
-            if seed is None:
-                print('best params', clf.best_params_)
+            # clf = GridSearchCV(SVR(), grid_search_params, cv=5, n_jobs=4)
+            # clf.fit(x_train[ind_rand], y_train[ind_rand])
+            # if seed is None:
+            #     print('best params', clf.best_params_)
 
-            model = SVR(**clf.best_params_).fit(x_train, y_train)
+            # model = SVR(**clf.best_params_).fit(x_train, y_train)
+            # model = LinearRegression().fit(x_train, y_train) #MSE ~= 1800, 1200 #MAE=30
+            model = SVR().fit(x_train, y_train) #MSE ~= 4800, 2900 #MAE=35
+            # model = Pipeline([('poly', PolynomialFeatures(degree=3)), ('linear', LinearRegression(fit_intercept=False))])
+            # model = MLPRegressor(hidden_layer_sizes=(3,)) #MAR=35
+
+            model = model.fit(x_train, y_train)
+
+            # print(model.named_steps['linear'].coef_)
             y_pred = model.predict(x_test)
-            if prop != 'converge_time':
-                y_pred = np.round(y_pred)  # rounding slightly improves results
-                # in the paper we also round the ground truth values, so the results here can be slightly different
+            # if prop != 'converge_time':
+            #     y_pred = np.round(y_pred)  # rounding slightly improves results
+            #     # in the paper we also round the ground truth values, so the results here can be slightly different
 
-            score = kendalltau(y_test, y_pred)[0]  # rank correlation between prediction and test
-            print('Result for seed={}: {:.3f} ({} test samples)'.format(seed, score, len(y_test)))
+            # score = kendalltau(y_test, y_pred)[0]  # rank correlation between prediction and test
+            # score = mean_squared_error(y_test, y_pred)
+            score = mean_absolute_error(y_test, y_pred)
+            # print('Result for seed={}: {:.3f} ({} test samples)'.format(seed, score, len(y_test)))
+            print('Result(MAE) for seed={}: {:.3f} ({} test samples)'.format(seed, score, len(y_test)))
             scores.append(score)
 
-        print('\nResults for all seeds: {:.3f} +- {:.3f}'.format(np.mean(scores), np.std(scores)))
+            # for i in [0,11,22]:
+            for i in range(0,11):
+                print(f'{x_test_archs[i]} {x_test_envs[i][0]:.0f} node(s), actual={y_test[i]}s, pred={y_pred[i]}s')
 
-        x = np.concatenate((x_train, x_test))
-        print('Retrain the regression model on {} examples'.format(len(x)))
-        model = SVR(**clf.best_params_).fit(x, np.concatenate((y_train, y_test)))  # using the best params found with seed=None
+            # print('\nResults for all seeds: {:.3f} +- {:.3f}'.format(np.mean(scores), np.std(scores)))
 
-        # Find the best (in the sense of a given property) architecture in the Search split with 100k architectures
-        y_pred = model.predict(x_search)
-        best_arch = np.argmax(y_pred)
-        print('Architecture with the best {} (prediction={:.3f}) in the SEARCH split is {} ({} test samples)'.format(
-            prop.upper(), y_pred[best_arch], best_arch, len(y_pred)))
+            # x = np.concatenate((x_train, x_test))
+            # print('Retrain the regression model on {} examples'.format(len(x)))
+            # model = SVR(**clf.best_params_).fit(x, np.concatenate((y_train, y_test)))  # using the best params found with seed=None
 
-        # the best (in the sense of a given property) architecture can be trained by running (see vision/train_net.py for more examples):
-        # python vision/train_net.py --split search --arch $best_arch
+            # # Find the best (in the sense of a given property) architecture in the Search split with 100k architectures
+            # y_pred = model.predict(x_search)
+            # best_arch = np.argmax(y_pred)
+            # print('Architecture with the best {} (prediction={:.3f}) in the SEARCH split is {} ({} test samples)'.format(
+            #     prop.upper(), y_pred[best_arch], best_arch, len(y_pred)))
+
+            # the best (in the sense of a given property) architecture can be trained by running (see vision/train_net.py for more examples):
+            # python vision/train_net.py --split search --arch $best_arch
 
     print('\ndone')
 
