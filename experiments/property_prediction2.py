@@ -93,7 +93,11 @@ def main():
                 # print(f'model {arch} embeddings:')
                 kw_args = {'aux_logits': False,
                            'init_weights': False} if arch == 'googlenet' else {}  # ignore auxiliary outputs in googlenet for this example
-                model = ghn(adjust_net(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)),
+                if arch in ['googlenet', 'shufflenet_v2_x1_0', 'mobilenet_v2', 'mobilenet_v3_large', 'mobilenet_v3_small', 'resnext50_32x4d']:
+                    model = ghn(
+                        eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)))
+                else:
+                    model = ghn(adjust_net(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)),
                                        large_input=is_imagenet))
                 embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
                 # print(embedding)
@@ -109,15 +113,16 @@ def main():
         x_train_envs = [[r["nodes"], r["mflop_per_node"], r["gbram_per_node"]] \
                         for r in results['tailorml_val'].values()]
         x_train_envs = np.array(x_train_envs, dtype=np.float32)
-
+        x_train_envs = 1/x_train_envs
         x_train = get_embeddings(x_train_archs)
         x_train = np.hstack([x_train, x_train_envs])
 
         # x_test = extract_graph_embeddings(DeepNets1M.loader(split='test', virtual_edges=virtual_edges, large_images=is_imagenet))
         x_test_archs = [r['model'] for r in results['tailorml_test'].values()]
         x_test_envs = [[r["nodes"], r["mflop_per_node"], r["gbram_per_node"]] \
-                        for r in results['tailorml_val'].values()]
-        x_test_envs = np.array(x_train_envs, dtype=np.float32)
+                        for r in results['tailorml_test'].values()]
+        x_test_envs = np.array(x_test_envs, dtype=np.float32)
+        x_test_envs = 1/x_test_envs
         x_test = get_embeddings(x_test_archs)
         x_test = np.hstack([x_test, x_test_envs])
 
@@ -163,8 +168,8 @@ def main():
 
             # model = SVR(**clf.best_params_).fit(x_train, y_train)
             # model = LinearRegression().fit(x_train, y_train) #MSE ~= 1800, 1200 #MAE=30
-            model = SVR().fit(x_train, y_train) #MSE ~= 4800, 2900 #MAE=35
-            # model = Pipeline([('poly', PolynomialFeatures(degree=3)), ('linear', LinearRegression(fit_intercept=False))])
+            # model = SVR().fit(x_train, y_train) #MSE ~= 4800, 2900 #MAE=35
+            model = Pipeline([('poly', PolynomialFeatures(degree=2)), ('linear', LinearRegression(fit_intercept=False))])
             # model = MLPRegressor(hidden_layer_sizes=(3,)) #MAR=35
 
             model = model.fit(x_train, y_train)
@@ -183,8 +188,9 @@ def main():
             scores.append(score)
 
             # for i in [0,11,22]:
-            for i in range(0,11):
-                print(f'{x_test_archs[i]} {x_test_envs[i][0]:.0f} node(s), actual={y_test[i]}s, pred={y_pred[i]}s')
+            # for i in range(0,11):
+            for i in range(0,x_test.shape[0]):
+                print(f'{x_test_archs[i]} {1/x_test_envs[i][0]:.0f} node(s), actual={y_test[i]}s, pred={y_pred[i]}s')
 
             # print('\nResults for all seeds: {:.3f} +- {:.3f}'.format(np.mean(scores), np.std(scores)))
 

@@ -15230,26 +15230,12 @@
     }
   },
   "tailorml_val": {
-    "0": {
-      "model": "resnet18",
-      "nodes": 1,
-      "mflop_per_node": 20764,
-      "gbram_per_node": 256,
-      "time": 229.6
-    },
     "1": {
       "model": "resnet18",
       "nodes": 2,
       "mflop_per_node": 20764,
       "gbram_per_node": 256,
       "time": 116.32
-    },
-    "2": {
-      "model": "resnet18",
-      "nodes": 4,
-      "mflop_per_node": 20764,
-      "gbram_per_node": 256,
-      "time": 58.88
     },
     "3": {
       "model": "resnet18",
@@ -15258,26 +15244,12 @@
       "gbram_per_node": 256,
       "time": 40.36
     },
-    "4": {
-      "model": "resnet18",
-      "nodes": 8,
-      "mflop_per_node": 20764,
-      "gbram_per_node": 256,
-      "time": 30.45
-    },
     "5": {
       "model": "resnet18",
       "nodes": 10,
       "mflop_per_node": 20764,
       "gbram_per_node": 256,
       "time": 24.52
-    },
-    "6": {
-      "model": "resnet18",
-      "nodes": 12,
-      "mflop_per_node": 20764,
-      "gbram_per_node": 256,
-      "time": 20.55
     },
     "7": {
       "model": "resnet18",
@@ -15286,13 +15258,6 @@
       "gbram_per_node": 256,
       "time": 17.42
     },
-    "8": {
-      "model": "resnet18",
-      "nodes": 16,
-      "mflop_per_node": 20764,
-      "gbram_per_node": 256,
-      "time": 16.28
-    },
     "9": {
       "model": "resnet18",
       "nodes": 18,
@@ -15300,12 +15265,187 @@
       "gbram_per_node": 256,
       "time": 13.99
     },
-    "10": {
-      "model": "resnet18",
+    "11": {
+      "model": "squeezenet1_0",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 60.3
+    },
+    "13": {
+      "model": "squeezenet1_0",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.27
+    },
+    "15": {
+      "model": "squeezenet1_0",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.82
+    },
+    "17": {
+      "model": "squeezenet1_0",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6.17
+    },
+    "19": {
+      "model": "squeezenet1_0",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.75
+    },
+    "21": {
+      "model": "squeezenet1_0",
       "nodes": 20,
       "mflop_per_node": 20764,
       "gbram_per_node": 256,
-      "time": 13.22
+      "time": 3.67
+    },
+    "23": {
+      "model": "alexnet",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 94.59
+    },
+    "25": {
+      "model": "alexnet",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 33.99
+    },
+    "27": {
+      "model": "alexnet",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 21.86
+    },
+    "29": {
+      "model": "alexnet",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.91
+    },
+    "31": {
+      "model": "alexnet",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.38
+    },
+    "33": {
+      "model": "vgg16",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 637.63
+    },
+    "35": {
+      "model": "vgg16",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 166.72
+    },
+    "37": {
+      "model": "vgg16",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 86.48
+    },
+    "39": {
+      "model": "vgg16",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 59.30
+    },
+    "41": {
+      "model": "vgg16",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 46.43
+    },
+    "43": {
+      "model": "vgg16",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 37.52
+    },
+    "45": {
+      "model": "densenet161",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 293.90
+    },
+    "47": {
+      "model": "densenet161",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 151.04
+    },
+    "49": {
+      "model": "densenet161",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 100.33
+    },
+    "51": {
+      "model": "densenet161",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 77.25
+    },
+    "53": {
+      "model": "googlenet",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 153.27
+    },
+    "55": {
+      "model": "googlenet",
+      "nodes": 3,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 52.03
+    },
+    "57": {
+      "model": "googlenet",
+      "nodes": 5,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 31.71
+    },
+    "59": {
+      "model": "googlenet",
+      "nodes": 7,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 23.56
+    },
+    "61": {
+      "model": "googlenet",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.54
     }
   },
   "tailorml_test": {
@@ -15316,26 +15456,12 @@
       "gbram_per_node": 256,
       "time": 229.6
     },
-    "1": {
-      "model": "resnet18",
-      "nodes": 2,
-      "mflop_per_node": 20764,
-      "gbram_per_node": 256,
-      "time": 116.32
-    },
     "2": {
       "model": "resnet18",
       "nodes": 4,
       "mflop_per_node": 20764,
       "gbram_per_node": 256,
       "time": 58.88
-    },
-    "3": {
-      "model": "resnet18",
-      "nodes": 6,
-      "mflop_per_node": 20764,
-      "gbram_per_node": 256,
-      "time": 40.36
     },
     "4": {
       "model": "resnet18",
@@ -15344,26 +15470,12 @@
       "gbram_per_node": 256,
       "time": 30.45
     },
-    "5": {
-      "model": "resnet18",
-      "nodes": 10,
-      "mflop_per_node": 20764,
-      "gbram_per_node": 256,
-      "time": 24.52
-    },
     "6": {
       "model": "resnet18",
       "nodes": 12,
       "mflop_per_node": 20764,
       "gbram_per_node": 256,
       "time": 20.55
-    },
-    "7": {
-      "model": "resnet18",
-      "nodes": 14,
-      "mflop_per_node": 20764,
-      "gbram_per_node": 256,
-      "time": 17.42
     },
     "8": {
       "model": "resnet18",
@@ -15372,18 +15484,187 @@
       "gbram_per_node": 256,
       "time": 16.28
     },
-    "9": {
-      "model": "resnet18",
-      "nodes": 18,
-      "mflop_per_node": 20764,
-      "gbram_per_node": 256,
-      "time": 13.99
-    },
     "10": {
       "model": "resnet18",
       "nodes": 20,
       "mflop_per_node": 20764,
       "gbram_per_node": 256,
       "time": 13.22
+    },
+    "12": {
+      "model": "squeezenet1_0",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 30.89
+    },
+    "14": {
+      "model": "squeezenet1_0",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 11.77
+    },
+    "16": {
+      "model": "squeezenet1_0",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7.15
+    },
+    "18": {
+      "model": "squeezenet1_0",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.39
+    },
+    "20": {
+      "model": "squeezenet1_0",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.12
+    },
+    "22": {
+      "model": "alexnet",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 182.95
+    },
+    "24": {
+      "model": "alexnet",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 49.46
+    },
+    "26": {
+      "model": "alexnet",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 26.3
+    },
+    "28": {
+      "model": "alexnet",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 18.66
+    },
+    "30": {
+      "model": "alexnet",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 14.42
+    },
+    "32": {
+      "model": "alexnet",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.33
+    },
+    "34": {
+      "model": "vgg16",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 318.45
+    },
+    "36": {
+      "model": "vgg16",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 112.34
+    },
+    "38": {
+      "model": "vgg16",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 69.62
+    },
+    "40": {
+      "model": "vgg16",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 52.78
+    },
+    "42": {
+      "model": "vgg16",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 41.38
+    },
+    "44": {
+      "model": "densenet161",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 588.02
+    },
+    "46": {
+      "model": "densenet161",
+      "nodes": 3,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 197.37
+    },
+    "48": {
+      "model": "densenet161",
+      "nodes": 5,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 119.94
+    },
+    "50": {
+      "model": "densenet161",
+      "nodes": 7,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 87.50
+    },
+    "52": {
+      "model": "densenet161",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 32.13
+    },
+    "54": {
+      "model": "googlenet",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 77.18
+    },
+    "56": {
+      "model": "googlenet",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 39.6
+    },
+    "58": {
+      "model": "googlenet",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 26.82
+    },
+    "60": {
+      "model": "googlenet",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 20.43
     }
-}}
+  }
+}
