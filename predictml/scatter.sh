@@ -16,22 +16,25 @@ all_models=("resnet18" "alexnet" "vgg16" "squeezenet1_0" "densenet161" "googlene
 "vit_l_32" "convnext_tiny" "convnext_small" "convnext_base" "convnext_large")
 
 if [ $1 == "all" ]; then
-    models=all_models
-    echo "training the following models: $all_models"
+#    models=$all_models
+    models=("${all_models[@]}")
+    echo "training the following models: ${all_models[*]}"
+    echo ""
 else
     read -a models <<< "$1"
 fi
 
-#for model in "${all_models[@]}"; do
+#for model in "${models[@]}"; do
 #    echo "$model"
 #done
 #exit
 
 for model in "${models[@]}"
 do
+#    echo $model
     for size in $(seq $3 $4)
     do
-      echo "asking $size node(s) to train $1 model(s) with image length $2"
+      echo "asking $size node(s) to train $model model with image length $2"
       for i in $(seq 1 $size)
       do
         if [ $i -eq 27 ] # if there is any node with a weird nic name, adjust accordingly

@@ -246,7 +246,7 @@ def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, w
             results['tailorml_val'] = {}
             print(f"no previous results, will store experiment in id {id}")
         else:
-            print(results['tailorml_val'].keys())
+            # print(results['tailorml_val'].keys())
             for current_id in results['tailorml_val'].keys():
                 id = current_id if int(current_id)>int(id) else id
             print(f"largest previous id = {id}, will store experiment in id {int(id)+1}")
