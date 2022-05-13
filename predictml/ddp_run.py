@@ -1,4 +1,5 @@
 import os
+import json
 import time
 import sys
 import torch
@@ -27,6 +28,7 @@ batch_size = 100
 momentum = 0.25
 learning_rate = 0.00001
 cuda = None
+results_file = 'results_cifar10.json'
 
 
 def preprocess_cifar(image_size: 32, world_size, rank):
@@ -228,9 +230,44 @@ def launchTraining(modelName, trainloader, PATH, num_epochs, testloader, rank, w
         # if rank == 0:
         #     save_checkpoint(single_node_log_dir, model, optimizer, num_epochs)
 
+    # loads json results file and adds current result to it
     if rank == 0:
         tic = time.time()
         print(f'\n\nElapsed training time: {(tic - toc):.2f}s\n\n')
+        elapsed = tic - toc
+        try:
+            with open("./"+results_file, "r") as f:
+                results = json.load(f)
+        except:
+            results = {}
+        id = "0"
+        # print(results)
+        if 'tailorml_val' not in results:
+            results['tailorml_val'] = {}
+            print(f"no previous results, will store experiment in id {id}")
+        else:
+            print(results['tailorml_val'].keys())
+            for current_id in results['tailorml_val'].keys():
+                id = current_id if int(current_id)>int(id) else id
+            print(f"largest previous id = {id}, will store experiment in id {int(id)+1}")
+            id = int(id) + 1
+        id = str(id)
+
+        results['tailorml_val'][id] = {}
+        results['tailorml_val'][id]["model"] = modelName
+        results['tailorml_val'][id]["nodes"] = world_size
+        results['tailorml_val'][id]["mflop_per_node"] = 20764
+        results['tailorml_val'][id]["gbram_per_node"] = 256
+        results['tailorml_val'][id]["time"] = float(f'{(tic - toc):.2f}')
+
+        with open(results_file, "w") as outfile:
+            json.dump(results, outfile)
+
+
+
+
+
+
 
     # evaluates the current model in the testing set
     # not working
@@ -259,10 +296,11 @@ def main():
     # cuda = torch.device('cuda')
 
     # creates experiment log directory
-    single_node_log_dir = create_log_dir()
+    # single_node_log_dir = create_log_dir()
+    single_node_log_dir = "./"
     # print("Log directory:", single_node_log_dir)
-    if not os.path.exists('./checkpoints'):
-        os.makedirs("./checkpoints")
+    # if not os.path.exists('./checkpoints'):
+    #     os.makedirs("./checkpoints")
 
     all_models = ["resnet18", "alexnet", "vgg16", "squeezenet1_0", "densenet161", "googlenet", "shufflenet_v2_x1_0", "mobilenet_v2", \
                 "mobilenet_v3_large", "mobilenet_v3_small", "resnext50_32x4d", "wide_resnet50_2", "mnasnet1_0", "efficientnet_b0", \
@@ -306,7 +344,7 @@ def main():
         # if rank == 0:
         #     print(f'all models will be trained for {epochs} epochs with image size {length}')
         PATHS = ["./checkpoints/" + model + "_cifar_checkpoint.pth" for model in all_models]
-        launchTrainings(all_models, trainloaders, PATHS, epochs, testloader)
+        launchTrainings(all_models, trainloader, PATHS, epochs, testloader)
     else:
         # if rank ==0:
             # print(f'{model} will be trained for {epochs} epochs with image size {length} on {world_size} nodes')

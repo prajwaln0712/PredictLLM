@@ -42,7 +42,7 @@ def main():
 
     is_imagenet = dataset == 'imagenet'
 
-    with open('./data/results_%s.json' % dataset, 'r') as f:
+    with open('./results_%s.json' % dataset, 'r') as f:
         results = json.load(f)
 
     properties = {}
