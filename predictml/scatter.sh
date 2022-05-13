@@ -3,7 +3,7 @@
 # check if 3 parameters were passed
 # params = model, image_length, world_size
 if [ "$#" -ne 4 ]; then
-    echo "usage: ./scatter.sh [all|model_name|(list_of_models)] [image_length] [min_num_nodes] [max_num_nodes]"
+    echo "usage: ./scatter.sh [all|model_name] [image_length] [min_num_nodes] [max_num_nodes]"
     exit
 fi
 
