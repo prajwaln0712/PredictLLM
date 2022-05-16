@@ -31,7 +31,9 @@
  'vgg16',
  'wide_resnet50_2'}
 
-# ~250 samples, 50-50 train-test split, 1-20 nodes
+
+
+# ~250 samples, 50-50 train-test split, 1-20 nodes, 31 unique architectures
 TIME: running the experiment for 1 seeds
 Result(MAE) for seed=0: 0.926 (123 test samples)
 resnet18 6 node(s), actual=40.36s, pred=39.75927734375s
