@@ -118,6 +118,10 @@ def main():
                     #                    large_input=is_imagenet))
                     embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
 
+                    model_parameters = filter(lambda p: p.requires_grad, model.parameters())
+                    params = sum([np.prod(p.size()) for p in model_parameters])
+                    print(f'{arch}: {params} parameters')
+
                 # if arch not in ['efficientnet_b0','efficientnet_b1','efficientnet_b2','efficientnet_b3','efficientnet_b4','efficientnet_b5','efficientnet_b6','efficientnet_b7']:
                 # if arch not in ['regnet_y_400mf','regnet_y_800mf','regnet_y_1_6gf', 'regnet_y_8gf', 'regnet_y_16gf', 'regnet_y_32gf', 'regnet_x_400mf', 'regnet_x_1_6gf', 'regnet_x_3_2gf', 'regnet_x_8gf', 'regnet_x_16gf', 'regnet_x_32gf']:
                 # if arch not in ['convnext_small','convnext_base','convnext_large']:
@@ -130,10 +134,18 @@ def main():
                     model = ghn(adjust_net(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)),
                                        large_input=is_imagenet))
                     embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
+
+                    model_parameters = filter(lambda p: p.requires_grad, model.parameters())
+                    params = sum([np.prod(p.size()) for p in model_parameters])
+                    print(f'{arch}: {params} parameters')
+
                 # print(embedding)
                 if arch not in blacklisted_models:
                     x.append(embedding)
             x = np.concatenate(x)
+
+
+
             return x
 
 
@@ -145,6 +157,11 @@ def main():
                         for r in results['train'].values()]
         x_train_envs = np.array(x_train_envs, dtype=np.float32)
         x_train_envs = 1/x_train_envs
+
+        #to run a single arch, we can do this:
+        # x_single = get_embeddings([x_train_archs[0]])
+
+
         x_train = get_embeddings(x_train_archs)
         x_train = np.hstack([x_train, x_train_envs])
 
