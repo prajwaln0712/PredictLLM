@@ -39,20 +39,35 @@ def main():
     dataset = sys.argv[1]       # cifar10, imagenet
     ckpt = sys.argv[2]          # GHN checkpoint path
     ghn_device = 'cpu'          # little benefit of cuda in this experiment
-
     is_imagenet = dataset == 'imagenet'
+    blacklisted_models = ['convnext_tiny', 'convnext_small', 'convnext_base', 'convnext_large']
 
-    with open('./results_%s.json' % dataset, 'r') as f:
+    with open('./predictml/results_%s.json' % dataset, 'r') as f:
         results = json.load(f)
 
     properties = {}
     # for prop in ['val_acc', 'val_acc_noise', 'time', 'converge_time']:
     for prop in ['time']:
         properties[prop] = {}
-        for split in ['tailorml_val', 'tailorml_test']:
-            properties[prop][split] = np.array([r[prop] for r in results[split].values()])
+        # for split in ['tailorml_val', 'tailorml_test']:
+        # for split in ['tailorml_val']:
+        results['tailorml_val'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] not in blacklisted_models}
+        val_targets, test_targets = [], []
+        results['train'], results['test'] = {}, {}
+        for id, entry in enumerate(results['tailorml_val'].values()):
+            if id % 2 == 0:
+                val_targets.append(entry['time'])
+                results['train'][id] = entry
+            else:
+                test_targets.append(entry['time'])
+                results['test'][id] = entry
+            # properties[prop]['tailorml_val'] = np.array([r[prop] for r in results[split].values()]) if id % 2 == 0 else \
+            #     properties[prop]['tailorml_test'] = np.array([r[prop] for r in results[split].values()])
+        properties[prop]['train'] = np.array(val_targets)
+        properties[prop]['test'] = np.array(test_targets)
+        # properties[prop][split] = np.array([r[prop] for r in results[split].values()])
     # n_train = len(properties['val_acc']['val'])
-    n_train = len(properties['time']['tailorml_val'])
+    n_train = len(properties['time']['train'])
     # assert n_train == len(properties['val_acc']['test']) == 500, \
     #     ('val ({}) and test ({}) splits are expected to be 500 each'.format(n_train, len(properties['val_acc']['test'])))
 
@@ -93,15 +108,31 @@ def main():
                 # print(f'model {arch} embeddings:')
                 kw_args = {'aux_logits': False,
                            'init_weights': False} if arch == 'googlenet' else {}  # ignore auxiliary outputs in googlenet for this example
-                if arch in ['googlenet', 'shufflenet_v2_x1_0', 'mobilenet_v2', 'mobilenet_v3_large', 'mobilenet_v3_small', 'resnext50_32x4d']:
+                # if arch in ['googlenet', 'shufflenet_v2_x1_0', 'mobilenet_v2', 'mobilenet_v3_large', 'mobilenet_v3_small', 'resnext50_32x4d', '']:
+                if arch in blacklisted_models:
+                    embedding = None
+                elif arch in ['efficientnet_b0','efficientnet_b1','efficientnet_b2','efficientnet_b3','efficientnet_b4','efficientnet_b5','efficientnet_b6','efficientnet_b7','regnet_y_400mf','regnet_y_800mf','regnet_y_1_6gf', 'regnet_y_8gf', 'regnet_y_16gf', 'regnet_y_32gf', 'regnet_x_400mf', 'regnet_x_1_6gf', 'regnet_x_3_2gf', 'regnet_x_8gf', 'regnet_x_16gf', 'regnet_x_32gf']:
                     model = ghn(
                         eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)))
+                    # model = ghn(adjust_net(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)),
+                    #                    large_input=is_imagenet))
+                    embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
+
+                # if arch not in ['efficientnet_b0','efficientnet_b1','efficientnet_b2','efficientnet_b3','efficientnet_b4','efficientnet_b5','efficientnet_b6','efficientnet_b7']:
+                # if arch not in ['regnet_y_400mf','regnet_y_800mf','regnet_y_1_6gf', 'regnet_y_8gf', 'regnet_y_16gf', 'regnet_y_32gf', 'regnet_x_400mf', 'regnet_x_1_6gf', 'regnet_x_3_2gf', 'regnet_x_8gf', 'regnet_x_16gf', 'regnet_x_32gf']:
+                # if arch not in ['convnext_small','convnext_base','convnext_large']:
+                #     model = ghn(
+                #         eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)))
+                #     embedding = None
                 else:
+                    # model = ghn(
+                    #     eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)))
                     model = ghn(adjust_net(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)),
                                        large_input=is_imagenet))
-                embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
+                    embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
                 # print(embedding)
-                x.append(embedding)
+                if arch not in blacklisted_models:
+                    x.append(embedding)
             x = np.concatenate(x)
             return x
 
@@ -109,18 +140,18 @@ def main():
         # print('\nextracting graph embeddings')
 
         # x_train = extract_graph_embeddings(DeepNets1M.loader(split='val', virtual_edges=virtual_edges, large_images=is_imagenet))
-        x_train_archs = [r['model'] for r in results['tailorml_val'].values()]
+        x_train_archs = [r['model'] for r in results['train'].values()]
         x_train_envs = [[r["nodes"], r["mflop_per_node"], r["gbram_per_node"]] \
-                        for r in results['tailorml_val'].values()]
+                        for r in results['train'].values()]
         x_train_envs = np.array(x_train_envs, dtype=np.float32)
         x_train_envs = 1/x_train_envs
         x_train = get_embeddings(x_train_archs)
         x_train = np.hstack([x_train, x_train_envs])
 
         # x_test = extract_graph_embeddings(DeepNets1M.loader(split='test', virtual_edges=virtual_edges, large_images=is_imagenet))
-        x_test_archs = [r['model'] for r in results['tailorml_test'].values()]
+        x_test_archs = [r['model'] for r in results['test'].values()]
         x_test_envs = [[r["nodes"], r["mflop_per_node"], r["gbram_per_node"]] \
-                        for r in results['tailorml_test'].values()]
+                        for r in results['test'].values()]
         x_test_envs = np.array(x_test_envs, dtype=np.float32)
         x_test_envs = 1/x_test_envs
         x_test = get_embeddings(x_test_archs)
@@ -143,8 +174,8 @@ def main():
     for prop, splits in properties.items():
         prop = "time"
         # y_train, y_test = splits['val'], splits['test']
-        y_train = [r for r in properties['time']['tailorml_val']]
-        y_test = [r for r in properties['time']['tailorml_test']]
+        y_train = [r for r in properties['time']['train']]
+        y_test = [r for r in properties['time']['test']]
         y_train = np.array(y_train)
         y_test = np.array(y_test)
 
