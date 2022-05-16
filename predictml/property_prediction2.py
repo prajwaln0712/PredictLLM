@@ -118,8 +118,7 @@ def main():
                     #                    large_input=is_imagenet))
                     embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
 
-                    model_parameters = filter(lambda p: p.requires_grad, model.parameters())
-                    params = sum([np.prod(p.size()) for p in model_parameters])
+                    params = sum(p.numel() for p in model.parameters() if p.requires_grad)
                     print(f'{arch}: {params} parameters')
 
                 # if arch not in ['efficientnet_b0','efficientnet_b1','efficientnet_b2','efficientnet_b3','efficientnet_b4','efficientnet_b5','efficientnet_b6','efficientnet_b7']:
@@ -135,8 +134,7 @@ def main():
                                        large_input=is_imagenet))
                     embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
 
-                    model_parameters = filter(lambda p: p.requires_grad, model.parameters())
-                    params = sum([np.prod(p.size()) for p in model_parameters])
+                    params = sum(p.numel() for p in model.parameters() if p.requires_grad)
                     print(f'{arch}: {params} parameters')
 
                 # print(embedding)
