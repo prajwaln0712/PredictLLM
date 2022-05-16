@@ -1,5 +1,4 @@
 # model names of architectures with the full inference pipeline: 31!
-
 {'alexnet',
  'densenet161',
  'efficientnet_b0',
@@ -158,7 +157,6 @@ efficientnet_b3 12 node(s), actual=72.54s, pred=74.345458984375s
 efficientnet_b6 12 node(s), actual=199.31s, pred=212.3548583984375s
 regnet_y_400mf 12 node(s), actual=13.67s, pred=13.227783203125s
 regnet_y_1_6gf 12 node(s), actual=23.7s, pred=23.5966796875s
-
 done
 
 
@@ -196,6 +194,4 @@ googlenet 2 node(s), actual=77.18s, pred=78.51661682128906s
 googlenet 4 node(s), actual=39.6s, pred=39.84885025024414s
 googlenet 6 node(s), actual=26.82s, pred=26.751089096069336s
 googlenet 8 node(s), actual=20.43s, pred=20.163124084472656s
-
-
 
