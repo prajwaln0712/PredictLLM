@@ -155,13 +155,21 @@ def main():
                         for r in results['train'].values()]
         x_train_envs = np.array(x_train_envs, dtype=np.float32)
         x_train_envs = 1/x_train_envs
+        x_train_layers = [r['layers'] for r in results['train'].values()]
+        x_train_layers = np.array(x_train_layers, dtype=np.float32).reshape(-1, 1)
+        x_train_parameters = [r['parameters'] for r in results['train'].values()]
+        x_train_parameters = np.array(x_train_parameters, dtype=np.float32).reshape(-1, 1)
 
         #to run a single arch, we can do this:
         # x_single = get_embeddings([x_train_archs[0]])
 
-
         x_train = get_embeddings(x_train_archs)
-        x_train = np.hstack([x_train, x_train_envs])
+        # x_train = np.hstack([x_train_parameters, x_train_envs]) #######
+        # x_train = np.hstack([x_train_layers, x_train_envs])  #######
+        # x_train = np.hstack([x_train, x_train_envs])  #######
+        # x_train = np.hstack([x_train, x_train_layers, x_train_envs])  #######
+        # x_train = np.hstack([x_train, x_train_parameters, x_train_envs])  #######
+        x_train = np.hstack([x_train, x_train_layers, x_train_parameters, x_train_envs])  #######
 
         # x_test = extract_graph_embeddings(DeepNets1M.loader(split='test', virtual_edges=virtual_edges, large_images=is_imagenet))
         x_test_archs = [r['model'] for r in results['test'].values()]
@@ -169,9 +177,19 @@ def main():
                         for r in results['test'].values()]
         x_test_envs = np.array(x_test_envs, dtype=np.float32)
         x_test_envs = 1/x_test_envs
-        x_test = get_embeddings(x_test_archs)
-        x_test = np.hstack([x_test, x_test_envs])
 
+        x_test_layers = [r['layers'] for r in results['test'].values()]
+        x_test_layers = np.array(x_test_layers, dtype=np.float32).reshape(-1, 1)
+        x_test_parameters = [r['parameters'] for r in results['test'].values()]
+        x_test_parameters = np.array(x_test_parameters, dtype=np.float32).reshape(-1, 1)
+
+        x_test = get_embeddings(x_test_archs)
+        # x_test = np.hstack([x_test_parameters, x_test_envs]) #######
+        # x_test = np.hstack([x_test_layers, x_test_envs])  #######
+        # x_test = np.hstack([x_test, x_test_envs])  #######
+        # x_test = np.hstack([x_test, x_test_layers, x_test_envs])  #######
+        # x_test = np.hstack([x_test, x_test_parameters, x_test_envs])  #######
+        x_test = np.hstack([x_test, x_test_layers, x_test_parameters, x_test_envs])  #######
         # assert len(x_train) == len(x_test) == n_train, (x_train.shape, x_test.shape, n_train)
         # x_search = extract_graph_embeddings(DeepNets1M.loader(split='search', virtual_edges=virtual_edges, large_images=is_imagenet))
         # np.save(ckpt.replace('.pt', '_embed.npy'), np.concatenate((x_train, x_test, x_search)))
