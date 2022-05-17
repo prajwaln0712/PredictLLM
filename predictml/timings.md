@@ -1,3 +1,7 @@
+# average inference time - ~360 set
+average embedding generation time: 1.65s
+average prediction time: 0.00s
+
 # number of parameters of architectures estimated with the ghn network
 resnet18: 11173962 parameters
 resnet18: 11173962 parameters

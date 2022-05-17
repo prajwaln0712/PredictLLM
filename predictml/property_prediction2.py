@@ -119,7 +119,7 @@ def main():
                     embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
 
                     params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-                    print(f'{arch}: {params} parameters')
+                    # print(f'{arch}: {params} parameters')
 
                 # if arch not in ['efficientnet_b0','efficientnet_b1','efficientnet_b2','efficientnet_b3','efficientnet_b4','efficientnet_b5','efficientnet_b6','efficientnet_b7']:
                 # if arch not in ['regnet_y_400mf','regnet_y_800mf','regnet_y_1_6gf', 'regnet_y_8gf', 'regnet_y_16gf', 'regnet_y_32gf', 'regnet_x_400mf', 'regnet_x_1_6gf', 'regnet_x_3_2gf', 'regnet_x_8gf', 'regnet_x_16gf', 'regnet_x_32gf']:
@@ -135,7 +135,7 @@ def main():
                     embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
 
                     params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-                    print(f'{arch}: {params} parameters')
+                    # print(f'{arch}: {params} parameters')
 
                 # print(embedding)
                 if arch not in blacklisted_models:
@@ -252,12 +252,18 @@ def main():
             # score = kendalltau(y_test, y_pred)[0]  # rank correlation between prediction and test
             # score = mean_squared_error(y_test, y_pred)
             score = mean_absolute_error(y_test, y_pred)
-            # print('Result for seed={}: {:.3f} ({} test samples)'.format(seed, score, len(y_test)))
             print('Result(MAE) for seed={}: {:.3f} ({} test samples)'.format(seed, score, len(y_test)))
             scores.append(score)
 
-            for i in range(0,x_test.shape[0]):
-                print(f'{x_test_archs[i]} {1/x_test_envs[i][0]:.0f} node(s), actual={y_test[i]}s, pred={y_pred[i]}s')
+            ##########################################################
+            #uncomment to print the result for each sample
+            ##########################################################
+            # for i in range(0,x_test.shape[0]):
+            #     print(f'{x_test_archs[i]} {1/x_test_envs[i][0]:.0f} node(s), actual={y_test[i]}s, pred={y_pred[i]}s')
+
+
+
+
 
             # print('\nResults for all seeds: {:.3f} +- {:.3f}'.format(np.mean(scores), np.std(scores)))
 
