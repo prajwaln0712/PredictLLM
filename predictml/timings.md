@@ -1,5 +1,4 @@
-# number of parameters of architectures
-
+# number of parameters of architectures estimated with the ghn network
 resnet18: 11173962 parameters
 resnet18: 11173962 parameters
 resnet18: 11173962 parameters
@@ -308,7 +307,7 @@ regnet_x_32gf: 105315770 parameters
  'vgg16',
  'wide_resnet50_2'}
 
-# ~320 samples, 50-50 train-test split, 1-30 ndoes, 31 unique architectures
+# ~360 samples, 50-50 train-test split, 1-30 nodes, 31 unique architectures
 TIME: running the experiment for 1 seeds
 Result(MAE) for seed=0: 1.108 (167 test samples)
 resnet18 6 node(s), actual=40.36s, pred=39.88671875s
