@@ -33,7 +33,7 @@ from ppuda.utils import capacity, adjust_net, infer
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.pipeline import Pipeline
 from sklearn.neural_network import MLPRegressor
-
+from time import time
 
 def main():
     dataset = sys.argv[1]       # cifar10, imagenet
@@ -166,10 +166,10 @@ def main():
         x_train = get_embeddings(x_train_archs)
         # x_train = np.hstack([x_train_parameters, x_train_envs]) #######
         # x_train = np.hstack([x_train_layers, x_train_envs])  #######
-        # x_train = np.hstack([x_train, x_train_envs])  #######
+        x_train = np.hstack([x_train, x_train_envs])  #######
         # x_train = np.hstack([x_train, x_train_layers, x_train_envs])  #######
         # x_train = np.hstack([x_train, x_train_parameters, x_train_envs])  #######
-        x_train = np.hstack([x_train, x_train_layers, x_train_parameters, x_train_envs])  #######
+        # x_train = np.hstack([x_train, x_train_layers, x_train_parameters, x_train_envs])  #######
 
         # x_test = extract_graph_embeddings(DeepNets1M.loader(split='test', virtual_edges=virtual_edges, large_images=is_imagenet))
         x_test_archs = [r['model'] for r in results['test'].values()]
@@ -183,13 +183,16 @@ def main():
         x_test_parameters = [r['parameters'] for r in results['test'].values()]
         x_test_parameters = np.array(x_test_parameters, dtype=np.float32).reshape(-1, 1)
 
+        tic = time()
         x_test = get_embeddings(x_test_archs)
+        toc = time()
+        print(f'average embedding generation time: {((toc - tic)/len(x_test)):.2f}s')
         # x_test = np.hstack([x_test_parameters, x_test_envs]) #######
         # x_test = np.hstack([x_test_layers, x_test_envs])  #######
-        # x_test = np.hstack([x_test, x_test_envs])  #######
+        x_test = np.hstack([x_test, x_test_envs])  #######
         # x_test = np.hstack([x_test, x_test_layers, x_test_envs])  #######
         # x_test = np.hstack([x_test, x_test_parameters, x_test_envs])  #######
-        x_test = np.hstack([x_test, x_test_layers, x_test_parameters, x_test_envs])  #######
+        # x_test = np.hstack([x_test, x_test_layers, x_test_parameters, x_test_envs])  #######
         # assert len(x_train) == len(x_test) == n_train, (x_train.shape, x_test.shape, n_train)
         # x_search = extract_graph_embeddings(DeepNets1M.loader(split='search', virtual_edges=virtual_edges, large_images=is_imagenet))
         # np.save(ckpt.replace('.pt', '_embed.npy'), np.concatenate((x_train, x_test, x_search)))
@@ -237,9 +240,11 @@ def main():
             # model = MLPRegressor(hidden_layer_sizes=(3,)) #MAR=35
 
             model = model.fit(x_train, y_train)
-
+            tic = time()
             # print(model.named_steps['linear'].coef_)
             y_pred = model.predict(x_test)
+            toc = time()
+            print(f'average prediction time: {((toc - tic) / len(x_test)):.2f}s')
             # if prop != 'converge_time':
             #     y_pred = np.round(y_pred)  # rounding slightly improves results
             #     # in the paper we also round the ground truth values, so the results here can be slightly different
@@ -251,8 +256,6 @@ def main():
             print('Result(MAE) for seed={}: {:.3f} ({} test samples)'.format(seed, score, len(y_test)))
             scores.append(score)
 
-            # for i in [0,11,22]:
-            # for i in range(0,11):
             for i in range(0,x_test.shape[0]):
                 print(f'{x_test_archs[i]} {1/x_test_envs[i][0]:.0f} node(s), actual={y_test[i]}s, pred={y_pred[i]}s')
 
