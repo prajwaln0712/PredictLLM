@@ -1,6 +1,9 @@
+# unseen arch - ~360 set
+
+
 # average inference time - ~360 set
-average embedding generation time: 1.65s
-average prediction time: 0.00s
+embedding generation time, mean: 1.56s, std: 1.38s
+prediction time, mean: 0.00s, std: 0.00s
 
 # number of parameters of architectures estimated with the ghn network
 resnet18: 11173962 parameters

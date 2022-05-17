@@ -40,6 +40,10 @@ def main():
     ckpt = sys.argv[2]          # GHN checkpoint path
     ghn_device = 'cpu'          # little benefit of cuda in this experiment
     is_imagenet = dataset == 'imagenet'
+    unseen_arch = None
+    unseen_arch = 'alexnet'
+
+    # exclude problematic models
     blacklisted_models = ['convnext_tiny', 'convnext_small', 'convnext_base', 'convnext_large']
 
     with open('./predictml/results_%s.json' % dataset, 'r') as f:
@@ -51,16 +55,34 @@ def main():
         properties[prop] = {}
         # for split in ['tailorml_val', 'tailorml_test']:
         # for split in ['tailorml_val']:
-        results['tailorml_val'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] not in blacklisted_models}
-        val_targets, test_targets = [], []
         results['train'], results['test'] = {}, {}
+        val_targets, test_targets = [], []
+
+        # populate test split with unseen architecture samples
+        if unseen_arch is not None:
+            results['test'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] == unseen_arch}
+            for id, entry in enumerate(results['test'].values()):
+                test_targets.append(entry['time'])
+
+        # filter (out) specific architectures, e.g. removes blacklisted ones
+        # results['tailorml_val'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] not in blacklisted_models}
+        results['tailorml_val'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] == 'resnet18'}
+
+        # half of the split goes to training
+        # other half goes to testing if no unseen architecture is specified
         for id, entry in enumerate(results['tailorml_val'].values()):
             if id % 2 == 0:
                 val_targets.append(entry['time'])
                 results['train'][id] = entry
-            else:
+            elif unseen_arch is None:
                 test_targets.append(entry['time'])
                 results['test'][id] = entry
+
+
+
+            # else:
+            #     test_targets.append(entry['time'])
+            #     results['test'][id] = entry
             # properties[prop]['tailorml_val'] = np.array([r[prop] for r in results[split].values()]) if id % 2 == 0 else \
             #     properties[prop]['tailorml_test'] = np.array([r[prop] for r in results[split].values()])
         properties[prop]['train'] = np.array(val_targets)
@@ -101,48 +123,35 @@ def main():
             dataset = "cifar10"
             num_classes = 10
             ghn = GHN2(dataset)
-
             x = []
+            times = []
+
+
             for arch in archs:
-                # arch = "resnet18"
-                # print(f'model {arch} embeddings:')
-                kw_args = {'aux_logits': False,
-                           'init_weights': False} if arch == 'googlenet' else {}  # ignore auxiliary outputs in googlenet for this example
-                # if arch in ['googlenet', 'shufflenet_v2_x1_0', 'mobilenet_v2', 'mobilenet_v3_large', 'mobilenet_v3_small', 'resnext50_32x4d', '']:
-                if arch in blacklisted_models:
-                    embedding = None
-                elif arch in ['efficientnet_b0','efficientnet_b1','efficientnet_b2','efficientnet_b3','efficientnet_b4','efficientnet_b5','efficientnet_b6','efficientnet_b7','regnet_y_400mf','regnet_y_800mf','regnet_y_1_6gf', 'regnet_y_8gf', 'regnet_y_16gf', 'regnet_y_32gf', 'regnet_x_400mf', 'regnet_x_1_6gf', 'regnet_x_3_2gf', 'regnet_x_8gf', 'regnet_x_16gf', 'regnet_x_32gf']:
-                    model = ghn(
-                        eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)))
-                    # model = ghn(adjust_net(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)),
-                    #                    large_input=is_imagenet))
-                    embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
+                # ignore auxiliary outputs
+                kw_args = {'aux_logits': False, 'init_weights': False} if arch == 'googlenet' else {}
 
-                    params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-                    # print(f'{arch}: {params} parameters')
-
-                # if arch not in ['efficientnet_b0','efficientnet_b1','efficientnet_b2','efficientnet_b3','efficientnet_b4','efficientnet_b5','efficientnet_b6','efficientnet_b7']:
-                # if arch not in ['regnet_y_400mf','regnet_y_800mf','regnet_y_1_6gf', 'regnet_y_8gf', 'regnet_y_16gf', 'regnet_y_32gf', 'regnet_x_400mf', 'regnet_x_1_6gf', 'regnet_x_3_2gf', 'regnet_x_8gf', 'regnet_x_16gf', 'regnet_x_32gf']:
-                # if arch not in ['convnext_small','convnext_base','convnext_large']:
-                #     model = ghn(
-                #         eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)))
+                # if arch in blacklisted_models:
                 #     embedding = None
+                tic = time()
+                if arch in ['efficientnet_b0','efficientnet_b1','efficientnet_b2','efficientnet_b3','efficientnet_b4','efficientnet_b5','efficientnet_b6','efficientnet_b7','regnet_y_400mf','regnet_y_800mf','regnet_y_1_6gf', 'regnet_y_8gf', 'regnet_y_16gf', 'regnet_y_32gf', 'regnet_x_400mf', 'regnet_x_1_6gf', 'regnet_x_3_2gf', 'regnet_x_8gf', 'regnet_x_16gf', 'regnet_x_32gf']:
+                    model = ghn(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)))
+                    embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
+                    # params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+                    # print(f'{arch}: {params} parameters')
                 else:
-                    # model = ghn(
-                    #     eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)))
                     model = ghn(adjust_net(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)),
                                        large_input=is_imagenet))
                     embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
-
-                    params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+                    # params = sum(p.numel() for p in model.parameters() if p.requires_grad)
                     # print(f'{arch}: {params} parameters')
 
-                # print(embedding)
-                if arch not in blacklisted_models:
-                    x.append(embedding)
+                # if arch not in blacklisted_models:
+                x.append(embedding)
+                times.append(time()-tic)
+
+            print(f'embedding generation time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
             x = np.concatenate(x)
-
-
 
             return x
 
@@ -183,10 +192,7 @@ def main():
         x_test_parameters = [r['parameters'] for r in results['test'].values()]
         x_test_parameters = np.array(x_test_parameters, dtype=np.float32).reshape(-1, 1)
 
-        tic = time()
         x_test = get_embeddings(x_test_archs)
-        toc = time()
-        print(f'average embedding generation time: {((toc - tic)/len(x_test)):.2f}s')
         # x_test = np.hstack([x_test_parameters, x_test_envs]) #######
         # x_test = np.hstack([x_test_layers, x_test_envs])  #######
         x_test = np.hstack([x_test, x_test_envs])  #######
@@ -240,11 +246,18 @@ def main():
             # model = MLPRegressor(hidden_layer_sizes=(3,)) #MAR=35
 
             model = model.fit(x_train, y_train)
-            tic = time()
+
             # print(model.named_steps['linear'].coef_)
-            y_pred = model.predict(x_test)
-            toc = time()
-            print(f'average prediction time: {((toc - tic) / len(x_test)):.2f}s')
+            # y_pred = model.predict(x_test)
+            y_pred = []
+            times = []
+            for x,y in zip(x_test, y_test):
+                tic = time()
+                y_pred.append(model.predict(x.reshape(1, -1)))
+                times.append(time()-tic)
+            print(f'prediction time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
+
+
             # if prop != 'converge_time':
             #     y_pred = np.round(y_pred)  # rounding slightly improves results
             #     # in the paper we also round the ground truth values, so the results here can be slightly different
