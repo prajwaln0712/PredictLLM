@@ -41,7 +41,8 @@ def main():
     ghn_device = 'cpu'          # little benefit of cuda in this experiment
     is_imagenet = dataset == 'imagenet'
     unseen_arch = None
-    unseen_arch = 'alexnet'
+    # unseen_arch = 'resnet18'
+    unseen_arch = 'densenet161'
 
     # exclude problematic models
     blacklisted_models = ['convnext_tiny', 'convnext_small', 'convnext_base', 'convnext_large']
@@ -61,23 +62,31 @@ def main():
         # populate test split with unseen architecture samples
         if unseen_arch is not None:
             results['test'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] == unseen_arch}
-            for id, entry in enumerate(results['test'].values()):
-                test_targets.append(entry['time'])
+            test_targets = [entry['time'] for entry in results['test'].values()]
+            # # equivalent to:
+            # for id, entry in enumerate(results['test'].values()):
+            #     test_targets.append(entry['time'])
 
         # filter (out) specific architectures, e.g. removes blacklisted ones
-        # results['tailorml_val'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] not in blacklisted_models}
-        results['tailorml_val'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] == 'resnet18'}
+        results['tailorml_val'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] not in blacklisted_models}
+        # results['tailorml_val'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] == 'alexnet'}
 
         # half of the split goes to training
         # other half goes to testing if no unseen architecture is specified
         for id, entry in enumerate(results['tailorml_val'].values()):
-            if id % 2 == 0:
-                val_targets.append(entry['time'])
-                results['train'][id] = entry
-            elif unseen_arch is None:
-                test_targets.append(entry['time'])
-                results['test'][id] = entry
-
+            if unseen_arch is None:
+                if id % 2 == 0:
+                    val_targets.append(entry['time'])
+                    results['train'][id] = entry
+                else:
+                    test_targets.append(entry['time'])
+                    results['test'][id] = entry
+            else:
+                if id % 2 == 0:
+                    if entry['model'] != unseen_arch:
+                        val_targets.append(entry['time'])
+                        results['train'][id] = entry
+                # testing split will be the unseen architecture samples in this case
 
 
             # else:
@@ -255,6 +264,7 @@ def main():
                 tic = time()
                 y_pred.append(model.predict(x.reshape(1, -1)))
                 times.append(time()-tic)
+            y_pred = np.array(y_pred).flatten()
             print(f'prediction time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
 
 
@@ -265,14 +275,19 @@ def main():
             # score = kendalltau(y_test, y_pred)[0]  # rank correlation between prediction and test
             # score = mean_squared_error(y_test, y_pred)
             score = mean_absolute_error(y_test, y_pred)
-            print('Result(MAE) for seed={}: {:.3f} ({} test samples)'.format(seed, score, len(y_test)))
-            scores.append(score)
+
+            ae = np.abs(np.array(y_test) - np.array(y_pred))
+            mae = np.mean(ae)
+            mstd = np.std(ae)
+
+            print(f'seed={seed}: mae={score:.3f}/{mae:.3f}, mstd={mstd:.3f}, n_test_samples={len(y_test)}')
+            # scores.append(score) # only used for multiple seed, consider removing this loop
 
             ##########################################################
             #uncomment to print the result for each sample
             ##########################################################
-            # for i in range(0,x_test.shape[0]):
-            #     print(f'{x_test_archs[i]} {1/x_test_envs[i][0]:.0f} node(s), actual={y_test[i]}s, pred={y_pred[i]}s')
+            for i in range(0,x_test.shape[0]):
+                print(f'{x_test_archs[i]} {1/x_test_envs[i][0]:.0f} node(s), actual={y_test[i]}s, pred={y_pred[i]:.2f}s')
 
 
 

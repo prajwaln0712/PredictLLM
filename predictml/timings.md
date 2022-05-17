@@ -1,4 +1,34 @@
 # unseen arch - ~360 set
+## alexnet
+seed=0: mae=28977.255/28977.255, mstd=264.625, n_test_samples=11
+TIME: running the experiment for 1 seeds
+seed=0: mae=21.998/21.998, mstd=34.789, n_test_samples=26
+resnet18 2 node(s), actual=116.32s, pred=29.947959899902344s
+resnet18 6 node(s), actual=40.36s, pred=10.90755558013916s
+resnet18 10 node(s), actual=24.52s, pred=6.782498836517334s
+resnet18 14 node(s), actual=17.42s, pred=4.98227071762085s
+resnet18 18 node(s), actual=13.99s, pred=3.9737586975097656s
+resnet18 1 node(s), actual=229.6s, pred=53.55577087402344s
+resnet18 4 node(s), actual=58.88s, pred=15.91529655456543s
+resnet18 8 node(s), actual=30.45s, pred=8.341777801513672s
+resnet18 12 node(s), actual=20.55s, pred=5.734724998474121s
+resnet18 16 node(s), actual=16.28s, pred=4.415719985961914s
+resnet18 20 node(s), actual=13.22s, pred=3.619364023208618s
+resnet18 20 node(s), actual=12.7s, pred=3.619364023208618s
+resnet18 18 node(s), actual=13.35s, pred=3.9737586975097656s
+resnet18 19 node(s), actual=13.18s, pred=3.787327289581299s
+resnet18 20 node(s), actual=12.56s, pred=3.619364023208618s
+resnet18 20 node(s), actual=12.55s, pred=3.619364023208618s
+resnet18 20 node(s), actual=12.57s, pred=3.619364023208618s
+resnet18 20 node(s), actual=12.52s, pred=3.619364023208618s
+resnet18 18 node(s), actual=14.01s, pred=3.9737586975097656s
+resnet18 16 node(s), actual=16.1s, pred=4.415719985961914s
+resnet18 14 node(s), actual=17.78s, pred=4.98227071762085s
+resnet18 12 node(s), actual=21.08s, pred=5.734724998474121s
+resnet18 30 node(s), actual=8.38s, pred=2.5517797470092773s
+resnet18 28 node(s), actual=8.41s, pred=2.7046961784362793s
+resnet18 26 node(s), actual=9.27s, pred=2.8809702396392822s
+resnet18 24 node(s), actual=10.26s, pred=3.086397171020508s
 
 
 # average inference time - ~360 set
