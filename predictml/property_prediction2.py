@@ -42,7 +42,12 @@ def main():
     is_imagenet = dataset == 'imagenet'
     unseen_arch = None
     # unseen_arch = 'resnet18'
-    unseen_arch = 'densenet161'
+    # unseen_arch = 'densenet161'
+    # unseen_arch = 'efficientnet_b0'
+    # unseen_arch = 'mobilenet_v2'
+    # unseen_arch = 'mobilenet_v3_large'
+    unseen_arch = 'mobilenet_v3_small'
+    # unseen_arch = 'regnet_x_16gf'
 
     # exclude problematic models
     blacklisted_models = ['convnext_tiny', 'convnext_small', 'convnext_base', 'convnext_large']
@@ -230,11 +235,11 @@ def main():
         y_train = np.array(y_train)
         y_test = np.array(y_test)
 
+        models = []
+        model_names = ['svr', 'lr', 'svr-default', 'poly2', 'mlp5']
+
         # seeds = [0, 1, 2, 3, None]
         seeds = [0]
-        print('\n{}: running the experiment for {} seeds'.format(prop.upper(), len(seeds)))
-
-        scores = []
         for seed in seeds:
             if seed is not None:
                 np.random.seed(seed)
@@ -242,20 +247,18 @@ def main():
             else:
                 ind_rand = np.arange(n_train)
 
-            # Find the best hyperparameters of SVR on the training set using cross-validation
-            # clf = GridSearchCV(SVR(), grid_search_params, cv=5, n_jobs=4)
-            # clf.fit(x_train[ind_rand], y_train[ind_rand])
-            # if seed is None:
-            #     print('best params', clf.best_params_)
+        # Find the best hyperparameters of SVR on the training set using cross-validation
+        clf = GridSearchCV(SVR(), grid_search_params, cv=5, n_jobs=4)
+        clf.fit(x_train[ind_rand], y_train[ind_rand])
+        models.append(SVR(**clf.best_params_).fit(x_train, y_train))
+        models.append(LinearRegression().fit(x_train, y_train))
+        models.append(SVR().fit(x_train, y_train))
+        models.append(Pipeline([('poly', PolynomialFeatures(degree=2)), ('linear', LinearRegression(fit_intercept=False))]))
+        models.append(MLPRegressor(hidden_layer_sizes=(5,)))
 
-            # model = SVR(**clf.best_params_).fit(x_train, y_train)
-            # model = LinearRegression().fit(x_train, y_train) #MSE ~= 1800, 1200 #MAE=30
-            # model = SVR().fit(x_train, y_train) #MSE ~= 4800, 2900 #MAE=35
-            model = Pipeline([('poly', PolynomialFeatures(degree=2)), ('linear', LinearRegression(fit_intercept=False))])
-            # model = MLPRegressor(hidden_layer_sizes=(3,)) #MAR=35
+        for i, model in enumerate(models):
 
             model = model.fit(x_train, y_train)
-
             # print(model.named_steps['linear'].coef_)
             # y_pred = model.predict(x_test)
             y_pred = []
@@ -265,23 +268,16 @@ def main():
                 y_pred.append(model.predict(x.reshape(1, -1)))
                 times.append(time()-tic)
             y_pred = np.array(y_pred).flatten()
-            print(f'prediction time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
-
-
-            # if prop != 'converge_time':
-            #     y_pred = np.round(y_pred)  # rounding slightly improves results
-            #     # in the paper we also round the ground truth values, so the results here can be slightly different
+            print(f'{model_names[i]} prediction time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
 
             # score = kendalltau(y_test, y_pred)[0]  # rank correlation between prediction and test
             # score = mean_squared_error(y_test, y_pred)
-            score = mean_absolute_error(y_test, y_pred)
-
+            sk_mae = mean_absolute_error(y_test, y_pred)
             ae = np.abs(np.array(y_test) - np.array(y_pred))
             mae = np.mean(ae)
             mstd = np.std(ae)
 
-            print(f'seed={seed}: mae={score:.3f}/{mae:.3f}, mstd={mstd:.3f}, n_test_samples={len(y_test)}')
-            # scores.append(score) # only used for multiple seed, consider removing this loop
+            print(f'{model_names[i]}: mae={sk_mae:.3f}/{mae:.3f}, mstd={mstd:.3f}, n_test_samples={len(y_test)}')
 
             ##########################################################
             #uncomment to print the result for each sample

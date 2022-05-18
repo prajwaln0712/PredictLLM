@@ -1,34 +1,885 @@
-# unseen arch - ~360 set
-## alexnet
-seed=0: mae=28977.255/28977.255, mstd=264.625, n_test_samples=11
-TIME: running the experiment for 1 seeds
-seed=0: mae=21.998/21.998, mstd=34.789, n_test_samples=26
-resnet18 2 node(s), actual=116.32s, pred=29.947959899902344s
-resnet18 6 node(s), actual=40.36s, pred=10.90755558013916s
-resnet18 10 node(s), actual=24.52s, pred=6.782498836517334s
-resnet18 14 node(s), actual=17.42s, pred=4.98227071762085s
-resnet18 18 node(s), actual=13.99s, pred=3.9737586975097656s
-resnet18 1 node(s), actual=229.6s, pred=53.55577087402344s
-resnet18 4 node(s), actual=58.88s, pred=15.91529655456543s
-resnet18 8 node(s), actual=30.45s, pred=8.341777801513672s
-resnet18 12 node(s), actual=20.55s, pred=5.734724998474121s
-resnet18 16 node(s), actual=16.28s, pred=4.415719985961914s
-resnet18 20 node(s), actual=13.22s, pred=3.619364023208618s
-resnet18 20 node(s), actual=12.7s, pred=3.619364023208618s
-resnet18 18 node(s), actual=13.35s, pred=3.9737586975097656s
-resnet18 19 node(s), actual=13.18s, pred=3.787327289581299s
-resnet18 20 node(s), actual=12.56s, pred=3.619364023208618s
-resnet18 20 node(s), actual=12.55s, pred=3.619364023208618s
-resnet18 20 node(s), actual=12.57s, pred=3.619364023208618s
-resnet18 20 node(s), actual=12.52s, pred=3.619364023208618s
-resnet18 18 node(s), actual=14.01s, pred=3.9737586975097656s
-resnet18 16 node(s), actual=16.1s, pred=4.415719985961914s
-resnet18 14 node(s), actual=17.78s, pred=4.98227071762085s
-resnet18 12 node(s), actual=21.08s, pred=5.734724998474121s
-resnet18 30 node(s), actual=8.38s, pred=2.5517797470092773s
-resnet18 28 node(s), actual=8.41s, pred=2.7046961784362793s
-resnet18 26 node(s), actual=9.27s, pred=2.8809702396392822s
-resnet18 24 node(s), actual=10.26s, pred=3.086397171020508s
+# unseen arch - ~593 set
+
+## densenet161 65
+embedding generation time, mean: 1.62s, std: 1.46s
+embedding generation time, mean: 2.72s, std: 0.11s
+svr prediction time, mean: 0.00s, std: 0.00s
+svr: mae=84.574/84.574, mstd=75.800, n_test_samples=24
+densenet161 2 node(s), actual=293.9s, pred=143.82s
+densenet161 4 node(s), actual=151.04s, pred=124.75s
+densenet161 6 node(s), actual=100.33s, pred=118.03s
+densenet161 8 node(s), actual=77.25s, pred=114.66s
+densenet161 1 node(s), actual=588.02s, pred=169.46s
+densenet161 3 node(s), actual=197.37s, pred=131.37s
+densenet161 5 node(s), actual=119.94s, pred=120.72s
+densenet161 7 node(s), actual=87.5s, pred=116.10s
+densenet161 20 node(s), actual=32.13s, pred=108.65s
+densenet161 20 node(s), actual=31.07s, pred=108.65s
+densenet161 18 node(s), actual=34.62s, pred=109.09s
+densenet161 16 node(s), actual=39.36s, pred=109.65s
+densenet161 14 node(s), actual=43.65s, pred=110.36s
+densenet161 12 node(s), actual=50.84s, pred=111.31s
+densenet161 30 node(s), actual=19.05s, pred=107.33s
+densenet161 28 node(s), actual=20.48s, pred=107.52s
+densenet161 26 node(s), actual=21.95s, pred=107.74s
+densenet161 40 node(s), actual=16.85s, pred=106.68s
+densenet161 38 node(s), actual=17.42s, pred=106.78s
+densenet161 36 node(s), actual=19.54s, pred=106.90s
+densenet161 34 node(s), actual=20.46s, pred=107.02s
+densenet161 32 node(s), actual=21.56s, pred=107.17s
+densenet161 24 node(s), actual=27.6s, pred=107.99s
+densenet161 22 node(s), actual=30.19s, pred=108.29s
+lr prediction time, mean: 0.00s, std: 0.00s
+lr: mae=245559.941/245559.941, mstd=59.649, n_test_samples=24
+densenet161 2 node(s), actual=293.9s, pred=-245365.38s
+densenet161 4 node(s), actual=151.04s, pred=-245441.41s
+densenet161 6 node(s), actual=100.33s, pred=-245466.72s
+densenet161 8 node(s), actual=77.25s, pred=-245479.41s
+densenet161 1 node(s), actual=588.02s, pred=-245213.38s
+densenet161 3 node(s), actual=197.37s, pred=-245416.06s
+densenet161 5 node(s), actual=119.94s, pred=-245456.59s
+densenet161 7 node(s), actual=87.5s, pred=-245473.97s
+densenet161 20 node(s), actual=32.13s, pred=-245502.22s
+densenet161 20 node(s), actual=31.07s, pred=-245502.22s
+densenet161 18 node(s), actual=34.62s, pred=-245500.50s
+densenet161 16 node(s), actual=39.36s, pred=-245498.41s
+densenet161 14 node(s), actual=43.65s, pred=-245495.69s
+densenet161 12 node(s), actual=50.84s, pred=-245492.06s
+densenet161 30 node(s), actual=19.05s, pred=-245507.28s
+densenet161 28 node(s), actual=20.48s, pred=-245506.56s
+densenet161 26 node(s), actual=21.95s, pred=-245505.72s
+densenet161 40 node(s), actual=16.85s, pred=-245509.81s
+densenet161 38 node(s), actual=17.42s, pred=-245509.41s
+densenet161 36 node(s), actual=19.54s, pred=-245508.97s
+densenet161 34 node(s), actual=20.46s, pred=-245508.47s
+densenet161 32 node(s), actual=21.56s, pred=-245507.91s
+densenet161 24 node(s), actual=27.6s, pred=-245504.75s
+densenet161 22 node(s), actual=30.19s, pred=-245503.59s
+svr-default prediction time, mean: 0.00s, std: 0.00s
+svr-default: mae=64.947/64.947, mstd=122.523, n_test_samples=24
+densenet161 2 node(s), actual=293.9s, pred=23.78s
+densenet161 4 node(s), actual=151.04s, pred=23.48s
+densenet161 6 node(s), actual=100.33s, pred=23.37s
+densenet161 8 node(s), actual=77.25s, pred=23.32s
+densenet161 1 node(s), actual=588.02s, pred=24.17s
+densenet161 3 node(s), actual=197.37s, pred=23.59s
+densenet161 5 node(s), actual=119.94s, pred=23.42s
+densenet161 7 node(s), actual=87.5s, pred=23.34s
+densenet161 20 node(s), actual=32.13s, pred=23.21s
+densenet161 20 node(s), actual=31.07s, pred=23.21s
+densenet161 18 node(s), actual=34.62s, pred=23.22s
+densenet161 16 node(s), actual=39.36s, pred=23.23s
+densenet161 14 node(s), actual=43.65s, pred=23.24s
+densenet161 12 node(s), actual=50.84s, pred=23.26s
+densenet161 30 node(s), actual=19.05s, pred=23.19s
+densenet161 28 node(s), actual=20.48s, pred=23.19s
+densenet161 26 node(s), actual=21.95s, pred=23.19s
+densenet161 40 node(s), actual=16.85s, pred=23.17s
+densenet161 38 node(s), actual=17.42s, pred=23.18s
+densenet161 36 node(s), actual=19.54s, pred=23.18s
+densenet161 34 node(s), actual=20.46s, pred=23.18s
+densenet161 32 node(s), actual=21.56s, pred=23.18s
+densenet161 24 node(s), actual=27.6s, pred=23.20s
+densenet161 22 node(s), actual=30.19s, pred=23.20s
+poly2 prediction time, mean: 0.00s, std: 0.00s
+poly2: mae=34734.095/34734.095, mstd=1911.894, n_test_samples=24
+densenet161 2 node(s), actual=293.9s, pred=38258.79s
+densenet161 4 node(s), actual=151.04s, pred=35852.92s
+densenet161 6 node(s), actual=100.33s, pred=35050.83s
+densenet161 8 node(s), actual=77.25s, pred=34649.75s
+densenet161 1 node(s), actual=588.02s, pred=43068.66s
+densenet161 3 node(s), actual=197.37s, pred=36654.94s
+densenet161 5 node(s), actual=119.94s, pred=35371.68s
+densenet161 7 node(s), actual=87.5s, pred=34821.65s
+densenet161 20 node(s), actual=32.13s, pred=33927.78s
+densenet161 20 node(s), actual=31.07s, pred=33927.78s
+densenet161 18 node(s), actual=34.62s, pred=33981.27s
+densenet161 16 node(s), actual=39.36s, pred=34048.12s
+densenet161 14 node(s), actual=43.65s, pred=34134.07s
+densenet161 12 node(s), actual=50.84s, pred=34248.67s
+densenet161 30 node(s), actual=19.05s, pred=33767.34s
+densenet161 28 node(s), actual=20.48s, pred=33790.26s
+densenet161 26 node(s), actual=21.95s, pred=33816.71s
+densenet161 40 node(s), actual=16.85s, pred=33687.11s
+densenet161 38 node(s), actual=17.42s, pred=33699.78s
+densenet161 36 node(s), actual=19.54s, pred=33713.86s
+densenet161 34 node(s), actual=20.46s, pred=33729.59s
+densenet161 32 node(s), actual=21.56s, pred=33747.28s
+densenet161 24 node(s), actual=27.6s, pred=33847.56s
+densenet161 22 node(s), actual=30.19s, pred=33884.02s
+mlp5 prediction time, mean: 0.00s, std: 0.00s
+mlp5: mae=74.887/74.887, mstd=123.620, n_test_samples=24
+densenet161 2 node(s), actual=293.9s, pred=11.62s
+densenet161 4 node(s), actual=151.04s, pred=11.21s
+densenet161 6 node(s), actual=100.33s, pred=11.07s
+densenet161 8 node(s), actual=77.25s, pred=11.01s
+densenet161 1 node(s), actual=588.02s, pred=12.45s
+densenet161 3 node(s), actual=197.37s, pred=11.35s
+densenet161 5 node(s), actual=119.94s, pred=11.13s
+densenet161 7 node(s), actual=87.5s, pred=11.03s
+densenet161 20 node(s), actual=32.13s, pred=10.88s
+densenet161 20 node(s), actual=31.07s, pred=10.88s
+densenet161 18 node(s), actual=34.62s, pred=10.89s
+densenet161 16 node(s), actual=39.36s, pred=10.90s
+densenet161 14 node(s), actual=43.65s, pred=10.92s
+densenet161 12 node(s), actual=50.84s, pred=10.94s
+densenet161 30 node(s), actual=19.05s, pred=10.85s
+densenet161 28 node(s), actual=20.48s, pred=10.86s
+densenet161 26 node(s), actual=21.95s, pred=10.86s
+densenet161 40 node(s), actual=16.85s, pred=10.84s
+densenet161 38 node(s), actual=17.42s, pred=10.84s
+densenet161 36 node(s), actual=19.54s, pred=10.85s
+densenet161 34 node(s), actual=20.46s, pred=10.85s
+densenet161 32 node(s), actual=21.56s, pred=10.85s
+densenet161 24 node(s), actual=27.6s, pred=10.87s
+densenet161 22 node(s), actual=30.19s, pred=10.87s
+
+## mobilenet_v3_large 16
+embedding generation time, mean: 0.79s, std: 0.14s
+svr prediction time, mean: 0.00s, std: 0.00s
+svr: mae=15.690/15.690, mstd=16.717, n_test_samples=23
+mobilenet_v3_large 2 node(s), actual=135.13s, pred=98.55s
+mobilenet_v3_large 4 node(s), actual=68.97s, pred=46.14s
+mobilenet_v3_large 6 node(s), actual=45.98s, pred=28.58s
+mobilenet_v3_large 8 node(s), actual=34.79s, pred=19.91s
+mobilenet_v3_large 1 node(s), actual=272.08s, pred=186.69s
+mobilenet_v3_large 3 node(s), actual=90.46s, pred=63.80s
+mobilenet_v3_large 5 node(s), actual=55.76s, pred=35.57s
+mobilenet_v3_large 7 node(s), actual=39.88s, pred=23.61s
+mobilenet_v3_large 20 node(s), actual=13.9s, pred=4.63s
+mobilenet_v3_large 18 node(s), actual=15.68s, pred=5.74s
+mobilenet_v3_large 16 node(s), actual=17.93s, pred=7.14s
+mobilenet_v3_large 14 node(s), actual=19.93s, pred=8.94s
+mobilenet_v3_large 12 node(s), actual=23.69s, pred=11.36s
+mobilenet_v3_large 30 node(s), actual=8.63s, pred=1.30s
+mobilenet_v3_large 28 node(s), actual=8.77s, pred=1.77s
+mobilenet_v3_large 26 node(s), actual=9.05s, pred=2.32s
+mobilenet_v3_large 40 node(s), actual=7.47s, pred=-0.35s
+mobilenet_v3_large 38 node(s), actual=7.64s, pred=-0.09s
+mobilenet_v3_large 36 node(s), actual=6.12s, pred=0.20s
+mobilenet_v3_large 34 node(s), actual=6.59s, pred=0.52s
+mobilenet_v3_large 32 node(s), actual=7.01s, pred=0.89s
+mobilenet_v3_large 24 node(s), actual=9.46s, pred=2.96s
+mobilenet_v3_large 22 node(s), actual=9.86s, pred=3.72s
+lr prediction time, mean: 0.00s, std: 0.00s
+lr: mae=11607.400/11607.400, mstd=17.449, n_test_samples=23
+mobilenet_v3_large 2 node(s), actual=135.13s, pred=11772.09s
+mobilenet_v3_large 4 node(s), actual=68.97s, pred=11683.69s
+mobilenet_v3_large 6 node(s), actual=45.98s, pred=11654.22s
+mobilenet_v3_large 8 node(s), actual=34.79s, pred=11639.48s
+mobilenet_v3_large 1 node(s), actual=272.08s, pred=11948.91s
+mobilenet_v3_large 3 node(s), actual=90.46s, pred=11713.16s
+mobilenet_v3_large 5 node(s), actual=55.76s, pred=11666.00s
+mobilenet_v3_large 7 node(s), actual=39.88s, pred=11645.80s
+mobilenet_v3_large 20 node(s), actual=13.9s, pred=11612.97s
+mobilenet_v3_large 18 node(s), actual=15.68s, pred=11614.92s
+mobilenet_v3_large 16 node(s), actual=17.93s, pred=11617.38s
+mobilenet_v3_large 14 node(s), actual=19.93s, pred=11620.55s
+mobilenet_v3_large 12 node(s), actual=23.69s, pred=11624.75s
+mobilenet_v3_large 30 node(s), actual=8.63s, pred=11607.06s
+mobilenet_v3_large 28 node(s), actual=8.77s, pred=11607.91s
+mobilenet_v3_large 26 node(s), actual=9.05s, pred=11608.88s
+mobilenet_v3_large 40 node(s), actual=7.47s, pred=11604.12s
+mobilenet_v3_large 38 node(s), actual=7.64s, pred=11604.59s
+mobilenet_v3_large 36 node(s), actual=6.12s, pred=11605.11s
+mobilenet_v3_large 34 node(s), actual=6.59s, pred=11605.69s
+mobilenet_v3_large 32 node(s), actual=7.01s, pred=11606.33s
+mobilenet_v3_large 24 node(s), actual=9.46s, pred=11610.02s
+mobilenet_v3_large 22 node(s), actual=9.86s, pred=11611.36s
+svr-default prediction time, mean: 0.00s, std: 0.00s
+svr-default: mae=31.359/31.359, mstd=52.071, n_test_samples=23
+mobilenet_v3_large 2 node(s), actual=135.13s, pred=23.03s
+mobilenet_v3_large 4 node(s), actual=68.97s, pred=22.35s
+mobilenet_v3_large 6 node(s), actual=45.98s, pred=22.13s
+mobilenet_v3_large 8 node(s), actual=34.79s, pred=22.01s
+mobilenet_v3_large 1 node(s), actual=272.08s, pred=24.21s
+mobilenet_v3_large 3 node(s), actual=90.46s, pred=22.58s
+mobilenet_v3_large 5 node(s), actual=55.76s, pred=22.22s
+mobilenet_v3_large 7 node(s), actual=39.88s, pred=22.06s
+mobilenet_v3_large 20 node(s), actual=13.9s, pred=21.81s
+mobilenet_v3_large 18 node(s), actual=15.68s, pred=21.83s
+mobilenet_v3_large 16 node(s), actual=17.93s, pred=21.85s
+mobilenet_v3_large 14 node(s), actual=19.93s, pred=21.87s
+mobilenet_v3_large 12 node(s), actual=23.69s, pred=21.90s
+mobilenet_v3_large 30 node(s), actual=8.63s, pred=21.77s
+mobilenet_v3_large 28 node(s), actual=8.77s, pred=21.77s
+mobilenet_v3_large 26 node(s), actual=9.05s, pred=21.78s
+mobilenet_v3_large 40 node(s), actual=7.47s, pred=21.75s
+mobilenet_v3_large 38 node(s), actual=7.64s, pred=21.75s
+mobilenet_v3_large 36 node(s), actual=6.12s, pred=21.75s
+mobilenet_v3_large 34 node(s), actual=6.59s, pred=21.76s
+mobilenet_v3_large 32 node(s), actual=7.01s, pred=21.76s
+mobilenet_v3_large 24 node(s), actual=9.46s, pred=21.79s
+mobilenet_v3_large 22 node(s), actual=9.86s, pred=21.80s
+poly2 prediction time, mean: 0.00s, std: 0.00s
+poly2: mae=2840.624/2840.624, mstd=181.240, n_test_samples=23
+mobilenet_v3_large 2 node(s), actual=135.13s, pred=-2406.74s
+mobilenet_v3_large 4 node(s), actual=68.97s, pred=-2685.48s
+mobilenet_v3_large 6 node(s), actual=45.98s, pred=-2778.53s
+mobilenet_v3_large 8 node(s), actual=34.79s, pred=-2825.05s
+mobilenet_v3_large 1 node(s), actual=272.08s, pred=-1849.95s
+mobilenet_v3_large 3 node(s), actual=90.46s, pred=-2592.59s
+mobilenet_v3_large 5 node(s), actual=55.76s, pred=-2741.31s
+mobilenet_v3_large 7 node(s), actual=39.88s, pred=-2805.08s
+mobilenet_v3_large 20 node(s), actual=13.9s, pred=-2908.73s
+mobilenet_v3_large 18 node(s), actual=15.68s, pred=-2902.55s
+mobilenet_v3_large 16 node(s), actual=17.93s, pred=-2894.78s
+mobilenet_v3_large 14 node(s), actual=19.93s, pred=-2884.80s
+mobilenet_v3_large 12 node(s), actual=23.69s, pred=-2871.55s
+mobilenet_v3_large 30 node(s), actual=8.63s, pred=-2927.38s
+mobilenet_v3_large 28 node(s), actual=8.77s, pred=-2924.69s
+mobilenet_v3_large 26 node(s), actual=9.05s, pred=-2921.61s
+mobilenet_v3_large 40 node(s), actual=7.47s, pred=-2936.70s
+mobilenet_v3_large 38 node(s), actual=7.64s, pred=-2935.20s
+mobilenet_v3_large 36 node(s), actual=6.12s, pred=-2933.59s
+mobilenet_v3_large 34 node(s), actual=6.59s, pred=-2931.73s
+mobilenet_v3_large 32 node(s), actual=7.01s, pred=-2929.72s
+mobilenet_v3_large 24 node(s), actual=9.46s, pred=-2918.05s
+mobilenet_v3_large 22 node(s), actual=9.86s, pred=-2913.79s
+mlp5 prediction time, mean: 0.00s, std: 0.00s
+mlp5: mae=32.848/32.848, mstd=58.492, n_test_samples=23
+mobilenet_v3_large 2 node(s), actual=135.13s, pred=7.27s
+mobilenet_v3_large 4 node(s), actual=68.97s, pred=7.10s
+mobilenet_v3_large 6 node(s), actual=45.98s, pred=7.04s
+mobilenet_v3_large 8 node(s), actual=34.79s, pred=7.01s
+mobilenet_v3_large 1 node(s), actual=272.08s, pred=7.62s
+mobilenet_v3_large 3 node(s), actual=90.46s, pred=7.16s
+mobilenet_v3_large 5 node(s), actual=55.76s, pred=7.06s
+mobilenet_v3_large 7 node(s), actual=39.88s, pred=7.02s
+mobilenet_v3_large 20 node(s), actual=13.9s, pred=6.96s
+mobilenet_v3_large 18 node(s), actual=15.68s, pred=6.96s
+mobilenet_v3_large 16 node(s), actual=17.93s, pred=6.97s
+mobilenet_v3_large 14 node(s), actual=19.93s, pred=6.97s
+mobilenet_v3_large 12 node(s), actual=23.69s, pred=6.98s
+mobilenet_v3_large 30 node(s), actual=8.63s, pred=6.95s
+mobilenet_v3_large 28 node(s), actual=8.77s, pred=6.95s
+mobilenet_v3_large 26 node(s), actual=9.05s, pred=6.95s
+mobilenet_v3_large 40 node(s), actual=7.47s, pred=6.94s
+mobilenet_v3_large 38 node(s), actual=7.64s, pred=6.94s
+mobilenet_v3_large 36 node(s), actual=6.12s, pred=6.94s
+mobilenet_v3_large 34 node(s), actual=6.59s, pred=6.95s
+mobilenet_v3_large 32 node(s), actual=7.01s, pred=6.95s
+mobilenet_v3_large 24 node(s), actual=9.46s, pred=6.95s
+mobilenet_v3_large 22 node(s), actual=9.86s, pred=6.96s
+
+## mobilenet_v3_small 24
+embedding generation time, mean: 0.58s, std: 0.12s
+svr prediction time, mean: 0.00s, std: 0.00s
+svr: mae=23.745/23.745, mstd=28.412, n_test_samples=23
+mobilenet_v3_small 2 node(s), actual=77.09s, pred=157.33s
+mobilenet_v3_small 4 node(s), actual=39.24s, pred=79.12s
+mobilenet_v3_small 6 node(s), actual=25.96s, pred=53.10s
+mobilenet_v3_small 8 node(s), actual=20.26s, pred=40.32s
+mobilenet_v3_small 1 node(s), actual=155.05s, pred=283.80s
+mobilenet_v3_small 3 node(s), actual=52.39s, pred=105.43s
+mobilenet_v3_small 5 node(s), actual=31.23s, pred=63.45s
+mobilenet_v3_small 7 node(s), actual=22.97s, pred=45.77s
+mobilenet_v3_small 20 node(s), actual=8.02s, pred=17.91s
+mobilenet_v3_small 18 node(s), actual=8.78s, pred=19.54s
+mobilenet_v3_small 16 node(s), actual=9.69s, pred=21.59s
+mobilenet_v3_small 14 node(s), actual=11.32s, pred=24.23s
+mobilenet_v3_small 12 node(s), actual=13.12s, pred=27.77s
+mobilenet_v3_small 30 node(s), actual=4.65s, pred=13.06s
+mobilenet_v3_small 28 node(s), actual=5.0s, pred=13.75s
+mobilenet_v3_small 26 node(s), actual=5.49s, pred=14.55s
+mobilenet_v3_small 40 node(s), actual=4.09s, pred=10.65s
+mobilenet_v3_small 38 node(s), actual=4.31s, pred=11.03s
+mobilenet_v3_small 36 node(s), actual=3.99s, pred=11.45s
+mobilenet_v3_small 34 node(s), actual=4.37s, pred=11.93s
+mobilenet_v3_small 32 node(s), actual=4.55s, pred=12.46s
+mobilenet_v3_small 24 node(s), actual=5.99s, pred=15.48s
+mobilenet_v3_small 22 node(s), actual=6.6s, pred=16.58s
+lr prediction time, mean: 0.00s, std: 0.00s
+lr: mae=5629.389/5629.389, mstd=46.730, n_test_samples=23
+mobilenet_v3_small 2 node(s), actual=77.09s, pred=5783.73s
+mobilenet_v3_small 4 node(s), actual=39.24s, pred=5690.64s
+mobilenet_v3_small 6 node(s), actual=25.96s, pred=5659.59s
+mobilenet_v3_small 8 node(s), actual=20.26s, pred=5644.08s
+mobilenet_v3_small 1 node(s), actual=155.05s, pred=5969.94s
+mobilenet_v3_small 3 node(s), actual=52.39s, pred=5721.67s
+mobilenet_v3_small 5 node(s), actual=31.23s, pred=5672.02s
+mobilenet_v3_small 7 node(s), actual=22.97s, pred=5650.73s
+mobilenet_v3_small 20 node(s), actual=8.02s, pred=5616.16s
+mobilenet_v3_small 18 node(s), actual=8.78s, pred=5618.22s
+mobilenet_v3_small 16 node(s), actual=9.69s, pred=5620.81s
+mobilenet_v3_small 14 node(s), actual=11.32s, pred=5624.12s
+mobilenet_v3_small 12 node(s), actual=13.12s, pred=5628.56s
+mobilenet_v3_small 30 node(s), actual=4.65s, pred=5609.94s
+mobilenet_v3_small 28 node(s), actual=5.0s, pred=5610.83s
+mobilenet_v3_small 26 node(s), actual=5.49s, pred=5611.86s
+mobilenet_v3_small 40 node(s), actual=4.09s, pred=5606.84s
+mobilenet_v3_small 38 node(s), actual=4.31s, pred=5607.33s
+mobilenet_v3_small 36 node(s), actual=3.99s, pred=5607.88s
+mobilenet_v3_small 34 node(s), actual=4.37s, pred=5608.48s
+mobilenet_v3_small 32 node(s), actual=4.55s, pred=5609.17s
+mobilenet_v3_small 24 node(s), actual=5.99s, pred=5613.05s
+mobilenet_v3_small 22 node(s), actual=6.6s, pred=5614.45s
+svr-default prediction time, mean: 0.00s, std: 0.00s
+svr-default: mae=21.152/21.152, mstd=25.242, n_test_samples=23
+mobilenet_v3_small 2 node(s), actual=77.09s, pred=24.18s
+mobilenet_v3_small 4 node(s), actual=39.24s, pred=23.57s
+mobilenet_v3_small 6 node(s), actual=25.96s, pred=23.36s
+mobilenet_v3_small 8 node(s), actual=20.26s, pred=23.25s
+mobilenet_v3_small 1 node(s), actual=155.05s, pred=25.18s
+mobilenet_v3_small 3 node(s), actual=52.39s, pred=23.78s
+mobilenet_v3_small 5 node(s), actual=31.23s, pred=23.44s
+mobilenet_v3_small 7 node(s), actual=22.97s, pred=23.30s
+mobilenet_v3_small 20 node(s), actual=8.02s, pred=23.06s
+mobilenet_v3_small 18 node(s), actual=8.78s, pred=23.08s
+mobilenet_v3_small 16 node(s), actual=9.69s, pred=23.09s
+mobilenet_v3_small 14 node(s), actual=11.32s, pred=23.12s
+mobilenet_v3_small 12 node(s), actual=13.12s, pred=23.15s
+mobilenet_v3_small 30 node(s), actual=4.65s, pred=23.02s
+mobilenet_v3_small 28 node(s), actual=5.0s, pred=23.03s
+mobilenet_v3_small 26 node(s), actual=5.49s, pred=23.03s
+mobilenet_v3_small 40 node(s), actual=4.09s, pred=23.00s
+mobilenet_v3_small 38 node(s), actual=4.31s, pred=23.00s
+mobilenet_v3_small 36 node(s), actual=3.99s, pred=23.01s
+mobilenet_v3_small 34 node(s), actual=4.37s, pred=23.01s
+mobilenet_v3_small 32 node(s), actual=4.55s, pred=23.01s
+mobilenet_v3_small 24 node(s), actual=5.99s, pred=23.04s
+mobilenet_v3_small 22 node(s), actual=6.6s, pred=23.05s
+poly2 prediction time, mean: 0.00s, std: 0.00s
+poly2: mae=11142.074/11142.074, mstd=27.537, n_test_samples=23
+mobilenet_v3_small 2 node(s), actual=77.09s, pred=11265.46s
+mobilenet_v3_small 4 node(s), actual=39.24s, pred=11194.49s
+mobilenet_v3_small 6 node(s), actual=25.96s, pred=11170.71s
+mobilenet_v3_small 8 node(s), actual=20.26s, pred=11158.82s
+mobilenet_v3_small 1 node(s), actual=155.05s, pred=11405.93s
+mobilenet_v3_small 3 node(s), actual=52.39s, pred=11218.18s
+mobilenet_v3_small 5 node(s), actual=31.23s, pred=11180.24s
+mobilenet_v3_small 7 node(s), actual=22.97s, pred=11163.94s
+mobilenet_v3_small 20 node(s), actual=8.02s, pred=11137.35s
+mobilenet_v3_small 18 node(s), actual=8.78s, pred=11138.95s
+mobilenet_v3_small 16 node(s), actual=9.69s, pred=11140.96s
+mobilenet_v3_small 14 node(s), actual=11.32s, pred=11143.52s
+mobilenet_v3_small 12 node(s), actual=13.12s, pred=11146.92s
+mobilenet_v3_small 30 node(s), actual=4.65s, pred=11132.62s
+mobilenet_v3_small 28 node(s), actual=5.0s, pred=11133.30s
+mobilenet_v3_small 26 node(s), actual=5.49s, pred=11134.09s
+mobilenet_v3_small 40 node(s), actual=4.09s, pred=11130.23s
+mobilenet_v3_small 38 node(s), actual=4.31s, pred=11130.59s
+mobilenet_v3_small 36 node(s), actual=3.99s, pred=11131.00s
+mobilenet_v3_small 34 node(s), actual=4.37s, pred=11131.48s
+mobilenet_v3_small 32 node(s), actual=4.55s, pred=11132.02s
+mobilenet_v3_small 24 node(s), actual=5.99s, pred=11135.00s
+mobilenet_v3_small 22 node(s), actual=6.6s, pred=11136.05s
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+mlp5 prediction time, mean: 0.00s, std: 0.00s
+mlp5: mae=17.560/17.560, mstd=30.197, n_test_samples=23
+mobilenet_v3_small 2 node(s), actual=77.09s, pred=12.14s
+mobilenet_v3_small 4 node(s), actual=39.24s, pred=11.76s
+mobilenet_v3_small 6 node(s), actual=25.96s, pred=11.63s
+mobilenet_v3_small 8 node(s), actual=20.26s, pred=11.56s
+mobilenet_v3_small 1 node(s), actual=155.05s, pred=12.92s
+mobilenet_v3_small 3 node(s), actual=52.39s, pred=11.89s
+mobilenet_v3_small 5 node(s), actual=31.23s, pred=11.68s
+mobilenet_v3_small 7 node(s), actual=22.97s, pred=11.59s
+mobilenet_v3_small 20 node(s), actual=8.02s, pred=11.45s
+mobilenet_v3_small 18 node(s), actual=8.78s, pred=11.46s
+mobilenet_v3_small 16 node(s), actual=9.69s, pred=11.47s
+mobilenet_v3_small 14 node(s), actual=11.32s, pred=11.48s
+mobilenet_v3_small 12 node(s), actual=13.12s, pred=11.50s
+mobilenet_v3_small 30 node(s), actual=4.65s, pred=11.42s
+mobilenet_v3_small 28 node(s), actual=5.0s, pred=11.43s
+mobilenet_v3_small 26 node(s), actual=5.49s, pred=11.43s
+mobilenet_v3_small 40 node(s), actual=4.09s, pred=11.41s
+mobilenet_v3_small 38 node(s), actual=4.31s, pred=11.41s
+mobilenet_v3_small 36 node(s), actual=3.99s, pred=11.41s
+mobilenet_v3_small 34 node(s), actual=4.37s, pred=11.42s
+mobilenet_v3_small 32 node(s), actual=4.55s, pred=11.42s
+mobilenet_v3_small 24 node(s), actual=5.99s, pred=11.44s
+mobilenet_v3_small 22 node(s), actual=6.6s, pred=11.44s
+
+## resnet18 11
+embedding generation time, mean: 1.66s, std: 1.34s
+embedding generation time, mean: 0.42s, std: 0.01s
+svr prediction time, mean: 0.00s, std: 0.00s
+svr: mae=11.321/11.321, mstd=16.166, n_test_samples=33
+resnet18 2 node(s), actual=116.32s, pred=63.14s
+resnet18 6 node(s), actual=40.36s, pred=18.67s
+resnet18 10 node(s), actual=24.52s, pred=11.77s
+resnet18 14 node(s), actual=17.42s, pred=9.05s
+resnet18 18 node(s), actual=13.99s, pred=7.61s
+resnet18 1 node(s), actual=229.6s, pred=144.90s
+resnet18 4 node(s), actual=58.88s, pred=28.33s
+resnet18 8 node(s), actual=30.45s, pred=14.27s
+resnet18 12 node(s), actual=20.55s, pred=10.17s
+resnet18 16 node(s), actual=16.28s, pred=8.23s
+resnet18 20 node(s), actual=13.22s, pred=7.11s
+resnet18 20 node(s), actual=12.7s, pred=7.11s
+resnet18 18 node(s), actual=13.35s, pred=7.61s
+resnet18 19 node(s), actual=13.18s, pred=7.34s
+resnet18 20 node(s), actual=12.56s, pred=7.11s
+resnet18 20 node(s), actual=12.55s, pred=7.11s
+resnet18 20 node(s), actual=12.57s, pred=7.11s
+resnet18 20 node(s), actual=12.52s, pred=7.11s
+resnet18 18 node(s), actual=14.01s, pred=7.61s
+resnet18 16 node(s), actual=16.1s, pred=8.23s
+resnet18 14 node(s), actual=17.78s, pred=9.05s
+resnet18 12 node(s), actual=21.08s, pred=10.17s
+resnet18 30 node(s), actual=8.38s, pred=5.66s
+resnet18 28 node(s), actual=8.41s, pred=5.86s
+resnet18 26 node(s), actual=9.27s, pred=6.10s
+resnet18 24 node(s), actual=10.26s, pred=6.38s
+resnet18 40 node(s), actual=7.12s, pred=4.95s
+resnet18 38 node(s), actual=7.37s, pred=5.06s
+resnet18 36 node(s), actual=9.18s, pred=5.18s
+resnet18 34 node(s), actual=9.85s, pred=5.32s
+resnet18 32 node(s), actual=9.46s, pred=5.48s
+resnet18 24 node(s), actual=12.52s, pred=6.38s
+resnet18 22 node(s), actual=13.69s, pred=6.71s
+lr prediction time, mean: 0.00s, std: 0.00s
+lr: mae=3691.018/3691.018, mstd=24.122, n_test_samples=33
+resnet18 2 node(s), actual=116.32s, pred=-3522.44s
+resnet18 6 node(s), actual=40.36s, pred=-3643.14s
+resnet18 10 node(s), actual=24.52s, pred=-3667.28s
+resnet18 14 node(s), actual=17.42s, pred=-3677.62s
+resnet18 18 node(s), actual=13.99s, pred=-3683.37s
+resnet18 1 node(s), actual=229.6s, pred=-3341.39s
+resnet18 4 node(s), actual=58.88s, pred=-3612.96s
+resnet18 8 node(s), actual=30.45s, pred=-3658.23s
+resnet18 12 node(s), actual=20.55s, pred=-3673.31s
+resnet18 16 node(s), actual=16.28s, pred=-3680.86s
+resnet18 20 node(s), actual=13.22s, pred=-3685.38s
+resnet18 20 node(s), actual=12.7s, pred=-3685.38s
+resnet18 18 node(s), actual=13.35s, pred=-3683.37s
+resnet18 19 node(s), actual=13.18s, pred=-3684.43s
+resnet18 20 node(s), actual=12.56s, pred=-3685.38s
+resnet18 20 node(s), actual=12.55s, pred=-3685.38s
+resnet18 20 node(s), actual=12.57s, pred=-3685.38s
+resnet18 20 node(s), actual=12.52s, pred=-3685.38s
+resnet18 18 node(s), actual=14.01s, pred=-3683.37s
+resnet18 16 node(s), actual=16.1s, pred=-3680.86s
+resnet18 14 node(s), actual=17.78s, pred=-3677.62s
+resnet18 12 node(s), actual=21.08s, pred=-3673.31s
+resnet18 30 node(s), actual=8.38s, pred=-3691.42s
+resnet18 28 node(s), actual=8.41s, pred=-3690.55s
+resnet18 26 node(s), actual=9.27s, pred=-3689.56s
+resnet18 24 node(s), actual=10.26s, pred=-3688.40s
+resnet18 40 node(s), actual=7.12s, pred=-3694.44s
+resnet18 38 node(s), actual=7.37s, pred=-3693.96s
+resnet18 36 node(s), actual=9.18s, pred=-3693.43s
+resnet18 34 node(s), actual=9.85s, pred=-3692.84s
+resnet18 32 node(s), actual=9.46s, pred=-3692.17s
+resnet18 24 node(s), actual=12.52s, pred=-3688.40s
+resnet18 22 node(s), actual=13.69s, pred=-3687.03s
+svr-default prediction time, mean: 0.00s, std: 0.00s
+svr-default: mae=17.523/17.523, mstd=37.150, n_test_samples=33
+resnet18 2 node(s), actual=116.32s, pred=21.39s
+resnet18 6 node(s), actual=40.36s, pred=20.57s
+resnet18 10 node(s), actual=24.52s, pred=20.41s
+resnet18 14 node(s), actual=17.42s, pred=20.34s
+resnet18 18 node(s), actual=13.99s, pred=20.31s
+resnet18 1 node(s), actual=229.6s, pred=22.63s
+resnet18 4 node(s), actual=58.88s, pred=20.77s
+resnet18 8 node(s), actual=30.45s, pred=20.47s
+resnet18 12 node(s), actual=20.55s, pred=20.37s
+resnet18 16 node(s), actual=16.28s, pred=20.32s
+resnet18 20 node(s), actual=13.22s, pred=20.30s
+resnet18 20 node(s), actual=12.7s, pred=20.30s
+resnet18 18 node(s), actual=13.35s, pred=20.31s
+resnet18 19 node(s), actual=13.18s, pred=20.30s
+resnet18 20 node(s), actual=12.56s, pred=20.30s
+resnet18 20 node(s), actual=12.55s, pred=20.30s
+resnet18 20 node(s), actual=12.57s, pred=20.30s
+resnet18 20 node(s), actual=12.52s, pred=20.30s
+resnet18 18 node(s), actual=14.01s, pred=20.31s
+resnet18 16 node(s), actual=16.1s, pred=20.32s
+resnet18 14 node(s), actual=17.78s, pred=20.34s
+resnet18 12 node(s), actual=21.08s, pred=20.37s
+resnet18 30 node(s), actual=8.38s, pred=20.26s
+resnet18 28 node(s), actual=8.41s, pred=20.26s
+resnet18 26 node(s), actual=9.27s, pred=20.27s
+resnet18 24 node(s), actual=10.26s, pred=20.28s
+resnet18 40 node(s), actual=7.12s, pred=20.24s
+resnet18 38 node(s), actual=7.37s, pred=20.24s
+resnet18 36 node(s), actual=9.18s, pred=20.25s
+resnet18 34 node(s), actual=9.85s, pred=20.25s
+resnet18 32 node(s), actual=9.46s, pred=20.25s
+resnet18 24 node(s), actual=12.52s, pred=20.28s
+resnet18 22 node(s), actual=13.69s, pred=20.29s
+poly2 prediction time, mean: 0.00s, std: 0.00s
+poly2: mae=6875.074/6875.074, mstd=102.226, n_test_samples=33
+resnet18 2 node(s), actual=116.32s, pred=6767.61s
+resnet18 6 node(s), actual=40.36s, pred=6880.14s
+resnet18 10 node(s), actual=24.52s, pred=6902.56s
+resnet18 14 node(s), actual=17.42s, pred=6912.15s
+resnet18 18 node(s), actual=13.99s, pred=6917.48s
+resnet18 1 node(s), actual=229.6s, pred=6597.35s
+resnet18 4 node(s), actual=58.88s, pred=6852.08s
+resnet18 8 node(s), actual=30.45s, pred=6894.15s
+resnet18 12 node(s), actual=20.55s, pred=6908.16s
+resnet18 16 node(s), actual=16.28s, pred=6915.15s
+resnet18 20 node(s), actual=13.22s, pred=6919.35s
+resnet18 20 node(s), actual=12.7s, pred=6919.35s
+resnet18 18 node(s), actual=13.35s, pred=6917.48s
+resnet18 19 node(s), actual=13.18s, pred=6918.47s
+resnet18 20 node(s), actual=12.56s, pred=6919.35s
+resnet18 20 node(s), actual=12.55s, pred=6919.35s
+resnet18 20 node(s), actual=12.57s, pred=6919.35s
+resnet18 20 node(s), actual=12.52s, pred=6919.35s
+resnet18 18 node(s), actual=14.01s, pred=6917.48s
+resnet18 16 node(s), actual=16.1s, pred=6915.15s
+resnet18 14 node(s), actual=17.78s, pred=6912.15s
+resnet18 12 node(s), actual=21.08s, pred=6908.16s
+resnet18 30 node(s), actual=8.38s, pred=6924.94s
+resnet18 28 node(s), actual=8.41s, pred=6924.14s
+resnet18 26 node(s), actual=9.27s, pred=6923.22s
+resnet18 24 node(s), actual=10.26s, pred=6922.14s
+resnet18 40 node(s), actual=7.12s, pred=6927.73s
+resnet18 38 node(s), actual=7.37s, pred=6927.29s
+resnet18 36 node(s), actual=9.18s, pred=6926.80s
+resnet18 34 node(s), actual=9.85s, pred=6926.25s
+resnet18 32 node(s), actual=9.46s, pred=6925.64s
+resnet18 24 node(s), actual=12.52s, pred=6922.14s
+resnet18 22 node(s), actual=13.69s, pred=6920.87s
+mlp5 prediction time, mean: 0.00s, std: 0.00s
+mlp5: mae=18.597/18.597, mstd=40.907, n_test_samples=33
+resnet18 2 node(s), actual=116.32s, pred=7.64s
+resnet18 6 node(s), actual=40.36s, pred=7.12s
+resnet18 10 node(s), actual=24.52s, pred=7.02s
+resnet18 14 node(s), actual=17.42s, pred=6.97s
+resnet18 18 node(s), actual=13.99s, pred=6.95s
+resnet18 1 node(s), actual=229.6s, pred=8.42s
+resnet18 4 node(s), actual=58.88s, pred=7.25s
+resnet18 8 node(s), actual=30.45s, pred=7.05s
+resnet18 12 node(s), actual=20.55s, pred=6.99s
+resnet18 16 node(s), actual=16.28s, pred=6.96s
+resnet18 20 node(s), actual=13.22s, pred=6.94s
+resnet18 20 node(s), actual=12.7s, pred=6.94s
+resnet18 18 node(s), actual=13.35s, pred=6.95s
+resnet18 19 node(s), actual=13.18s, pred=6.94s
+resnet18 20 node(s), actual=12.56s, pred=6.94s
+resnet18 20 node(s), actual=12.55s, pred=6.94s
+resnet18 20 node(s), actual=12.57s, pred=6.94s
+resnet18 20 node(s), actual=12.52s, pred=6.94s
+resnet18 18 node(s), actual=14.01s, pred=6.95s
+resnet18 16 node(s), actual=16.1s, pred=6.96s
+resnet18 14 node(s), actual=17.78s, pred=6.97s
+resnet18 12 node(s), actual=21.08s, pred=6.99s
+resnet18 30 node(s), actual=8.38s, pred=6.91s
+resnet18 28 node(s), actual=8.41s, pred=6.92s
+resnet18 26 node(s), actual=9.27s, pred=6.92s
+resnet18 24 node(s), actual=10.26s, pred=6.92s
+resnet18 40 node(s), actual=7.12s, pred=6.90s
+resnet18 38 node(s), actual=7.37s, pred=6.90s
+resnet18 36 node(s), actual=9.18s, pred=6.90s
+resnet18 34 node(s), actual=9.85s, pred=6.91s
+resnet18 32 node(s), actual=9.46s, pred=6.91s
+resnet18 24 node(s), actual=12.52s, pred=6.92s
+resnet18 22 node(s), actual=13.69s, pred=6.93s
+
+## mobilenet_v2 8
+embedding generation time, mean: 1.75s, std: 1.48s
+embedding generation time, mean: 0.83s, std: 0.25s
+svr prediction time, mean: 0.00s, std: 0.00s
+svr: mae=8.122/8.122, mstd=7.023, n_test_samples=24
+mobilenet_v2 1 node(s), actual=240.76s, pred=280.38s
+mobilenet_v2 3 node(s), actual=80.37s, pred=83.89s
+mobilenet_v2 5 node(s), actual=48.13s, pred=44.54s
+mobilenet_v2 7 node(s), actual=34.19s, pred=28.72s
+mobilenet_v2 20 node(s), actual=12.11s, pred=4.70s
+mobilenet_v2 2 node(s), actual=119.78s, pred=135.89s
+mobilenet_v2 4 node(s), actual=60.15s, pred=58.95s
+mobilenet_v2 6 node(s), actual=40.36s, pred=35.22s
+mobilenet_v2 8 node(s), actual=30.46s, pred=23.92s
+mobilenet_v2 20 node(s), actual=11.97s, pred=4.70s
+mobilenet_v2 18 node(s), actual=13.62s, pred=6.07s
+mobilenet_v2 16 node(s), actual=15.68s, pred=7.80s
+mobilenet_v2 14 node(s), actual=17.14s, pred=10.04s
+mobilenet_v2 12 node(s), actual=20.51s, pred=13.06s
+mobilenet_v2 30 node(s), actual=7.01s, pred=0.64s
+mobilenet_v2 28 node(s), actual=7.64s, pred=1.21s
+mobilenet_v2 26 node(s), actual=8.35s, pred=1.88s
+mobilenet_v2 40 node(s), actual=6.28s, pred=-1.36s
+mobilenet_v2 38 node(s), actual=6.56s, pred=-1.05s
+mobilenet_v2 36 node(s), actual=6.3s, pred=-0.70s
+mobilenet_v2 34 node(s), actual=6.72s, pred=-0.31s
+mobilenet_v2 32 node(s), actual=7.11s, pred=0.13s
+mobilenet_v2 24 node(s), actual=9.32s, pred=2.66s
+mobilenet_v2 22 node(s), actual=10.45s, pred=3.58s
+lr prediction time, mean: 0.00s, std: 0.00s
+lr: mae=23132.234/23132.234, mstd=22.369, n_test_samples=24
+mobilenet_v2 1 node(s), actual=240.76s, pred=-22800.84s
+mobilenet_v2 3 node(s), actual=80.37s, pred=-23031.94s
+mobilenet_v2 5 node(s), actual=48.13s, pred=-23078.16s
+mobilenet_v2 7 node(s), actual=34.19s, pred=-23097.97s
+mobilenet_v2 20 node(s), actual=12.11s, pred=-23130.16s
+mobilenet_v2 2 node(s), actual=119.78s, pred=-22974.16s
+mobilenet_v2 4 node(s), actual=60.15s, pred=-23060.84s
+mobilenet_v2 6 node(s), actual=40.36s, pred=-23089.72s
+mobilenet_v2 8 node(s), actual=30.46s, pred=-23104.16s
+mobilenet_v2 20 node(s), actual=11.97s, pred=-23130.16s
+mobilenet_v2 18 node(s), actual=13.62s, pred=-23128.25s
+mobilenet_v2 16 node(s), actual=15.68s, pred=-23125.84s
+mobilenet_v2 14 node(s), actual=17.14s, pred=-23122.75s
+mobilenet_v2 12 node(s), actual=20.51s, pred=-23118.62s
+mobilenet_v2 30 node(s), actual=7.01s, pred=-23135.94s
+mobilenet_v2 28 node(s), actual=7.64s, pred=-23135.12s
+mobilenet_v2 26 node(s), actual=8.35s, pred=-23134.16s
+mobilenet_v2 40 node(s), actual=6.28s, pred=-23138.84s
+mobilenet_v2 38 node(s), actual=6.56s, pred=-23138.38s
+mobilenet_v2 36 node(s), actual=6.3s, pred=-23137.88s
+mobilenet_v2 34 node(s), actual=6.72s, pred=-23137.31s
+mobilenet_v2 32 node(s), actual=7.11s, pred=-23136.66s
+mobilenet_v2 24 node(s), actual=9.32s, pred=-23133.06s
+mobilenet_v2 22 node(s), actual=10.45s, pred=-23131.75s
+svr-default prediction time, mean: 0.00s, std: 0.00s
+svr-default: mae=27.539/27.539, mstd=43.849, n_test_samples=24
+mobilenet_v2 1 node(s), actual=240.76s, pred=24.66s
+mobilenet_v2 3 node(s), actual=80.37s, pred=23.14s
+mobilenet_v2 5 node(s), actual=48.13s, pred=22.80s
+mobilenet_v2 7 node(s), actual=34.19s, pred=22.66s
+mobilenet_v2 20 node(s), actual=12.11s, pred=22.43s
+mobilenet_v2 2 node(s), actual=119.78s, pred=23.56s
+mobilenet_v2 4 node(s), actual=60.15s, pred=22.93s
+mobilenet_v2 6 node(s), actual=40.36s, pred=22.72s
+mobilenet_v2 8 node(s), actual=30.46s, pred=22.61s
+mobilenet_v2 20 node(s), actual=11.97s, pred=22.43s
+mobilenet_v2 18 node(s), actual=13.62s, pred=22.44s
+mobilenet_v2 16 node(s), actual=15.68s, pred=22.46s
+mobilenet_v2 14 node(s), actual=17.14s, pred=22.48s
+mobilenet_v2 12 node(s), actual=20.51s, pred=22.51s
+mobilenet_v2 30 node(s), actual=7.01s, pred=22.38s
+mobilenet_v2 28 node(s), actual=7.64s, pred=22.39s
+mobilenet_v2 26 node(s), actual=8.35s, pred=22.40s
+mobilenet_v2 40 node(s), actual=6.28s, pred=22.36s
+mobilenet_v2 38 node(s), actual=6.56s, pred=22.37s
+mobilenet_v2 36 node(s), actual=6.3s, pred=22.37s
+mobilenet_v2 34 node(s), actual=6.72s, pred=22.38s
+mobilenet_v2 32 node(s), actual=7.11s, pred=22.38s
+mobilenet_v2 24 node(s), actual=9.32s, pred=22.41s
+mobilenet_v2 22 node(s), actual=10.45s, pred=22.41s
+poly2 prediction time, mean: 0.00s, std: 0.00s
+poly2: mae=931.995/931.995, mstd=8.195, n_test_samples=24
+mobilenet_v2 1 node(s), actual=240.76s, pred=-725.19s
+mobilenet_v2 3 node(s), actual=80.37s, pred=-858.55s
+mobilenet_v2 5 node(s), actual=48.13s, pred=-885.79s
+mobilenet_v2 7 node(s), actual=34.19s, pred=-897.52s
+mobilenet_v2 20 node(s), actual=12.11s, pred=-916.66s
+mobilenet_v2 2 node(s), actual=119.78s, pred=-824.77s
+mobilenet_v2 4 node(s), actual=60.15s, pred=-875.56s
+mobilenet_v2 6 node(s), actual=40.36s, pred=-892.63s
+mobilenet_v2 8 node(s), actual=30.46s, pred=-901.19s
+mobilenet_v2 20 node(s), actual=11.97s, pred=-916.66s
+mobilenet_v2 18 node(s), actual=13.62s, pred=-915.51s
+mobilenet_v2 16 node(s), actual=15.68s, pred=-914.07s
+mobilenet_v2 14 node(s), actual=17.14s, pred=-912.23s
+mobilenet_v2 12 node(s), actual=20.51s, pred=-909.78s
+mobilenet_v2 30 node(s), actual=7.01s, pred=-920.10s
+mobilenet_v2 28 node(s), actual=7.64s, pred=-919.61s
+mobilenet_v2 26 node(s), actual=8.35s, pred=-919.04s
+mobilenet_v2 40 node(s), actual=6.28s, pred=-921.82s
+mobilenet_v2 38 node(s), actual=6.56s, pred=-921.55s
+mobilenet_v2 36 node(s), actual=6.3s, pred=-921.25s
+mobilenet_v2 34 node(s), actual=6.72s, pred=-920.91s
+mobilenet_v2 32 node(s), actual=7.11s, pred=-920.53s
+mobilenet_v2 24 node(s), actual=9.32s, pred=-918.38s
+mobilenet_v2 22 node(s), actual=10.45s, pred=-917.59s
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+mlp5 prediction time, mean: 0.00s, std: 0.00s
+mlp5: mae=25.919/25.919, mstd=49.314, n_test_samples=24
+mobilenet_v2 1 node(s), actual=240.76s, pred=12.34s
+mobilenet_v2 3 node(s), actual=80.37s, pred=11.31s
+mobilenet_v2 5 node(s), actual=48.13s, pred=11.10s
+mobilenet_v2 7 node(s), actual=34.19s, pred=11.01s
+mobilenet_v2 20 node(s), actual=12.11s, pred=10.87s
+mobilenet_v2 2 node(s), actual=119.78s, pred=11.57s
+mobilenet_v2 4 node(s), actual=60.15s, pred=11.18s
+mobilenet_v2 6 node(s), actual=40.36s, pred=11.05s
+mobilenet_v2 8 node(s), actual=30.46s, pred=10.99s
+mobilenet_v2 20 node(s), actual=11.97s, pred=10.87s
+mobilenet_v2 18 node(s), actual=13.62s, pred=10.88s
+mobilenet_v2 16 node(s), actual=15.68s, pred=10.89s
+mobilenet_v2 14 node(s), actual=17.14s, pred=10.90s
+mobilenet_v2 12 node(s), actual=20.51s, pred=10.92s
+mobilenet_v2 30 node(s), actual=7.01s, pred=10.84s
+mobilenet_v2 28 node(s), actual=7.64s, pred=10.85s
+mobilenet_v2 26 node(s), actual=8.35s, pred=10.85s
+mobilenet_v2 40 node(s), actual=6.28s, pred=10.83s
+mobilenet_v2 38 node(s), actual=6.56s, pred=10.83s
+mobilenet_v2 36 node(s), actual=6.3s, pred=10.84s
+mobilenet_v2 34 node(s), actual=6.72s, pred=10.84s
+mobilenet_v2 32 node(s), actual=7.11s, pred=10.84s
+mobilenet_v2 24 node(s), actual=9.32s, pred=10.86s
+mobilenet_v2 22 node(s), actual=10.45s, pred=10.86s
+
+## regnet_x_16gf 7
+embedding generation time, mean: 1.66s, std: 1.46s
+embedding generation time, mean: 2.26s, std: 0.21s
+svr prediction time, mean: 0.00s, std: 0.00s
+svr: mae=7.209/7.209, mstd=3.961, n_test_samples=14
+regnet_x_16gf 20 node(s), actual=42.25s, pred=38.35s
+regnet_x_16gf 18 node(s), actual=47.42s, pred=40.49s
+regnet_x_16gf 16 node(s), actual=53.82s, pred=43.19s
+regnet_x_16gf 14 node(s), actual=60.4s, pred=46.68s
+regnet_x_16gf 30 node(s), actual=25.83s, pred=31.97s
+regnet_x_16gf 28 node(s), actual=27.79s, pred=32.88s
+regnet_x_16gf 26 node(s), actual=30.98s, pred=33.93s
+regnet_x_16gf 40 node(s), actual=22.6s, pred=28.82s
+regnet_x_16gf 38 node(s), actual=23.47s, pred=29.32s
+regnet_x_16gf 36 node(s), actual=32.42s, pred=29.87s
+regnet_x_16gf 34 node(s), actual=34.39s, pred=30.49s
+regnet_x_16gf 32 node(s), actual=36.43s, pred=31.18s
+regnet_x_16gf 24 node(s), actual=48.08s, pred=35.15s
+regnet_x_16gf 22 node(s), actual=51.47s, pred=36.60s
+lr prediction time, mean: 0.00s, std: 0.00s
+lr: mae=7132.152/7132.152, mstd=7.862, n_test_samples=14
+regnet_x_16gf 20 node(s), actual=42.25s, pred=7173.62s
+regnet_x_16gf 18 node(s), actual=47.42s, pred=7175.53s
+regnet_x_16gf 16 node(s), actual=53.82s, pred=7177.91s
+regnet_x_16gf 14 node(s), actual=60.4s, pred=7180.97s
+regnet_x_16gf 30 node(s), actual=25.83s, pred=7167.91s
+regnet_x_16gf 28 node(s), actual=27.79s, pred=7168.73s
+regnet_x_16gf 26 node(s), actual=30.98s, pred=7169.67s
+regnet_x_16gf 40 node(s), actual=22.6s, pred=7165.05s
+regnet_x_16gf 38 node(s), actual=23.47s, pred=7165.50s
+regnet_x_16gf 36 node(s), actual=32.42s, pred=7166.00s
+regnet_x_16gf 34 node(s), actual=34.39s, pred=7166.56s
+regnet_x_16gf 32 node(s), actual=36.43s, pred=7167.20s
+regnet_x_16gf 24 node(s), actual=48.08s, pred=7170.77s
+regnet_x_16gf 22 node(s), actual=51.47s, pred=7172.06s
+svr-default prediction time, mean: 0.00s, std: 0.00s
+svr-default: mae=16.329/16.329, mstd=11.725, n_test_samples=14
+regnet_x_16gf 20 node(s), actual=42.25s, pred=22.08s
+regnet_x_16gf 18 node(s), actual=47.42s, pred=22.10s
+regnet_x_16gf 16 node(s), actual=53.82s, pred=22.12s
+regnet_x_16gf 14 node(s), actual=60.4s, pred=22.14s
+regnet_x_16gf 30 node(s), actual=25.83s, pred=22.03s
+regnet_x_16gf 28 node(s), actual=27.79s, pred=22.04s
+regnet_x_16gf 26 node(s), actual=30.98s, pred=22.05s
+regnet_x_16gf 40 node(s), actual=22.6s, pred=22.01s
+regnet_x_16gf 38 node(s), actual=23.47s, pred=22.01s
+regnet_x_16gf 36 node(s), actual=32.42s, pred=22.01s
+regnet_x_16gf 34 node(s), actual=34.39s, pred=22.02s
+regnet_x_16gf 32 node(s), actual=36.43s, pred=22.02s
+regnet_x_16gf 24 node(s), actual=48.08s, pred=22.06s
+regnet_x_16gf 22 node(s), actual=51.47s, pred=22.07s
+poly2 prediction time, mean: 0.00s, std: 0.00s
+poly2: mae=3154.057/3154.057, mstd=5.506, n_test_samples=14
+regnet_x_16gf 20 node(s), actual=42.25s, pred=-3108.17s
+regnet_x_16gf 18 node(s), actual=47.42s, pred=-3103.53s
+regnet_x_16gf 16 node(s), actual=53.82s, pred=-3097.73s
+regnet_x_16gf 14 node(s), actual=60.4s, pred=-3090.30s
+regnet_x_16gf 30 node(s), actual=25.83s, pred=-3122.08s
+regnet_x_16gf 28 node(s), actual=27.79s, pred=-3120.06s
+regnet_x_16gf 26 node(s), actual=30.98s, pred=-3117.79s
+regnet_x_16gf 40 node(s), actual=22.6s, pred=-3129.00s
+regnet_x_16gf 38 node(s), actual=23.47s, pred=-3127.91s
+regnet_x_16gf 36 node(s), actual=32.42s, pred=-3126.68s
+regnet_x_16gf 34 node(s), actual=34.39s, pred=-3125.32s
+regnet_x_16gf 32 node(s), actual=36.43s, pred=-3123.79s
+regnet_x_16gf 24 node(s), actual=48.08s, pred=-3115.11s
+regnet_x_16gf 22 node(s), actual=51.47s, pred=-3111.95s
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+mlp5 prediction time, mean: 0.00s, std: 0.00s
+mlp5: mae=31.317/31.317, mstd=11.752, n_test_samples=14
+regnet_x_16gf 20 node(s), actual=42.25s, pred=7.07s
+regnet_x_16gf 18 node(s), actual=47.42s, pred=7.08s
+regnet_x_16gf 16 node(s), actual=53.82s, pred=7.08s
+regnet_x_16gf 14 node(s), actual=60.4s, pred=7.09s
+regnet_x_16gf 30 node(s), actual=25.83s, pred=7.06s
+regnet_x_16gf 28 node(s), actual=27.79s, pred=7.06s
+regnet_x_16gf 26 node(s), actual=30.98s, pred=7.06s
+regnet_x_16gf 40 node(s), actual=22.6s, pred=7.05s
+regnet_x_16gf 38 node(s), actual=23.47s, pred=7.05s
+regnet_x_16gf 36 node(s), actual=32.42s, pred=7.06s
+regnet_x_16gf 34 node(s), actual=34.39s, pred=7.06s
+regnet_x_16gf 32 node(s), actual=36.43s, pred=7.06s
+regnet_x_16gf 24 node(s), actual=48.08s, pred=7.07s
+regnet_x_16gf 22 node(s), actual=51.47s, pred=7.07s
+
+## efficientnet_b0 3
+embedding generation time, mean: 0.92s, std: 0.02s
+svr prediction time, mean: 0.00s, std: 0.00s
+svr: mae=3.579/3.579, mstd=3.601, n_test_samples=15
+efficientnet_b0 20 node(s), actual=22.62s, pred=16.78s
+efficientnet_b0 18 node(s), actual=24.81s, pred=18.24s
+efficientnet_b0 16 node(s), actual=27.95s, pred=20.06s
+efficientnet_b0 14 node(s), actual=32.26s, pred=22.41s
+efficientnet_b0 12 node(s), actual=37.11s, pred=25.55s
+efficientnet_b0 30 node(s), actual=13.69s, pred=12.43s
+efficientnet_b0 28 node(s), actual=14.32s, pred=13.05s
+efficientnet_b0 26 node(s), actual=15.3s, pred=13.77s
+efficientnet_b0 40 node(s), actual=11.64s, pred=10.26s
+efficientnet_b0 38 node(s), actual=12.24s, pred=10.60s
+efficientnet_b0 36 node(s), actual=10.98s, pred=10.98s
+efficientnet_b0 34 node(s), actual=12.39s, pred=11.41s
+efficientnet_b0 32 node(s), actual=12.93s, pred=11.88s
+efficientnet_b0 24 node(s), actual=15.7s, pred=14.60s
+efficientnet_b0 22 node(s), actual=17.36s, pred=15.59s
+lr prediction time, mean: 0.00s, std: 0.00s
+lr: mae=582.132/582.132, mstd=2.329, n_test_samples=15
+efficientnet_b0 20 node(s), actual=22.62s, pred=603.01s
+efficientnet_b0 18 node(s), actual=24.81s, pred=604.91s
+efficientnet_b0 16 node(s), actual=27.95s, pred=607.29s
+efficientnet_b0 14 node(s), actual=32.26s, pred=610.35s
+efficientnet_b0 12 node(s), actual=37.11s, pred=614.43s
+efficientnet_b0 30 node(s), actual=13.69s, pred=597.29s
+efficientnet_b0 28 node(s), actual=14.32s, pred=598.11s
+efficientnet_b0 26 node(s), actual=15.3s, pred=599.05s
+efficientnet_b0 40 node(s), actual=11.64s, pred=594.43s
+efficientnet_b0 38 node(s), actual=12.24s, pred=594.89s
+efficientnet_b0 36 node(s), actual=10.98s, pred=595.39s
+efficientnet_b0 34 node(s), actual=12.39s, pred=595.95s
+efficientnet_b0 32 node(s), actual=12.93s, pred=596.58s
+efficientnet_b0 24 node(s), actual=15.7s, pred=600.15s
+efficientnet_b0 22 node(s), actual=17.36s, pred=601.45s
+svr-default prediction time, mean: 0.00s, std: 0.00s
+svr-default: mae=8.762/8.762, mstd=3.875, n_test_samples=15
+efficientnet_b0 20 node(s), actual=22.62s, pred=24.17s
+efficientnet_b0 18 node(s), actual=24.81s, pred=24.19s
+efficientnet_b0 16 node(s), actual=27.95s, pred=24.21s
+efficientnet_b0 14 node(s), actual=32.26s, pred=24.24s
+efficientnet_b0 12 node(s), actual=37.11s, pred=24.27s
+efficientnet_b0 30 node(s), actual=13.69s, pred=24.12s
+efficientnet_b0 28 node(s), actual=14.32s, pred=24.13s
+efficientnet_b0 26 node(s), actual=15.3s, pred=24.14s
+efficientnet_b0 40 node(s), actual=11.64s, pred=24.09s
+efficientnet_b0 38 node(s), actual=12.24s, pred=24.10s
+efficientnet_b0 36 node(s), actual=10.98s, pred=24.10s
+efficientnet_b0 34 node(s), actual=12.39s, pred=24.11s
+efficientnet_b0 32 node(s), actual=12.93s, pred=24.11s
+efficientnet_b0 24 node(s), actual=15.7s, pred=24.14s
+efficientnet_b0 22 node(s), actual=17.36s, pred=24.16s
+poly2 prediction time, mean: 0.00s, std: 0.00s
+poly2: mae=4752.037/4752.037, mstd=1.460, n_test_samples=15
+efficientnet_b0 20 node(s), actual=22.62s, pred=-4730.77s
+efficientnet_b0 18 node(s), actual=24.81s, pred=-4728.52s
+efficientnet_b0 16 node(s), actual=27.95s, pred=-4725.69s
+efficientnet_b0 14 node(s), actual=32.26s, pred=-4722.05s
+efficientnet_b0 12 node(s), actual=37.11s, pred=-4717.19s
+efficientnet_b0 30 node(s), actual=13.69s, pred=-4737.56s
+efficientnet_b0 28 node(s), actual=14.32s, pred=-4736.58s
+efficientnet_b0 26 node(s), actual=15.3s, pred=-4735.46s
+efficientnet_b0 40 node(s), actual=11.64s, pred=-4740.93s
+efficientnet_b0 38 node(s), actual=12.24s, pred=-4740.40s
+efficientnet_b0 36 node(s), actual=10.98s, pred=-4739.79s
+efficientnet_b0 34 node(s), actual=12.39s, pred=-4739.14s
+efficientnet_b0 32 node(s), actual=12.93s, pred=-4738.39s
+efficientnet_b0 24 node(s), actual=15.7s, pred=-4734.16s
+efficientnet_b0 22 node(s), actual=17.36s, pred=-4732.61s
+mlp5 prediction time, mean: 0.00s, std: 0.00s
+mlp5: mae=8.407/8.407, mstd=7.950, n_test_samples=15
+efficientnet_b0 20 node(s), actual=22.62s, pred=10.35s
+efficientnet_b0 18 node(s), actual=24.81s, pred=10.36s
+efficientnet_b0 16 node(s), actual=27.95s, pred=10.36s
+efficientnet_b0 14 node(s), actual=32.26s, pred=10.37s
+efficientnet_b0 12 node(s), actual=37.11s, pred=10.38s
+efficientnet_b0 30 node(s), actual=13.69s, pred=10.34s
+efficientnet_b0 28 node(s), actual=14.32s, pred=10.34s
+efficientnet_b0 26 node(s), actual=15.3s, pred=10.34s
+efficientnet_b0 40 node(s), actual=11.64s, pred=10.33s
+efficientnet_b0 38 node(s), actual=12.24s, pred=10.33s
+efficientnet_b0 36 node(s), actual=10.98s, pred=10.33s
+efficientnet_b0 34 node(s), actual=12.39s, pred=10.33s
+efficientnet_b0 32 node(s), actual=12.93s, pred=10.33s
+efficientnet_b0 24 node(s), actual=15.7s, pred=10.34s
+efficientnet_b0 22 node(s), actual=17.36s, pred=10.35s
 
 
 # average inference time - ~360 set
