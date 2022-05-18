@@ -1,0 +1,3733 @@
+{
+  "tailorml_val": {
+    "1": {
+      "model": "resnet18",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 116.32,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "3": {
+      "model": "resnet18",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 40.36,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "5": {
+      "model": "resnet18",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 24.52,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "7": {
+      "model": "resnet18",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 17.42,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "9": {
+      "model": "resnet18",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.99,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "11": {
+      "model": "squeezenet1_0",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 60.3,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "13": {
+      "model": "squeezenet1_0",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.27,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "15": {
+      "model": "squeezenet1_0",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.82,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "17": {
+      "model": "squeezenet1_0",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6.17,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "19": {
+      "model": "squeezenet1_0",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.75,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "21": {
+      "model": "squeezenet1_0",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3.67,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "23": {
+      "model": "alexnet",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 94.59,
+      "parameters": 57044810,
+      "layers": 21
+    },
+    "25": {
+      "model": "alexnet",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 33.99,
+      "parameters": 57044810,
+      "layers": 21
+    },
+    "27": {
+      "model": "alexnet",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 21.86,
+      "parameters": 57044810,
+      "layers": 21
+    },
+    "29": {
+      "model": "alexnet",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.91,
+      "parameters": 57044810,
+      "layers": 21
+    },
+    "31": {
+      "model": "alexnet",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.38,
+      "parameters": 57044810,
+      "layers": 21
+    },
+    "33": {
+      "model": "vgg16",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 637.63,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "35": {
+      "model": "vgg16",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 166.72,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "37": {
+      "model": "vgg16",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 86.48,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "39": {
+      "model": "vgg16",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 59.3,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "41": {
+      "model": "vgg16",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 46.43,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "43": {
+      "model": "vgg16",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 37.52,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "45": {
+      "model": "densenet161",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 293.9,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "47": {
+      "model": "densenet161",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 151.04,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "49": {
+      "model": "densenet161",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 100.33,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "51": {
+      "model": "densenet161",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 77.25,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "53": {
+      "model": "googlenet",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 153.27,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "55": {
+      "model": "googlenet",
+      "nodes": 3,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 52.03,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "57": {
+      "model": "googlenet",
+      "nodes": 5,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 31.71,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "59": {
+      "model": "googlenet",
+      "nodes": 7,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 23.56,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "61": {
+      "model": "googlenet",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.54,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "63": {
+      "model": "shufflenet_v2_x1_0",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 97.55,
+      "parameters": 1263854,
+      "layers": 151
+    },
+    "65": {
+      "model": "shufflenet_v2_x1_0",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 48.86,
+      "parameters": 1263854,
+      "layers": 151
+    },
+    "67": {
+      "model": "shufflenet_v2_x1_0",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 32.56,
+      "parameters": 1263854,
+      "layers": 151
+    },
+    "69": {
+      "model": "shufflenet_v2_x1_0",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 24.47,
+      "parameters": 1263854,
+      "layers": 151
+    },
+    "71": {
+      "model": "mobilenet_v2",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 240.76,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "73": {
+      "model": "mobilenet_v2",
+      "nodes": 3,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 80.37,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "75": {
+      "model": "mobilenet_v2",
+      "nodes": 5,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 48.13,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "77": {
+      "model": "mobilenet_v2",
+      "nodes": 7,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 34.19,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "79": {
+      "model": "mobilenet_v2",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.11,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "81": {
+      "model": "mobilenet_v3_large",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 135.13,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "83": {
+      "model": "mobilenet_v3_large",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 68.97,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "85": {
+      "model": "mobilenet_v3_large",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 45.98,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "87": {
+      "model": "mobilenet_v3_large",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 34.79,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "89": {
+      "model": "mobilenet_v3_small",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 77.09,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "91": {
+      "model": "mobilenet_v3_small",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 39.24,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "93": {
+      "model": "mobilenet_v3_small",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 25.96,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "95": {
+      "model": "mobilenet_v3_small",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 20.26,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "97": {
+      "model": "resnext50_32x4d",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 234.2,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "99": {
+      "model": "resnext50_32x4d",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 118.47,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "101": {
+      "model": "resnext50_32x4d",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 78.78,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "103": {
+      "model": "resnext50_32x4d",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 60.59,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "0": {
+      "model": "resnet18",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 229.6,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "2": {
+      "model": "resnet18",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 58.88,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "4": {
+      "model": "resnet18",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 30.45,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "6": {
+      "model": "resnet18",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 20.55,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "8": {
+      "model": "resnet18",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.28,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "10": {
+      "model": "resnet18",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.22,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "12": {
+      "model": "squeezenet1_0",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 30.89,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "14": {
+      "model": "squeezenet1_0",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 11.77,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "16": {
+      "model": "squeezenet1_0",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7.15,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "18": {
+      "model": "squeezenet1_0",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.39,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "20": {
+      "model": "squeezenet1_0",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.12,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "22": {
+      "model": "alexnet",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 182.95,
+      "parameters": 57044810,
+      "layers": 21
+    },
+    "24": {
+      "model": "alexnet",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 49.46,
+      "parameters": 57044810,
+      "layers": 21
+    },
+    "26": {
+      "model": "alexnet",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 26.3,
+      "parameters": 57044810,
+      "layers": 21
+    },
+    "28": {
+      "model": "alexnet",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 18.66,
+      "parameters": 57044810,
+      "layers": 21
+    },
+    "30": {
+      "model": "alexnet",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 14.42,
+      "parameters": 57044810,
+      "layers": 21
+    },
+    "32": {
+      "model": "alexnet",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.33,
+      "parameters": 57044810,
+      "layers": 21
+    },
+    "34": {
+      "model": "vgg16",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 318.45,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "36": {
+      "model": "vgg16",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 112.34,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "38": {
+      "model": "vgg16",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 69.62,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "40": {
+      "model": "vgg16",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 52.78,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "42": {
+      "model": "vgg16",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 41.38,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "44": {
+      "model": "densenet161",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 588.02,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "46": {
+      "model": "densenet161",
+      "nodes": 3,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 197.37,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "48": {
+      "model": "densenet161",
+      "nodes": 5,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 119.94,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "50": {
+      "model": "densenet161",
+      "nodes": 7,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 87.5,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "52": {
+      "model": "densenet161",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 32.13,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "54": {
+      "model": "googlenet",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 77.18,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "56": {
+      "model": "googlenet",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 39.6,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "58": {
+      "model": "googlenet",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 26.82,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "60": {
+      "model": "googlenet",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 20.43,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "62": {
+      "model": "shufflenet_v2_x1_0",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 191.7,
+      "parameters": 1263854,
+      "layers": 151
+    },
+    "64": {
+      "model": "shufflenet_v2_x1_0",
+      "nodes": 3,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 65.2,
+      "parameters": 1263854,
+      "layers": 151
+    },
+    "66": {
+      "model": "shufflenet_v2_x1_0",
+      "nodes": 5,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 39.84,
+      "parameters": 1263854,
+      "layers": 151
+    },
+    "68": {
+      "model": "shufflenet_v2_x1_0",
+      "nodes": 7,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 28.34,
+      "parameters": 1263854,
+      "layers": 151
+    },
+    "70": {
+      "model": "shufflenet_v2_x1_0",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 10.06,
+      "parameters": 1263854,
+      "layers": 151
+    },
+    "72": {
+      "model": "mobilenet_v2",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 119.78,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "74": {
+      "model": "mobilenet_v2",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 60.15,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "76": {
+      "model": "mobilenet_v2",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 40.36,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "78": {
+      "model": "mobilenet_v2",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 30.46,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "80": {
+      "model": "mobilenet_v3_large",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 272.08,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "82": {
+      "model": "mobilenet_v3_large",
+      "nodes": 3,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 90.46,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "84": {
+      "model": "mobilenet_v3_large",
+      "nodes": 5,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 55.76,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "86": {
+      "model": "mobilenet_v3_large",
+      "nodes": 7,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 39.88,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "88": {
+      "model": "mobilenet_v3_small",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 155.05,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "90": {
+      "model": "mobilenet_v3_small",
+      "nodes": 3,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 52.39,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "92": {
+      "model": "mobilenet_v3_small",
+      "nodes": 5,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 31.23,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "94": {
+      "model": "mobilenet_v3_small",
+      "nodes": 7,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 22.97,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "96": {
+      "model": "resnext50_32x4d",
+      "nodes": 1,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 462.13,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "98": {
+      "model": "resnext50_32x4d",
+      "nodes": 3,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 159.15,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "100": {
+      "model": "resnext50_32x4d",
+      "nodes": 5,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 93.85,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "102": {
+      "model": "resnext50_32x4d",
+      "nodes": 7,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 68.27,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "104": {
+      "model": "resnet18",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.7,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "105": {
+      "model": "resnet18",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.35,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "106": {
+      "model": "resnet18",
+      "nodes": 19,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.18,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "107": {
+      "model": "resnet18",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.56,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "108": {
+      "model": "resnet18",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.55,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "109": {
+      "model": "resnet18",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.57,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "110": {
+      "model": "resnet18",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.52,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "111": {
+      "model": "vgg16",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 34.17,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "112": {
+      "model": "squeezenet1_0",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3.81,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "113": {
+      "model": "densenet161",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 31.07,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "114": {
+      "model": "googlenet",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.54,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "115": {
+      "model": "mobilenet_v2",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 11.97,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "116": {
+      "model": "mobilenet_v3_large",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.9,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "117": {
+      "model": "mobilenet_v3_small",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.02,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "118": {
+      "model": "resnext50_32x4d",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 23.83,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "119": {
+      "model": "wide_resnet50_2",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 49.33,
+      "parameters": 66854730,
+      "layers": 126
+    },
+    "120": {
+      "model": "efficientnet_b0",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 22.62,
+      "parameters": 4020358,
+      "layers": 230
+    },
+    "121": {
+      "model": "efficientnet_b1",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 32.07,
+      "parameters": 6525994,
+      "layers": 325
+    },
+    "122": {
+      "model": "efficientnet_b2",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 35.12,
+      "parameters": 7715084,
+      "layers": 325
+    },
+    "123": {
+      "model": "efficientnet_b3",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 44.87,
+      "parameters": 10711602,
+      "layers": 367
+    },
+    "124": {
+      "model": "efficientnet_b4",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 68.59,
+      "parameters": 17566546,
+      "layers": 451
+    },
+    "125": {
+      "model": "efficientnet_b6",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 124.97,
+      "parameters": 40758754,
+      "layers": 630
+    },
+    "126": {
+      "model": "efficientnet_b7",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 175.83,
+      "parameters": 63812570,
+      "layers": 767
+    },
+    "127": {
+      "model": "regnet_y_400mf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.16,
+      "parameters": 3907554,
+      "layers": 237
+    },
+    "128": {
+      "model": "regnet_y_800mf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.66,
+      "parameters": 5655362,
+      "layers": 209
+    },
+    "129": {
+      "model": "regnet_y_1_6gf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 14.48,
+      "parameters": 10322320,
+      "layers": 391
+    },
+    "130": {
+      "model": "regnet_y_8gf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 31.57,
+      "parameters": 37384642,
+      "layers": 251
+    },
+    "131": {
+      "model": "regnet_y_16gf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 56.21,
+      "parameters": 80595390,
+      "layers": 265
+    },
+    "132": {
+      "model": "regnet_y_32gf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 97.51,
+      "parameters": 141370900,
+      "layers": 293
+    },
+    "133": {
+      "model": "regnet_x_400mf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7.71,
+      "parameters": 5098986,
+      "layers": 211
+    },
+    "134": {
+      "model": "regnet_x_1_6gf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 10.35,
+      "parameters": 8286266,
+      "layers": 175
+    },
+    "135": {
+      "model": "regnet_x_3_2gf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 15.42,
+      "parameters": 14297642,
+      "layers": 238
+    },
+    "136": {
+      "model": "regnet_x_8gf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 26.21,
+      "parameters": 37670858,
+      "layers": 220
+    },
+    "137": {
+      "model": "regnet_x_16gf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 42.25,
+      "parameters": 52250026,
+      "layers": 211
+    },
+    "138": {
+      "model": "regnet_x_32gf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 80.1,
+      "parameters": 105315770,
+      "layers": 220
+    },
+    "139": {
+      "model": "convnext_tiny",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 23.97,
+      "parameters": 27827818,
+      "layers": 156
+    },
+    "140": {
+      "model": "convnext_small",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 43.71,
+      "parameters": 49462378,
+      "layers": 300
+    },
+    "141": {
+      "model": "convnext_base",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 63.25,
+      "parameters": 87576714,
+      "layers": 300
+    },
+    "142": {
+      "model": "convnext_large",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 100.71,
+      "parameters": 196245706,
+      "layers": 300
+    },
+    "143": {
+      "model": "resnet18",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 14.01,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "144": {
+      "model": "vgg16",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 40.5,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "145": {
+      "model": "squeezenet1_0",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.06,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "146": {
+      "model": "densenet161",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 34.62,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "147": {
+      "model": "googlenet",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9.46,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "148": {
+      "model": "mobilenet_v2",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.62,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "149": {
+      "model": "mobilenet_v3_large",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 15.68,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "150": {
+      "model": "mobilenet_v3_small",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.78,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "151": {
+      "model": "resnext50_32x4d",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 27.21,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "152": {
+      "model": "wide_resnet50_2",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 56.05,
+      "parameters": 66854730,
+      "layers": 126
+    },
+    "153": {
+      "model": "efficientnet_b0",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 24.81,
+      "parameters": 4020358,
+      "layers": 230
+    },
+    "154": {
+      "model": "efficientnet_b1",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 35.8,
+      "parameters": 6525994,
+      "layers": 325
+    },
+    "155": {
+      "model": "efficientnet_b2",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 38.01,
+      "parameters": 7715084,
+      "layers": 325
+    },
+    "156": {
+      "model": "efficientnet_b3",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 50.44,
+      "parameters": 10711602,
+      "layers": 367
+    },
+    "157": {
+      "model": "efficientnet_b4",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 75.55,
+      "parameters": 17566546,
+      "layers": 451
+    },
+    "158": {
+      "model": "efficientnet_b6",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 138.16,
+      "parameters": 40758754,
+      "layers": 630
+    },
+    "159": {
+      "model": "efficientnet_b7",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 201.01,
+      "parameters": 63812570,
+      "layers": 767
+    },
+    "160": {
+      "model": "regnet_y_400mf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9.48,
+      "parameters": 3907554,
+      "layers": 237
+    },
+    "161": {
+      "model": "regnet_y_800mf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9.66,
+      "parameters": 5655362,
+      "layers": 209
+    },
+    "162": {
+      "model": "regnet_y_1_6gf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.27,
+      "parameters": 10322320,
+      "layers": 391
+    },
+    "163": {
+      "model": "regnet_y_8gf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 34.78,
+      "parameters": 37384642,
+      "layers": 251
+    },
+    "164": {
+      "model": "regnet_y_16gf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 65.38,
+      "parameters": 80595390,
+      "layers": 265
+    },
+    "165": {
+      "model": "regnet_y_32gf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 110.62,
+      "parameters": 141370900,
+      "layers": 293
+    },
+    "166": {
+      "model": "regnet_x_400mf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.75,
+      "parameters": 5098986,
+      "layers": 211
+    },
+    "167": {
+      "model": "regnet_x_1_6gf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.01,
+      "parameters": 8286266,
+      "layers": 175
+    },
+    "168": {
+      "model": "regnet_x_3_2gf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.35,
+      "parameters": 14297642,
+      "layers": 238
+    },
+    "169": {
+      "model": "regnet_x_8gf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 29.54,
+      "parameters": 37670858,
+      "layers": 220
+    },
+    "170": {
+      "model": "regnet_x_16gf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 47.42,
+      "parameters": 52250026,
+      "layers": 211
+    },
+    "171": {
+      "model": "regnet_x_32gf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 88.46,
+      "parameters": 105315770,
+      "layers": 220
+    },
+    "172": {
+      "model": "convnext_tiny",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 27.26,
+      "parameters": 27827818,
+      "layers": 156
+    },
+    "173": {
+      "model": "convnext_small",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 51.31,
+      "parameters": 49462378,
+      "layers": 300
+    },
+    "174": {
+      "model": "convnext_base",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 71.69,
+      "parameters": 87576714,
+      "layers": 300
+    },
+    "175": {
+      "model": "convnext_large",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 113.26,
+      "parameters": 196245706,
+      "layers": 300
+    },
+    "176": {
+      "model": "resnet18",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.1,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "177": {
+      "model": "vgg16",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 43.1,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "178": {
+      "model": "squeezenet1_0",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.76,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "179": {
+      "model": "densenet161",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 39.36,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "180": {
+      "model": "googlenet",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 10.71,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "181": {
+      "model": "mobilenet_v2",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 15.68,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "182": {
+      "model": "mobilenet_v3_large",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 17.93,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "183": {
+      "model": "mobilenet_v3_small",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9.69,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "184": {
+      "model": "resnext50_32x4d",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 30.78,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "185": {
+      "model": "wide_resnet50_2",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 62.55,
+      "parameters": 66854730,
+      "layers": 126
+    },
+    "186": {
+      "model": "efficientnet_b0",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 27.95,
+      "parameters": 4020358,
+      "layers": 230
+    },
+    "187": {
+      "model": "efficientnet_b1",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 40.15,
+      "parameters": 6525994,
+      "layers": 325
+    },
+    "188": {
+      "model": "efficientnet_b2",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 42.17,
+      "parameters": 7715084,
+      "layers": 325
+    },
+    "189": {
+      "model": "efficientnet_b3",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 58.4,
+      "parameters": 10711602,
+      "layers": 367
+    },
+    "190": {
+      "model": "efficientnet_b4",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 84.43,
+      "parameters": 17566546,
+      "layers": 451
+    },
+    "191": {
+      "model": "efficientnet_b6",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 154.52,
+      "parameters": 40758754,
+      "layers": 630
+    },
+    "192": {
+      "model": "efficientnet_b7",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 223.49,
+      "parameters": 63812570,
+      "layers": 767
+    },
+    "193": {
+      "model": "regnet_y_400mf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 10.44,
+      "parameters": 3907554,
+      "layers": 237
+    },
+    "194": {
+      "model": "regnet_y_800mf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 11.32,
+      "parameters": 5655362,
+      "layers": 209
+    },
+    "195": {
+      "model": "regnet_y_1_6gf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 18.47,
+      "parameters": 10322320,
+      "layers": 391
+    },
+    "196": {
+      "model": "regnet_y_8gf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 40.12,
+      "parameters": 37384642,
+      "layers": 251
+    },
+    "197": {
+      "model": "regnet_y_16gf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 73.99,
+      "parameters": 80595390,
+      "layers": 265
+    },
+    "198": {
+      "model": "regnet_y_32gf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 122.37,
+      "parameters": 141370900,
+      "layers": 293
+    },
+    "199": {
+      "model": "regnet_x_400mf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9.89,
+      "parameters": 5098986,
+      "layers": 211
+    },
+    "200": {
+      "model": "regnet_x_1_6gf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 14.2,
+      "parameters": 8286266,
+      "layers": 175
+    },
+    "201": {
+      "model": "regnet_x_3_2gf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 18.54,
+      "parameters": 14297642,
+      "layers": 238
+    },
+    "202": {
+      "model": "regnet_x_8gf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 33.72,
+      "parameters": 37670858,
+      "layers": 220
+    },
+    "203": {
+      "model": "regnet_x_16gf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 53.82,
+      "parameters": 52250026,
+      "layers": 211
+    },
+    "204": {
+      "model": "regnet_x_32gf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 97.94,
+      "parameters": 105315770,
+      "layers": 220
+    },
+    "205": {
+      "model": "convnext_tiny",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 29.55,
+      "parameters": 27827818,
+      "layers": 156
+    },
+    "206": {
+      "model": "convnext_small",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 56.41,
+      "parameters": 49462378,
+      "layers": 300
+    },
+    "207": {
+      "model": "convnext_base",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 78.92,
+      "parameters": 87576714,
+      "layers": 300
+    },
+    "208": {
+      "model": "convnext_large",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 124.99,
+      "parameters": 196245706,
+      "layers": 300
+    },
+    "209": {
+      "model": "resnet18",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 17.78,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "210": {
+      "model": "vgg16",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 48.24,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "211": {
+      "model": "squeezenet1_0",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.2,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "212": {
+      "model": "densenet161",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 43.65,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "213": {
+      "model": "googlenet",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 11.79,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "214": {
+      "model": "mobilenet_v2",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 17.14,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "215": {
+      "model": "mobilenet_v3_large",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 19.93,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "216": {
+      "model": "mobilenet_v3_small",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 11.32,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "217": {
+      "model": "resnext50_32x4d",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 34.45,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "218": {
+      "model": "wide_resnet50_2",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 72.66,
+      "parameters": 66854730,
+      "layers": 126
+    },
+    "219": {
+      "model": "efficientnet_b0",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 32.26,
+      "parameters": 4020358,
+      "layers": 230
+    },
+    "220": {
+      "model": "efficientnet_b1",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 49.79,
+      "parameters": 6525994,
+      "layers": 325
+    },
+    "221": {
+      "model": "efficientnet_b2",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 50.23,
+      "parameters": 7715084,
+      "layers": 325
+    },
+    "222": {
+      "model": "efficientnet_b3",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 64.15,
+      "parameters": 10711602,
+      "layers": 367
+    },
+    "223": {
+      "model": "efficientnet_b4",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 95.7,
+      "parameters": 17566546,
+      "layers": 451
+    },
+    "224": {
+      "model": "efficientnet_b6",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 180.64,
+      "parameters": 40758754,
+      "layers": 630
+    },
+    "225": {
+      "model": "efficientnet_b7",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 250.51,
+      "parameters": 63812570,
+      "layers": 767
+    },
+    "226": {
+      "model": "regnet_y_400mf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 11.67,
+      "parameters": 3907554,
+      "layers": 237
+    },
+    "227": {
+      "model": "regnet_y_800mf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.36,
+      "parameters": 5655362,
+      "layers": 209
+    },
+    "228": {
+      "model": "regnet_y_1_6gf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 20.42,
+      "parameters": 10322320,
+      "layers": 391
+    },
+    "229": {
+      "model": "regnet_y_8gf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 44.72,
+      "parameters": 37384642,
+      "layers": 251
+    },
+    "230": {
+      "model": "regnet_y_16gf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 82.82,
+      "parameters": 80595390,
+      "layers": 265
+    },
+    "231": {
+      "model": "regnet_y_32gf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 139.55,
+      "parameters": 141370900,
+      "layers": 293
+    },
+    "232": {
+      "model": "regnet_x_400mf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 11.09,
+      "parameters": 5098986,
+      "layers": 211
+    },
+    "233": {
+      "model": "regnet_x_1_6gf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 14.81,
+      "parameters": 8286266,
+      "layers": 175
+    },
+    "234": {
+      "model": "regnet_x_3_2gf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 21.07,
+      "parameters": 14297642,
+      "layers": 238
+    },
+    "235": {
+      "model": "regnet_x_8gf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 37.14,
+      "parameters": 37670858,
+      "layers": 220
+    },
+    "236": {
+      "model": "regnet_x_16gf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 60.4,
+      "parameters": 52250026,
+      "layers": 211
+    },
+    "237": {
+      "model": "regnet_x_32gf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 113.57,
+      "parameters": 105315770,
+      "layers": 220
+    },
+    "238": {
+      "model": "convnext_tiny",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 34.16,
+      "parameters": 27827818,
+      "layers": 156
+    },
+    "239": {
+      "model": "convnext_small",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 65.04,
+      "parameters": 49462378,
+      "layers": 300
+    },
+    "240": {
+      "model": "convnext_base",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 90.57,
+      "parameters": 87576714,
+      "layers": 300
+    },
+    "241": {
+      "model": "convnext_large",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 143.33,
+      "parameters": 196245706,
+      "layers": 300
+    },
+    "242": {
+      "model": "resnet18",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 21.08,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "243": {
+      "model": "vgg16",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 56.64,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "244": {
+      "model": "squeezenet1_0",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6.07,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "245": {
+      "model": "densenet161",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 50.84,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "246": {
+      "model": "googlenet",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.93,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "247": {
+      "model": "mobilenet_v2",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 20.51,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "248": {
+      "model": "mobilenet_v3_large",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 23.69,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "249": {
+      "model": "mobilenet_v3_small",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.12,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "250": {
+      "model": "resnext50_32x4d",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 39.4,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "251": {
+      "model": "wide_resnet50_2",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 82.99,
+      "parameters": 66854730,
+      "layers": 126
+    },
+    "252": {
+      "model": "efficientnet_b0",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 37.11,
+      "parameters": 4020358,
+      "layers": 230
+    },
+    "253": {
+      "model": "efficientnet_b1",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 56.88,
+      "parameters": 6525994,
+      "layers": 325
+    },
+    "254": {
+      "model": "efficientnet_b2",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 57.52,
+      "parameters": 7715084,
+      "layers": 325
+    },
+    "255": {
+      "model": "efficientnet_b3",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 72.54,
+      "parameters": 10711602,
+      "layers": 367
+    },
+    "256": {
+      "model": "efficientnet_b4",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 106.62,
+      "parameters": 17566546,
+      "layers": 451
+    },
+    "257": {
+      "model": "efficientnet_b6",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 199.31,
+      "parameters": 40758754,
+      "layers": 630
+    },
+    "258": {
+      "model": "efficientnet_b7",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 290.9,
+      "parameters": 63812570,
+      "layers": 767
+    },
+    "259": {
+      "model": "regnet_y_400mf",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.67,
+      "parameters": 3907554,
+      "layers": 237
+    },
+    "260": {
+      "model": "regnet_y_800mf",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 14.0,
+      "parameters": 5655362,
+      "layers": 209
+    },
+    "261": {
+      "model": "regnet_y_1_6gf",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 23.7,
+      "parameters": 10322320,
+      "layers": 391
+    },
+    "262": {
+      "model": "regnet_y_8gf",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 52.79,
+      "parameters": 37384642,
+      "layers": 251
+    },
+    "263": {
+      "model": "resnet18",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.38,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "264": {
+      "model": "vgg16",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 20.99,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "265": {
+      "model": "squeezenet1_0",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2.11,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "266": {
+      "model": "densenet161",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 19.05,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "267": {
+      "model": "googlenet",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.59,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "268": {
+      "model": "mobilenet_v2",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7.01,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "269": {
+      "model": "mobilenet_v3_large",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.63,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "270": {
+      "model": "mobilenet_v3_small",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.65,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "271": {
+      "model": "resnext50_32x4d",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 15.15,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "272": {
+      "model": "wide_resnet50_2",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 30.37,
+      "parameters": 66854730,
+      "layers": 126
+    },
+    "273": {
+      "model": "efficientnet_b0",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.69,
+      "parameters": 4020358,
+      "layers": 230
+    },
+    "274": {
+      "model": "efficientnet_b1",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 19.49,
+      "parameters": 6525994,
+      "layers": 325
+    },
+    "275": {
+      "model": "efficientnet_b2",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 21.43,
+      "parameters": 7715084,
+      "layers": 325
+    },
+    "276": {
+      "model": "efficientnet_b3",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 26.42,
+      "parameters": 10711602,
+      "layers": 367
+    },
+    "277": {
+      "model": "efficientnet_b4",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 39.86,
+      "parameters": 17566546,
+      "layers": 451
+    },
+    "278": {
+      "model": "efficientnet_b6",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 74.42,
+      "parameters": 40758754,
+      "layers": 630
+    },
+    "279": {
+      "model": "efficientnet_b7",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 108.38,
+      "parameters": 63812570,
+      "layers": 767
+    },
+    "280": {
+      "model": "regnet_y_400mf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.13,
+      "parameters": 3907554,
+      "layers": 237
+    },
+    "281": {
+      "model": "regnet_y_800mf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.59,
+      "parameters": 5655362,
+      "layers": 209
+    },
+    "282": {
+      "model": "regnet_y_1_6gf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9.14,
+      "parameters": 10322320,
+      "layers": 391
+    },
+    "283": {
+      "model": "regnet_y_8gf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 19.85,
+      "parameters": 37384642,
+      "layers": 251
+    },
+    "284": {
+      "model": "regnet_y_16gf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 35.48,
+      "parameters": 80595390,
+      "layers": 265
+    },
+    "285": {
+      "model": "regnet_y_32gf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 60.25,
+      "parameters": 141370900,
+      "layers": 293
+    },
+    "286": {
+      "model": "regnet_x_400mf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.75,
+      "parameters": 5098986,
+      "layers": 211
+    },
+    "287": {
+      "model": "regnet_x_1_6gf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6.95,
+      "parameters": 8286266,
+      "layers": 175
+    },
+    "288": {
+      "model": "regnet_x_3_2gf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9.0,
+      "parameters": 14297642,
+      "layers": 238
+    },
+    "289": {
+      "model": "regnet_x_8gf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 15.92,
+      "parameters": 37670858,
+      "layers": 220
+    },
+    "290": {
+      "model": "regnet_x_16gf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 25.83,
+      "parameters": 52250026,
+      "layers": 211
+    },
+    "291": {
+      "model": "regnet_x_32gf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 50.37,
+      "parameters": 105315770,
+      "layers": 220
+    },
+    "292": {
+      "model": "convnext_tiny",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 14.72,
+      "parameters": 27827818,
+      "layers": 156
+    },
+    "293": {
+      "model": "convnext_small",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 28.76,
+      "parameters": 49462378,
+      "layers": 300
+    },
+    "294": {
+      "model": "convnext_base",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 39.31,
+      "parameters": 87576714,
+      "layers": 300
+    },
+    "295": {
+      "model": "convnext_large",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 61.31,
+      "parameters": 196245706,
+      "layers": 300
+    },
+    "296": {
+      "model": "resnet18",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.41,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "297": {
+      "model": "vgg16",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 22.52,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "298": {
+      "model": "squeezenet1_0",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2.25,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "299": {
+      "model": "densenet161",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 20.48,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "300": {
+      "model": "googlenet",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.65,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "301": {
+      "model": "mobilenet_v2",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7.64,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "302": {
+      "model": "mobilenet_v3_large",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.77,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "303": {
+      "model": "mobilenet_v3_small",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.0,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "304": {
+      "model": "resnext50_32x4d",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.39,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "305": {
+      "model": "wide_resnet50_2",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 32.54,
+      "parameters": 66854730,
+      "layers": 126
+    },
+    "306": {
+      "model": "efficientnet_b0",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 14.32,
+      "parameters": 4020358,
+      "layers": 230
+    },
+    "307": {
+      "model": "efficientnet_b1",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 21.65,
+      "parameters": 6525994,
+      "layers": 325
+    },
+    "308": {
+      "model": "efficientnet_b2",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 22.29,
+      "parameters": 7715084,
+      "layers": 325
+    },
+    "309": {
+      "model": "efficientnet_b3",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 29.43,
+      "parameters": 10711602,
+      "layers": 367
+    },
+    "310": {
+      "model": "efficientnet_b4",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 43.45,
+      "parameters": 17566546,
+      "layers": 451
+    },
+    "311": {
+      "model": "efficientnet_b6",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 78.8,
+      "parameters": 40758754,
+      "layers": 630
+    },
+    "312": {
+      "model": "efficientnet_b7",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 114.96,
+      "parameters": 63812570,
+      "layers": 767
+    },
+    "313": {
+      "model": "regnet_y_400mf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.21,
+      "parameters": 3907554,
+      "layers": 237
+    },
+    "314": {
+      "model": "regnet_y_800mf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.79,
+      "parameters": 5655362,
+      "layers": 209
+    },
+    "315": {
+      "model": "regnet_y_1_6gf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9.58,
+      "parameters": 10322320,
+      "layers": 391
+    },
+    "316": {
+      "model": "regnet_y_8gf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 20.59,
+      "parameters": 37384642,
+      "layers": 251
+    },
+    "317": {
+      "model": "regnet_y_16gf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 38.5,
+      "parameters": 80595390,
+      "layers": 265
+    },
+    "318": {
+      "model": "regnet_y_32gf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 64.8,
+      "parameters": 141370900,
+      "layers": 293
+    },
+    "319": {
+      "model": "regnet_x_400mf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.91,
+      "parameters": 5098986,
+      "layers": 211
+    },
+    "320": {
+      "model": "regnet_x_1_6gf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7.18,
+      "parameters": 8286266,
+      "layers": 175
+    },
+    "321": {
+      "model": "regnet_x_3_2gf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9.92,
+      "parameters": 14297642,
+      "layers": 238
+    },
+    "322": {
+      "model": "regnet_x_8gf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.99,
+      "parameters": 37670858,
+      "layers": 220
+    },
+    "323": {
+      "model": "regnet_x_16gf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 27.79,
+      "parameters": 52250026,
+      "layers": 211
+    },
+    "324": {
+      "model": "regnet_x_32gf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 53.63,
+      "parameters": 105315770,
+      "layers": 220
+    },
+    "325": {
+      "model": "convnext_tiny",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 15.29,
+      "parameters": 27827818,
+      "layers": 156
+    },
+    "326": {
+      "model": "convnext_small",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 28.83,
+      "parameters": 49462378,
+      "layers": 300
+    },
+    "327": {
+      "model": "convnext_base",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 41.96,
+      "parameters": 87576714,
+      "layers": 300
+    },
+    "328": {
+      "model": "convnext_large",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 66.11,
+      "parameters": 196245706,
+      "layers": 300
+    },
+    "329": {
+      "model": "resnet18",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9.27,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "330": {
+      "model": "vgg16",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 24.45,
+      "parameters": 134301514,
+      "layers": 39
+    },
+    "331": {
+      "model": "squeezenet1_0",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2.4,
+      "parameters": 740554,
+      "layers": 57
+    },
+    "332": {
+      "model": "densenet161",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 21.95,
+      "parameters": 26494090,
+      "layers": 486
+    },
+    "333": {
+      "model": "googlenet",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6.23,
+      "parameters": 5610154,
+      "layers": 130
+    },
+    "334": {
+      "model": "mobilenet_v2",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.35,
+      "parameters": 2236682,
+      "layers": 141
+    },
+    "335": {
+      "model": "mobilenet_v3_large",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9.05,
+      "parameters": 4214842,
+      "layers": 168
+    },
+    "336": {
+      "model": "mobilenet_v3_small",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.49,
+      "parameters": 1528106,
+      "layers": 141
+    },
+    "337": {
+      "model": "resnext50_32x4d",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 17.56,
+      "parameters": 23000394,
+      "layers": 126
+    },
+    "338": {
+      "model": "wide_resnet50_2",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 35.73,
+      "parameters": 66854730,
+      "layers": 126
+    },
+    "339": {
+      "model": "efficientnet_b0",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 15.3,
+      "parameters": 4020358,
+      "layers": 230
+    },
+    "340": {
+      "model": "efficientnet_b1",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 22.27,
+      "parameters": 6525994,
+      "layers": 325
+    },
+    "341": {
+      "model": "efficientnet_b2",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 24.2,
+      "parameters": 7715084,
+      "layers": 325
+    },
+    "342": {
+      "model": "efficientnet_b3",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 31.57,
+      "parameters": 10711602,
+      "layers": 367
+    },
+    "343": {
+      "model": "efficientnet_b4",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 46.7,
+      "parameters": 17566546,
+      "layers": 451
+    },
+    "344": {
+      "model": "efficientnet_b6",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 86.09,
+      "parameters": 40758754,
+      "layers": 630
+    },
+    "345": {
+      "model": "efficientnet_b7",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 125.82,
+      "parameters": 63812570,
+      "layers": 767
+    },
+    "346": {
+      "model": "regnet_y_400mf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.77,
+      "parameters": 3907554,
+      "layers": 237
+    },
+    "347": {
+      "model": "regnet_y_800mf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6.1,
+      "parameters": 5655362,
+      "layers": 209
+    },
+    "348": {
+      "model": "regnet_y_1_6gf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 10.44,
+      "parameters": 10322320,
+      "layers": 391
+    },
+    "349": {
+      "model": "regnet_y_8gf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 22.94,
+      "parameters": 37384642,
+      "layers": 251
+    },
+    "350": {
+      "model": "regnet_y_16gf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 41.65,
+      "parameters": 80595390,
+      "layers": 265
+    },
+    "351": {
+      "model": "regnet_y_32gf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 72.23,
+      "parameters": 141370900,
+      "layers": 293
+    },
+    "352": {
+      "model": "regnet_x_400mf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.52,
+      "parameters": 5098986,
+      "layers": 211
+    },
+    "353": {
+      "model": "regnet_x_1_6gf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7.98,
+      "parameters": 8286266,
+      "layers": 175
+    },
+    "354": {
+      "model": "regnet_x_3_2gf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 10.85,
+      "parameters": 14297642,
+      "layers": 238
+    },
+    "355": {
+      "model": "regnet_x_8gf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 18.4,
+      "parameters": 37670858,
+      "layers": 220
+    },
+    "356": {
+      "model": "regnet_x_16gf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 30.98,
+      "parameters": 52250026,
+      "layers": 211
+    },
+    "357": {
+      "model": "regnet_x_32gf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 57.85,
+      "parameters": 105315770,
+      "layers": 220
+    },
+    "358": {
+      "model": "convnext_tiny",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.66,
+      "parameters": 27827818,
+      "layers": 156
+    },
+    "359": {
+      "model": "convnext_small",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 32.58,
+      "parameters": 49462378,
+      "layers": 300
+    },
+    "360": {
+      "model": "convnext_base",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 45.68,
+      "parameters": 87576714,
+      "layers": 300
+    },
+    "361": {
+      "model": "convnext_large",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 71.51,
+      "parameters": 196245706,
+      "layers": 300
+    },
+    "362": {
+      "model": "resnet18",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 10.26,
+      "parameters": 11181642,
+      "layers": 52
+    },
+    "363": {
+      "model": "resnet18",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7.12
+    },
+    "364": {
+      "model": "vgg16",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 18.18
+    },
+    "365": {
+      "model": "squeezenet1_0",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1.99
+    },
+    "366": {
+      "model": "densenet161",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.85
+    },
+    "367": {
+      "model": "googlenet",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.77
+    },
+    "368": {
+      "model": "mobilenet_v2",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6.28
+    },
+    "369": {
+      "model": "mobilenet_v3_large",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7.47
+    },
+    "370": {
+      "model": "mobilenet_v3_small",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.09
+    },
+    "371": {
+      "model": "resnext50_32x4d",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.47
+    },
+    "372": {
+      "model": "wide_resnet50_2",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 25.28
+    },
+    "373": {
+      "model": "efficientnet_b0",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 11.64
+    },
+    "374": {
+      "model": "efficientnet_b1",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 16.54
+    },
+    "375": {
+      "model": "efficientnet_b2",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 18.3
+    },
+    "376": {
+      "model": "efficientnet_b3",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 23.09
+    },
+    "377": {
+      "model": "efficientnet_b4",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 34.38
+    },
+    "378": {
+      "model": "efficientnet_b6",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 64.16
+    },
+    "379": {
+      "model": "efficientnet_b7",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 90.35
+    },
+    "380": {
+      "model": "regnet_y_400mf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.23
+    },
+    "381": {
+      "model": "regnet_y_800mf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.86
+    },
+    "382": {
+      "model": "regnet_y_1_6gf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.16
+    },
+    "383": {
+      "model": "regnet_y_8gf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 17.44
+    },
+    "384": {
+      "model": "regnet_y_16gf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 29.88
+    },
+    "385": {
+      "model": "regnet_y_32gf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 50.25
+    },
+    "386": {
+      "model": "regnet_x_400mf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3.85
+    },
+    "387": {
+      "model": "regnet_x_1_6gf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6.0
+    },
+    "388": {
+      "model": "regnet_x_3_2gf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.23
+    },
+    "389": {
+      "model": "regnet_x_8gf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 14.28
+    },
+    "390": {
+      "model": "regnet_x_16gf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 22.6
+    },
+    "391": {
+      "model": "regnet_x_32gf",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 41.44
+    },
+    "392": {
+      "model": "convnext_tiny",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.46
+    },
+    "393": {
+      "model": "convnext_small",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 23.65
+    },
+    "394": {
+      "model": "convnext_base",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 32.94
+    },
+    "395": {
+      "model": "convnext_large",
+      "nodes": 40,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 52.22
+    },
+    "396": {
+      "model": "resnet18",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7.37
+    },
+    "397": {
+      "model": "vgg16",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 19.24
+    },
+    "398": {
+      "model": "squeezenet1_0",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2.12
+    },
+    "399": {
+      "model": "densenet161",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 17.42
+    },
+    "400": {
+      "model": "googlenet",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.14
+    },
+    "401": {
+      "model": "mobilenet_v2",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6.56
+    },
+    "402": {
+      "model": "mobilenet_v3_large",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7.64
+    },
+    "403": {
+      "model": "mobilenet_v3_small",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.31
+    },
+    "404": {
+      "model": "resnext50_32x4d",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.82
+    },
+    "405": {
+      "model": "wide_resnet50_2",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 28.18
+    },
+    "406": {
+      "model": "efficientnet_b0",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 12.24
+    },
+    "407": {
+      "model": "efficientnet_b1",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 18.58
+    },
+    "408": {
+      "model": "efficientnet_b2",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 19.05
+    },
+    "409": {
+      "model": "efficientnet_b3",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 24.5
+    },
+    "410": {
+      "model": "efficientnet_b4",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 36.37
+    },
+    "411": {
+      "model": "efficientnet_b6",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 67.0
+    },
+    "412": {
+      "model": "efficientnet_b7",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 96.1
+    },
+    "413": {
+      "model": "regnet_y_400mf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.81
+    },
+    "414": {
+      "model": "regnet_y_800mf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5.0
+    },
+    "415": {
+      "model": "regnet_y_1_6gf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.89
+    },
+    "416": {
+      "model": "regnet_y_8gf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 18.58
+    },
+    "417": {
+      "model": "regnet_y_16gf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 32.76
+    },
+    "418": {
+      "model": "regnet_y_32gf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 53.81
+    },
+    "419": {
+      "model": "regnet_x_400mf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4.33
+    },
+    "420": {
+      "model": "regnet_x_1_6gf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6.12
+    },
+    "421": {
+      "model": "regnet_x_3_2gf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8.6
+    },
+    "422": {
+      "model": "regnet_x_8gf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 15.3
+    },
+    "423": {
+      "model": "regnet_x_16gf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 23.47
+    },
+    "424": {
+      "model": "regnet_x_32gf",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 44.09
+    },
+    "425": {
+      "model": "convnext_tiny",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 13.09
+    },
+    "426": {
+      "model": "convnext_small",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 26.07
+    },
+    "427": {
+      "model": "convnext_base",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 35.02
+    },
+    "428": {
+      "model": "convnext_large",
+      "nodes": 38,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 53.61
+    }
+  }
+}
