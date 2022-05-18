@@ -73,9 +73,6 @@ def main():
             results['test'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] == unseen_arch}
             test_targets = [entry['time'] for entry in results['test'].values()]
             ids = [id for id in results['test'].keys()]
-            # # equivalent to:
-            # for id, entry in enumerate(results['test'].values()):
-            #     test_targets.append(entry['time'])
 
         # filter (out) specific architectures, e.g. removes blacklisted ones
         results['tailorml_val'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] not in blacklisted_models}
@@ -83,9 +80,9 @@ def main():
 
         # half of the split goes to training
         # other half goes to testing if no unseen architecture is specified
-        for id, entry in results['tailorml_val'].items():
+        for i, (id, entry) in enumerate(results['tailorml_val'].items()):
             if unseen_arch is None:
-                if int(id) % 2 == 0:
+                if i % 2 == 0 and entry['nodes'] != 12 and entry['nodes'] != 24 and entry['nodes'] != 36:
                     val_targets.append(entry['time'])
                     results['train'][id] = entry
                 else:
@@ -93,7 +90,7 @@ def main():
                     results['test'][id] = entry
                     ids.append(id)
             else:
-                if int(id) % 2 == 0:
+                if i % 2 == 0:
                     # training split will be all even samples that are not the unseen one (that will be the test)
                     # testing split will be the unseen architecture samples in this case
                     if entry['model'] != unseen_arch:
@@ -140,7 +137,7 @@ def main():
             times = []
 
 
-            for arch in archs:
+            for arch in tqdm(archs):
                 # ignore auxiliary outputs
                 kw_args = {'aux_logits': False, 'init_weights': False} if arch == 'googlenet' else {}
 

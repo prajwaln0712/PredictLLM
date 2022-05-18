@@ -1,5 +1,6 @@
 # unseen arch - ~593 set
 
+
 ## densenet161 65
 embedding generation time, mean: 1.62s, std: 1.46s
 embedding generation time, mean: 2.72s, std: 0.11s
@@ -880,6 +881,7 @@ efficientnet_b0 34 node(s), actual=12.39s, pred=10.33s
 efficientnet_b0 32 node(s), actual=12.93s, pred=10.33s
 efficientnet_b0 24 node(s), actual=15.7s, pred=10.34s
 efficientnet_b0 22 node(s), actual=17.36s, pred=10.35s
+
 
 
 # average inference time - ~360 set
