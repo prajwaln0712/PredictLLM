@@ -46,16 +46,20 @@ def main():
     # unseen_arch = 'efficientnet_b0'
     # unseen_arch = 'mobilenet_v2'
     # unseen_arch = 'mobilenet_v3_large'
-    unseen_arch = 'mobilenet_v3_small'
+    # unseen_arch = 'mobilenet_v3_small'
     # unseen_arch = 'regnet_x_16gf'
 
     # exclude problematic models
     blacklisted_models = ['convnext_tiny', 'convnext_small', 'convnext_base', 'convnext_large']
 
     with open('./predictml/results_%s.json' % dataset, 'r') as f:
-        results = json.load(f)
+        original_results = json.load(f)
+    results = original_results.copy()
 
+    # main loop
+    # the main loop is currently doing a single iteration
     properties = {}
+    ids = []
     # for prop in ['val_acc', 'val_acc_noise', 'time', 'converge_time']:
     for prop in ['time']:
         properties[prop] = {}
@@ -68,6 +72,7 @@ def main():
         if unseen_arch is not None:
             results['test'] = {key: val for key, val in results['tailorml_val'].items() if val['model'] == unseen_arch}
             test_targets = [entry['time'] for entry in results['test'].values()]
+            ids = [id for id in results['test'].keys()]
             # # equivalent to:
             # for id, entry in enumerate(results['test'].values()):
             #     test_targets.append(entry['time'])
@@ -78,44 +83,38 @@ def main():
 
         # half of the split goes to training
         # other half goes to testing if no unseen architecture is specified
-        for id, entry in enumerate(results['tailorml_val'].values()):
+        for id, entry in results['tailorml_val'].items():
             if unseen_arch is None:
-                if id % 2 == 0:
+                if int(id) % 2 == 0:
                     val_targets.append(entry['time'])
                     results['train'][id] = entry
                 else:
                     test_targets.append(entry['time'])
                     results['test'][id] = entry
+                    ids.append(id)
             else:
-                if id % 2 == 0:
+                if int(id) % 2 == 0:
+                    # training split will be all even samples that are not the unseen one (that will be the test)
+                    # testing split will be the unseen architecture samples in this case
                     if entry['model'] != unseen_arch:
                         val_targets.append(entry['time'])
                         results['train'][id] = entry
-                # testing split will be the unseen architecture samples in this case
 
-
-            # else:
-            #     test_targets.append(entry['time'])
-            #     results['test'][id] = entry
-            # properties[prop]['tailorml_val'] = np.array([r[prop] for r in results[split].values()]) if id % 2 == 0 else \
-            #     properties[prop]['tailorml_test'] = np.array([r[prop] for r in results[split].values()])
         properties[prop]['train'] = np.array(val_targets)
         properties[prop]['test'] = np.array(test_targets)
-        # properties[prop][split] = np.array([r[prop] for r in results[split].values()])
-    # n_train = len(properties['val_acc']['val'])
-    n_train = len(properties['time']['train'])
-    # assert n_train == len(properties['val_acc']['test']) == 500, \
-    #     ('val ({}) and test ({}) splits are expected to be 500 each'.format(n_train, len(properties['val_acc']['test'])))
 
-    cache_file = ckpt.replace('.pt', '_embed.npy')  # file with graph embeddings
-    # if os.path.exists(cache_file):
-    if False:
-        print('\nloading graph embeddings from the cache: %s' % cache_file)
-        x = np.load(cache_file)
-        x_train, x_test, x_search = x[:n_train], x[n_train:n_train*2], x[n_train*2:]
-    else:
-        ghn = GHN.load(ckpt, debug_level=0, device=ghn_device, verbose=True)
-        virtual_edges = 50 if ghn.ve else 1  # default values
+        # this was used before to load graph embeddings from cache, not working correctly because we have different
+        # splitting, e.g. for unseen archs, every experiment is a different split
+        n_train = len(properties['time']['train'])
+        # cache_file = ckpt.replace('.pt', '_embed.npy')  # file with graph embeddings
+        # if os.path.exists(cache_file):
+        # if False:
+        #     print('\nloading graph embeddings from the cache: %s' % cache_file)
+        #     x = np.load(cache_file)
+        #     x_train, x_test, x_search = x[:n_train], x[n_train:n_train*2], x[n_train*2:]
+        # else:
+        #     ghn = GHN.load(ckpt, debug_level=0, device=ghn_device, verbose=True)
+        #     virtual_edges = 50 if ghn.ve else 1  # default values
 
         def extract_graph_embeddings(graphs_queue):
             x = []
@@ -255,6 +254,7 @@ def main():
         models.append(SVR().fit(x_train, y_train))
         models.append(Pipeline([('poly', PolynomialFeatures(degree=2)), ('linear', LinearRegression(fit_intercept=False))]))
         models.append(MLPRegressor(hidden_layer_sizes=(5,)))
+        prefix = "unseen-"+unseen_arch if unseen_arch != None else ''
 
         for i, model in enumerate(models):
 
@@ -263,10 +263,12 @@ def main():
             # y_pred = model.predict(x_test)
             y_pred = []
             times = []
-            for x,y in zip(x_test, y_test):
+            for j,(x,y) in enumerate(zip(x_test, y_test)):
                 tic = time()
-                y_pred.append(model.predict(x.reshape(1, -1)))
+                pred = model.predict(x.reshape(1, -1))
+                y_pred.append(pred)
                 times.append(time()-tic)
+                results['test'][ids[j]][prefix+model_names[i]] = f'{pred[0]:.2f}'
             y_pred = np.array(y_pred).flatten()
             print(f'{model_names[i]} prediction time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
 
@@ -303,6 +305,11 @@ def main():
 
             # the best (in the sense of a given property) architecture can be trained by running (see vision/train_net.py for more examples):
             # python vision/train_net.py --split search --arch $best_arch
+
+    # save predictions to the file
+    original_results['test'] = results['test']
+    with open('./predictml/results_%s.json' % dataset, "w") as outfile:
+        json.dump(original_results, outfile)
 
     print('\ndone')
 
