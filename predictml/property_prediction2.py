@@ -110,7 +110,7 @@ def main():
         #     x = np.load(cache_file)
         #     x_train, x_test, x_search = x[:n_train], x[n_train:n_train*2], x[n_train*2:]
         # else:
-        #     ghn = GHN.load(ckpt, debug_level=0, device=ghn_device, verbose=True)
+        #     ghn = GHN.load(ckpt, debug_level=0, device='cpu', verbose=True)
         #     virtual_edges = 50 if ghn.ve else 1  # default values
 
         def extract_graph_embeddings(graphs_queue):
@@ -135,7 +135,6 @@ def main():
             ghn = GHN2(dataset)
             x = []
             times = []
-
 
             for arch in tqdm(archs):
                 # ignore auxiliary outputs
