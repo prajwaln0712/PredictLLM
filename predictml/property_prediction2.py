@@ -13,7 +13,7 @@ Example:
     python experiments/property_prediction.py cifar10 ./checkpoints/ghn2_cifar10.pt
 
 """
-
+import pickle
 
 import numpy as np
 import sys, os
@@ -55,6 +55,13 @@ def main():
     with open('./predictml/results_%s.json' % dataset, 'r') as f:
         original_results = json.load(f)
     results = original_results.copy()
+
+    cached_embeddings = {}
+    try:
+        with open('./predictml/cached_embeddings.pkl', 'rb') as f:
+            cached_embeddings = pickle.load(f)
+    except:
+        None
 
     # main loop
     # the main loop is currently doing a single iteration
@@ -142,22 +149,31 @@ def main():
 
                 # if arch in blacklisted_models:
                 #     embedding = None
-                tic = time()
-                if arch in ['efficientnet_b0','efficientnet_b1','efficientnet_b2','efficientnet_b3','efficientnet_b4','efficientnet_b5','efficientnet_b6','efficientnet_b7','regnet_y_400mf','regnet_y_800mf','regnet_y_1_6gf', 'regnet_y_8gf', 'regnet_y_16gf', 'regnet_y_32gf', 'regnet_x_400mf', 'regnet_x_1_6gf', 'regnet_x_3_2gf', 'regnet_x_8gf', 'regnet_x_16gf', 'regnet_x_32gf']:
-                    model = ghn(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)))
-                    embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
-                    # params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-                    # print(f'{arch}: {params} parameters')
-                else:
-                    model = ghn(adjust_net(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)),
-                                       large_input=is_imagenet))
-                    embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
-                    # params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-                    # print(f'{arch}: {params} parameters')
 
-                # if arch not in blacklisted_models:
+                if arch in cached_embeddings:
+                    embedding = cached_embeddings[arch]
+                else:
+                    tic = time()
+                    if arch in ['efficientnet_b0','efficientnet_b1','efficientnet_b2','efficientnet_b3','efficientnet_b4','efficientnet_b5','efficientnet_b6','efficientnet_b7','regnet_y_400mf','regnet_y_800mf','regnet_y_1_6gf', 'regnet_y_8gf', 'regnet_y_16gf', 'regnet_y_32gf', 'regnet_x_400mf', 'regnet_x_1_6gf', 'regnet_x_3_2gf', 'regnet_x_8gf', 'regnet_x_16gf', 'regnet_x_32gf']:
+                        model = ghn(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)))
+                        embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
+                        cached_embeddings[arch] = embedding
+                        # params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+                        # print(f'{arch}: {params} parameters')
+                    else:
+                        model = ghn(adjust_net(eval('torchvision.models.%s(num_classes=%d, **kw_args)' % (arch, num_classes)),
+                                           large_input=is_imagenet))
+                        embedding = ghn(model, return_embeddings=True)[1].mean(0, keepdim=True).data.cpu().numpy()
+                        cached_embeddings[arch] = embedding
+                        # params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+                        # print(f'{arch}: {params} parameters')
+                    times.append(time()-tic)
+
                 x.append(embedding)
-                times.append(time()-tic)
+
+            # update cached embeddings
+            with open('./predictml/cached_embeddings.pkl', 'wb') as f:
+                pickle.dump(cached_embeddings, f)
 
             print(f'embedding generation time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
             x = np.concatenate(x)
