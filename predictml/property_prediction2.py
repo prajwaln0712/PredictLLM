@@ -193,17 +193,14 @@ def main():
         x_train_layers = np.array(x_train_layers, dtype=np.float32).reshape(-1, 1)
         x_train_parameters = [r['parameters'] for r in results['train'].values()]
         x_train_parameters = np.array(x_train_parameters, dtype=np.float32).reshape(-1, 1)
-
-        #to run a single arch, we can do this:
-        # x_single = get_embeddings([x_train_archs[0]])
-
-        x_train = get_embeddings(x_train_archs)
-        # x_train = np.hstack([x_train_parameters, x_train_envs]) #######
-        # x_train = np.hstack([x_train_layers, x_train_envs])  #######
-        x_train = np.hstack([x_train, x_train_envs])  #######
-        # x_train = np.hstack([x_train, x_train_layers, x_train_envs])  #######
-        # x_train = np.hstack([x_train, x_train_parameters, x_train_envs])  #######
-        # x_train = np.hstack([x_train, x_train_layers, x_train_parameters, x_train_envs])  #######
+        x_train_ghn2 = get_embeddings(x_train_archs)
+        x_train_p = np.hstack([x_train_parameters, x_train_envs]) #######
+        x_train_l = np.hstack([x_train_layers, x_train_envs])  #######
+        x_train_g = np.hstack([x_train_ghn2, x_train_envs])  #######
+        x_train_gl = np.hstack([x_train_ghn2, x_train_layers, x_train_envs])  #######
+        x_train_gp = np.hstack([x_train_ghn2, x_train_parameters, x_train_envs])  #######
+        x_train_glp = np.hstack([x_train_ghn2, x_train_layers, x_train_parameters, x_train_envs])  #######
+        x_trains = [x_train_p, x_train_l, x_train_g, x_train_gl, x_train_gp, x_train_glp]
 
         # x_test = extract_graph_embeddings(DeepNets1M.loader(split='test', virtual_edges=virtual_edges, large_images=is_imagenet))
         x_test_archs = [r['model'] for r in results['test'].values()]
@@ -211,23 +208,22 @@ def main():
                         for r in results['test'].values()]
         x_test_envs = np.array(x_test_envs, dtype=np.float32)
         x_test_envs = 1/x_test_envs
-
         x_test_layers = [r['layers'] for r in results['test'].values()]
         x_test_layers = np.array(x_test_layers, dtype=np.float32).reshape(-1, 1)
         x_test_parameters = [r['parameters'] for r in results['test'].values()]
         x_test_parameters = np.array(x_test_parameters, dtype=np.float32).reshape(-1, 1)
+        x_test_ghn2 = get_embeddings(x_test_archs)
+        x_test_p = np.hstack([x_test_parameters, x_test_envs]) #######
+        x_test_l = np.hstack([x_test_layers, x_test_envs])  #######
+        x_test_g = np.hstack([x_test_ghn2, x_test_envs])  #######
+        x_test_gl = np.hstack([x_test_ghn2, x_test_layers, x_test_envs])  #######
+        x_test_gp = np.hstack([x_test_ghn2, x_test_parameters, x_test_envs])  #######
+        x_test_glp = np.hstack([x_test_ghn2, x_test_layers, x_test_parameters, x_test_envs])  #######
+        x_tests = [x_test_p, x_test_l, x_test_g, x_test_gl, x_test_gp, x_test_glp]
 
-        x_test = get_embeddings(x_test_archs)
-        # x_test = np.hstack([x_test_parameters, x_test_envs]) #######
-        # x_test = np.hstack([x_test_layers, x_test_envs])  #######
-        x_test = np.hstack([x_test, x_test_envs])  #######
-        # x_test = np.hstack([x_test, x_test_layers, x_test_envs])  #######
-        # x_test = np.hstack([x_test, x_test_parameters, x_test_envs])  #######
-        # x_test = np.hstack([x_test, x_test_layers, x_test_parameters, x_test_envs])  #######
-        # assert len(x_train) == len(x_test) == n_train, (x_train.shape, x_test.shape, n_train)
+        x_names = ['p-','l-','g-','gl-','gp-','glp-']
         # x_search = extract_graph_embeddings(DeepNets1M.loader(split='search', virtual_edges=virtual_edges, large_images=is_imagenet))
         # np.save(ckpt.replace('.pt', '_embed.npy'), np.concatenate((x_train, x_test, x_search)))
-
 
     grid_search_params = {
         'kernel': ['rbf'],
@@ -236,9 +232,8 @@ def main():
         'epsilon': [0.05, 0.1, 0.2]
     }
 
-
-
-    for prop, splits in properties.items():
+    # for prop, splits in properties.items():
+    for i, (x_train,x_test) in enumerate(zip(x_trains, x_tests)):
         prop = "time"
         # y_train, y_test = splits['val'], splits['test']
         y_train = [r for r in properties['time']['train']]
@@ -266,10 +261,9 @@ def main():
         models.append(SVR().fit(x_train, y_train))
         models.append(Pipeline([('poly', PolynomialFeatures(degree=2)), ('linear', LinearRegression(fit_intercept=False))]))
         models.append(MLPRegressor(hidden_layer_sizes=(5,)))
-        prefix = "unseen-"+unseen_arch if unseen_arch != None else ''
+        prefix = "unseen-"+unseen_arch if unseen_arch != None else x_names[i]
 
         for i, model in enumerate(models):
-
             model = model.fit(x_train, y_train)
             # print(model.named_steps['linear'].coef_)
             # y_pred = model.predict(x_test)
@@ -282,7 +276,7 @@ def main():
                 times.append(time()-tic)
                 results['test'][ids[j]][prefix+model_names[i]] = f'{pred[0]:.2f}'
             y_pred = np.array(y_pred).flatten()
-            print(f'{model_names[i]} prediction time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
+            print(f'{prefix+model_names[i]} prediction time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
 
             # score = kendalltau(y_test, y_pred)[0]  # rank correlation between prediction and test
             # score = mean_squared_error(y_test, y_pred)
@@ -291,7 +285,7 @@ def main():
             mae = np.mean(ae)
             mstd = np.std(ae)
 
-            print(f'{model_names[i]}: mae={sk_mae:.3f}/{mae:.3f}, mstd={mstd:.3f}, n_test_samples={len(y_test)}')
+            print(f'{prefix+model_names[i]}: mae={sk_mae:.3f}/{mae:.3f}, mstd={mstd:.3f}, n_test_samples={len(y_test)}')
 
             ##########################################################
             #uncomment to print the result for each sample
