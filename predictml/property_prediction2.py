@@ -36,13 +36,13 @@ from time import time
 
 # dataset = sys.argv[1]  # cifar10, imagenet
 # ckpt = sys.argv[2]          # GHN checkpoint path
+# unseen_arch = None
 dataset = 'cifar10'
 json_file = f'./predictml/results_{dataset}.json'
 ckpt = f'./checkpoints/ghn2_{dataset}.pt'
 ghn_device = 'cpu'  # little benefit of cuda in this experiment
 is_imagenet = dataset == 'imagenet'
 embeddings_file = './predictml/cached_embeddings.pkl'
-# unseen_arch = None
 unseen_archs = ['resnet18', 'densenet161', 'efficientnet_b0', 'mobilenet_v2', 'mobilenet_v3_large',
                 'mobilenet_v3_small', 'regnet_x_16gf']
 
@@ -55,6 +55,27 @@ grid_search_params = {
         'gamma': ['auto', 0.05, 0.1, 0.2, 0.5],
         'epsilon': [0.05, 0.1, 0.2]
     }
+
+
+def main():
+    original_results, results = load_json_file()
+    cached_embeddings = load_cached_embeddings()
+    remove_blacklisted_archs(results)
+
+    # previously seen archs
+    ids, y_test, y_train = generate_splits(results)
+    x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results)
+    train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train)
+
+    # unseen archs
+    for j, unseen_arch in enumerate(unseen_archs):
+        ids, y_test, y_train = generate_unseen_splits(results, unseen_arch, y_test, y_train)
+        x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results, unseen_arch+'-train', unseen_arch+'-test')
+        train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, unseen_arch+'-test')
+
+    # save predictions to the file
+    update_json_file(original_results, results)
+    print('\ndone')
 
 
 def get_embeddings(archs=["resnet18"], cached_embeddings={}):
@@ -100,28 +121,6 @@ def get_embeddings(archs=["resnet18"], cached_embeddings={}):
     x = np.concatenate(x)
 
     return x
-
-
-def main():
-
-    original_results, results = load_json_file()
-    cached_embeddings = load_cached_embeddings()
-    remove_blacklisted_archs(results)
-
-    # previously seen archs
-    ids, y_test, y_train = generate_splits(results)
-    x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results)
-    train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train)
-
-    # unseen archs
-    for j, unseen_arch in enumerate(unseen_archs):
-        ids, y_test, y_train = generate_unseen_splits(results, unseen_arch, y_test, y_train)
-        x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results, unseen_arch+'-train', unseen_arch+'-test')
-        train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, unseen_arch+'-test')
-
-    # save predictions to the file
-    update_json_file(original_results, results)
-    print('\ndone')
 
 
 def generate_unseen_splits(results, unseen_arch, y_test, y_train):
