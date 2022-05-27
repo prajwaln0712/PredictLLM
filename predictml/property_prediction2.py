@@ -33,6 +33,7 @@ from sklearn.preprocessing import PolynomialFeatures
 from sklearn.pipeline import Pipeline
 from sklearn.neural_network import MLPRegressor
 from time import time
+import copy
 
 # dataset = sys.argv[1]  # cifar10, imagenet
 # ckpt = sys.argv[2]          # GHN checkpoint path
@@ -285,6 +286,7 @@ def generate_features(cached_embeddings, results, train_key='train', test_key='t
 
 
 def update_json_file(original_results, results):
+    original_results['train'] = results['train']
     original_results['test'] = results['test']
     for unseen_arch in unseen_archs:
         original_results[unseen_arch+'-train'] = results[unseen_arch+'-train']
@@ -296,7 +298,7 @@ def update_json_file(original_results, results):
 def load_json_file():
     with open(json_file, 'r') as f:
         original_results = json.load(f)
-    results = original_results.copy()
+    results = copy.deepcopy(original_results)
     return original_results, results
 
 

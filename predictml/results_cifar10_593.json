@@ -1,5 +1,5 @@
 {
-  "tailorml_val": {
+  "cifar10": {
     "1": {
       "model": "resnet18",
       "nodes": 2,
