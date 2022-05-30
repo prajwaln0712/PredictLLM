@@ -1,5 +1,329 @@
-# unseen arch - ~593 set
+# all results - seen (test/train=198/340) + unseen (test/train=33/505)
 
+p-svr: mae=17.221/17.221, mstd=34.167, n_test_samples=198
+p-lr: mae=33.671/33.671, mstd=58.868, n_test_samples=198
+p-svr-default: mae=28.911/28.911, mstd=64.878, n_test_samples=198
+p-poly2: mae=39.071/39.071, mstd=65.462, n_test_samples=198
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+p-mlp5: mae=6882549.971/6882549.971, mstd=8552972.182, n_test_samples=198
+l-svr: mae=12.099/12.099, mstd=24.104, n_test_samples=198
+l-lr: mae=23.223/23.223, mstd=36.823, n_test_samples=198
+l-svr-default: mae=31.372/31.372, mstd=65.122, n_test_samples=198
+l-poly2: mae=22.209/22.209, mstd=43.527, n_test_samples=198
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+l-mlp5: mae=46.474/46.474, mstd=61.029, n_test_samples=198
+g-svr: mae=8.655/8.655, mstd=22.566, n_test_samples=198
+g-lr: mae=14.884/14.884, mstd=31.249, n_test_samples=198
+g-svr-default: mae=31.963/31.963, mstd=65.845, n_test_samples=198
+g-poly2: mae=2.619/2.619, mstd=3.654, n_test_samples=198
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+g-mlp5: mae=39.334/39.334, mstd=70.375, n_test_samples=198
+gl-svr: mae=9.721/9.721, mstd=22.800, n_test_samples=198
+gl-lr: mae=14.912/14.912, mstd=31.296, n_test_samples=198
+gl-svr-default: mae=31.377/31.377, mstd=65.093, n_test_samples=198
+gl-poly2: mae=37.590/37.590, mstd=40.070, n_test_samples=198
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gl-mlp5: mae=33.165/33.165, mstd=61.749, n_test_samples=198
+gp-svr: mae=18.791/18.791, mstd=34.433, n_test_samples=198
+gp-lr: mae=33.671/33.671, mstd=58.868, n_test_samples=198
+gp-svr-default: mae=28.905/28.905, mstd=64.836, n_test_samples=198
+gp-poly2: mae=39.071/39.071, mstd=65.462, n_test_samples=198
+gp-mlp5: mae=16773.434/16773.434, mstd=20806.659, n_test_samples=198
+glp-svr: mae=21.441/21.441, mstd=53.087, n_test_samples=198
+glp-lr: mae=29.453/29.453, mstd=59.314, n_test_samples=198
+glp-svr-default: mae=28.906/28.906, mstd=64.835, n_test_samples=198
+glp-poly2: mae=29.337/29.337, mstd=63.606, n_test_samples=198
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+glp-mlp5: mae=737889.889/737889.889, mstd=917119.172, n_test_samples=198
+100%|██████████| 505/505 [00:00<00:00, 3273761.24it/s]
+100%|██████████| 33/33 [00:00<00:00, 1488301.42it/s]
+p-svr: mae=35.362/35.362, mstd=28.358, n_test_samples=33
+p-lr: mae=26.504/26.504, mstd=32.423, n_test_samples=33
+p-svr-default: mae=15.890/15.890, mstd=39.052, n_test_samples=33
+p-poly2: mae=24.899/24.899, mstd=41.187, n_test_samples=33
+p-mlp5: mae=3037.264/3037.264, mstd=41.187, n_test_samples=33
+l-svr: mae=66.914/66.914, mstd=18.299, n_test_samples=33
+l-lr: mae=10.705/10.705, mstd=7.806, n_test_samples=33
+l-svr-default: mae=18.767/18.767, mstd=36.830, n_test_samples=33
+l-poly2: mae=9.719/9.719, mstd=2.497, n_test_samples=33
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+l-mlp5: mae=16.314/16.314, mstd=40.784, n_test_samples=33
+g-svr: mae=26.421/26.421, mstd=22.833, n_test_samples=33
+g-lr: mae=66419.108/66419.108, mstd=13.814, n_test_samples=33
+g-svr-default: mae=15.672/15.672, mstd=38.123, n_test_samples=33
+g-poly2: mae=47123.130/47123.130, mstd=171.497, n_test_samples=33
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+g-mlp5: mae=20.418/20.418, mstd=41.096, n_test_samples=33
+gl-svr: mae=65.577/65.577, mstd=18.560, n_test_samples=33
+gl-lr: mae=231.108/231.108, mstd=13.733, n_test_samples=33
+gl-svr-default: mae=18.803/18.803, mstd=36.806, n_test_samples=33
+gl-poly2: mae=211.463/211.463, mstd=9.531, n_test_samples=33
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gl-mlp5: mae=16.554/16.554, mstd=40.981, n_test_samples=33
+gp-svr: mae=44.163/44.163, mstd=25.045, n_test_samples=33
+gp-lr: mae=26.504/26.504, mstd=32.423, n_test_samples=33
+gp-svr-default: mae=15.899/15.899, mstd=39.043, n_test_samples=33
+gp-poly2: mae=24.899/24.899, mstd=41.187, n_test_samples=33
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gp-mlp5: mae=96046.820/96046.820, mstd=41.137, n_test_samples=33
+glp-svr: mae=32.569/32.569, mstd=29.603, n_test_samples=33
+glp-lr: mae=15.106/15.106, mstd=40.472, n_test_samples=33
+glp-svr-default: mae=15.899/15.899, mstd=39.043, n_test_samples=33
+glp-poly2: mae=23.768/23.768, mstd=41.187, n_test_samples=33
+glp-mlp5: mae=4181.044/4181.044, mstd=41.256, n_test_samples=33
+100%|██████████| 514/514 [00:00<00:00, 3545842.53it/s]
+100%|██████████| 24/24 [00:00<00:00, 1212810.80it/s]
+p-svr: mae=63.869/63.869, mstd=114.307, n_test_samples=24
+p-lr: mae=63.023/63.023, mstd=116.961, n_test_samples=24
+p-svr-default: mae=64.314/64.314, mstd=121.996, n_test_samples=24
+p-poly2: mae=81.922/81.922, mstd=123.968, n_test_samples=24
+p-mlp5: mae=707884.109/707884.109, mstd=123.968, n_test_samples=24
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+l-svr: mae=73.579/73.579, mstd=100.403, n_test_samples=24
+l-lr: mae=47.620/47.620, mstd=50.277, n_test_samples=24
+l-svr-default: mae=64.062/64.062, mstd=113.916, n_test_samples=24
+l-poly2: mae=44.349/44.349, mstd=52.004, n_test_samples=24
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+l-mlp5: mae=87.891/87.891, mstd=123.966, n_test_samples=24
+g-svr: mae=73.921/73.921, mstd=76.790, n_test_samples=24
+g-lr: mae=90478.057/90478.057, mstd=67.585, n_test_samples=24
+g-svr-default: mae=64.638/64.638, mstd=122.137, n_test_samples=24
+g-poly2: mae=1718.904/1718.904, mstd=505.048, n_test_samples=24
+g-mlp5: mae=73.163/73.163, mstd=123.720, n_test_samples=24
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gl-svr: mae=73.258/73.258, mstd=100.750, n_test_samples=24
+gl-lr: mae=194.154/194.154, mstd=42.604, n_test_samples=24
+gl-svr-default: mae=64.211/64.211, mstd=113.616, n_test_samples=24
+gl-poly2: mae=120.778/120.778, mstd=227.525, n_test_samples=24
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gl-mlp5: mae=72.938/72.938, mstd=100.981, n_test_samples=24
+gp-svr: mae=64.056/64.056, mstd=113.928, n_test_samples=24
+gp-lr: mae=63.023/63.023, mstd=116.961, n_test_samples=24
+gp-svr-default: mae=64.335/64.335, mstd=122.016, n_test_samples=24
+gp-poly2: mae=81.922/81.922, mstd=123.968, n_test_samples=24
+gp-mlp5: mae=13429.191/13429.191, mstd=124.041, n_test_samples=24
+glp-svr: mae=63.586/63.586, mstd=115.078, n_test_samples=24
+glp-lr: mae=69.652/69.652, mstd=105.106, n_test_samples=24
+glp-svr-default: mae=64.335/64.335, mstd=122.016, n_test_samples=24
+glp-poly2: mae=62.734/62.734, mstd=118.575, n_test_samples=24
+glp-mlp5: mae=23182.322/23182.322, mstd=123.841, n_test_samples=24
+100%|██████████| 523/523 [00:00<00:00, 3459970.02it/s]
+100%|██████████| 15/15 [00:00<00:00, 817072.21it/s]
+p-svr: mae=27.445/27.445, mstd=7.966, n_test_samples=15
+p-lr: mae=12.101/12.101, mstd=5.630, n_test_samples=15
+p-svr-default: mae=6.544/6.544, mstd=7.598, n_test_samples=15
+p-poly2: mae=18.660/18.660, mstd=7.966, n_test_samples=15
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+p-mlp5: mae=471089.122/471089.122, mstd=7.966, n_test_samples=15
+l-svr: mae=66.025/66.025, mstd=7.966, n_test_samples=15
+l-lr: mae=10.720/10.720, mstd=3.203, n_test_samples=15
+l-svr-default: mae=7.213/7.213, mstd=3.604, n_test_samples=15
+l-poly2: mae=3.918/3.918, mstd=1.931, n_test_samples=15
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+l-mlp5: mae=22.538/22.538, mstd=7.959, n_test_samples=15
+g-svr: mae=2.673/2.673, mstd=2.513, n_test_samples=15
+g-lr: mae=5667.147/5667.147, mstd=3.040, n_test_samples=15
+g-svr-default: mae=8.764/8.764, mstd=3.888, n_test_samples=15
+g-poly2: mae=706.949/706.949, mstd=2.475, n_test_samples=15
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+g-mlp5: mae=13.329/13.329, mstd=6.266, n_test_samples=15
+gl-svr: mae=64.462/64.462, mstd=7.966, n_test_samples=15
+gl-lr: mae=7.637/7.637, mstd=3.037, n_test_samples=15
+gl-svr-default: mae=7.153/7.153, mstd=3.666, n_test_samples=15
+gl-poly2: mae=9.593/9.593, mstd=1.224, n_test_samples=15
+gl-mlp5: mae=19.264/19.264, mstd=7.950, n_test_samples=15
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gp-svr: mae=27.985/27.985, mstd=7.966, n_test_samples=15
+gp-lr: mae=12.101/12.101, mstd=5.630, n_test_samples=15
+gp-svr-default: mae=6.518/6.518, mstd=7.576, n_test_samples=15
+gp-poly2: mae=18.660/18.660, mstd=7.966, n_test_samples=15
+gp-mlp5: mae=16.475/16.475, mstd=7.983, n_test_samples=15
+glp-svr: mae=22.819/22.819, mstd=7.966, n_test_samples=15
+glp-lr: mae=12.305/12.305, mstd=5.722, n_test_samples=15
+glp-svr-default: mae=6.518/6.518, mstd=7.576, n_test_samples=15
+glp-poly2: mae=16.114/16.114, mstd=7.966, n_test_samples=15
+glp-mlp5: mae=16.137/16.137, mstd=7.966, n_test_samples=15
+100%|██████████| 514/514 [00:00<00:00, 3723440.86it/s]
+100%|██████████| 24/24 [00:00<00:00, 1274218.94it/s]
+p-svr: mae=37.435/37.435, mstd=36.065, n_test_samples=24
+p-lr: mae=29.539/29.539, mstd=42.059, n_test_samples=24
+p-svr-default: mae=25.889/25.889, mstd=49.031, n_test_samples=24
+p-poly2: mae=34.178/34.178, mstd=50.980, n_test_samples=24
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+p-mlp5: mae=59721.048/59721.048, mstd=50.975, n_test_samples=24
+l-svr: mae=11.942/11.942, mstd=17.879, n_test_samples=24
+l-lr: mae=10.956/10.956, mstd=10.948, n_test_samples=24
+l-svr-default: mae=26.494/26.494, mstd=46.506, n_test_samples=24
+l-poly2: mae=11.863/11.863, mstd=8.475, n_test_samples=24
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+l-mlp5: mae=34.403/34.403, mstd=50.979, n_test_samples=24
+g-svr: mae=21.279/21.279, mstd=4.457, n_test_samples=24
+g-lr: mae=24965.406/24965.406, mstd=13.220, n_test_samples=24
+g-svr-default: mae=27.153/27.153, mstd=43.771, n_test_samples=24
+g-poly2: mae=16440.963/16440.963, mstd=173.970, n_test_samples=24
+g-mlp5: mae=25.763/25.763, mstd=48.796, n_test_samples=24
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gl-svr: mae=43.500/43.500, mstd=23.661, n_test_samples=24
+gl-lr: mae=45.600/45.600, mstd=10.454, n_test_samples=24
+gl-svr-default: mae=26.500/26.500, mstd=46.495, n_test_samples=24
+gl-poly2: mae=23.621/23.621, mstd=3.693, n_test_samples=24
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gl-mlp5: mae=27.915/27.915, mstd=43.989, n_test_samples=24
+gp-svr: mae=37.857/37.857, mstd=35.835, n_test_samples=24
+gp-lr: mae=29.539/29.539, mstd=42.059, n_test_samples=24
+gp-svr-default: mae=25.889/25.889, mstd=49.032, n_test_samples=24
+gp-poly2: mae=34.178/34.178, mstd=50.980, n_test_samples=24
+gp-mlp5: mae=1147.236/1147.236, mstd=51.042, n_test_samples=24
+glp-svr: mae=34.463/34.463, mstd=37.882, n_test_samples=24
+glp-lr: mae=26.515/26.515, mstd=46.467, n_test_samples=24
+glp-svr-default: mae=25.889/25.889, mstd=49.032, n_test_samples=24
+glp-poly2: mae=33.308/33.308, mstd=50.980, n_test_samples=24
+glp-mlp5: mae=1919.792/1919.792, mstd=50.905, n_test_samples=24
+100%|██████████| 515/515 [00:00<00:00, 3570357.95it/s]
+100%|██████████| 23/23 [00:00<00:00, 434545.01it/s]
+p-svr: mae=44.631/44.631, mstd=40.550, n_test_samples=23
+p-lr: mae=33.489/33.489, mstd=49.529, n_test_samples=23
+p-svr-default: mae=31.083/31.083, mstd=56.587, n_test_samples=23
+p-poly2: mae=39.670/39.670, mstd=58.700, n_test_samples=23
+p-mlp5: mae=111942.591/111942.591, mstd=58.695, n_test_samples=23
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+l-svr: mae=62.870/62.870, mstd=33.722, n_test_samples=23
+l-lr: mae=10.343/10.343, mstd=3.828, n_test_samples=23
+l-svr-default: mae=30.951/30.951, mstd=54.647, n_test_samples=23
+l-poly2: mae=9.439/9.439, mstd=5.476, n_test_samples=23
+l-mlp5: mae=40.098/40.098, mstd=58.698, n_test_samples=23
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+g-svr: mae=11.755/11.755, mstd=12.840, n_test_samples=23
+g-lr: mae=14841.921/14841.921, mstd=5.927, n_test_samples=23
+g-svr-default: mae=30.932/30.932, mstd=52.004, n_test_samples=23
+g-poly2: mae=240.872/240.872, mstd=123.706, n_test_samples=23
+g-mlp5: mae=31.044/31.044, mstd=56.631, n_test_samples=23
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gl-svr: mae=61.922/61.922, mstd=33.958, n_test_samples=23
+gl-lr: mae=84.513/84.513, mstd=5.914, n_test_samples=23
+gl-svr-default: mae=30.951/30.951, mstd=54.641, n_test_samples=23
+gl-poly2: mae=37.226/37.226, mstd=14.998, n_test_samples=23
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gl-mlp5: mae=33.210/33.210, mstd=49.757, n_test_samples=23
+gp-svr: mae=45.942/45.942, mstd=39.930, n_test_samples=23
+gp-lr: mae=33.489/33.489, mstd=49.529, n_test_samples=23
+gp-svr-default: mae=31.082/31.082, mstd=56.584, n_test_samples=23
+gp-poly2: mae=39.670/39.670, mstd=58.700, n_test_samples=23
+gp-mlp5: mae=2181.849/2181.849, mstd=58.756, n_test_samples=23
+glp-svr: mae=37.919/37.919, mstd=44.824, n_test_samples=23
+glp-lr: mae=31.640/31.640, mstd=52.607, n_test_samples=23
+glp-svr-default: mae=31.082/31.082, mstd=56.584, n_test_samples=23
+glp-poly2: mae=37.747/37.747, mstd=58.700, n_test_samples=23
+glp-mlp5: mae=3692.546/3692.546, mstd=58.611, n_test_samples=23
+100%|██████████| 515/515 [00:00<00:00, 3705088.44it/s]
+100%|██████████| 23/23 [00:00<00:00, 1134929.32it/s]
+p-svr: mae=41.967/41.967, mstd=18.084, n_test_samples=23
+p-lr: mae=23.980/23.980, mstd=23.886, n_test_samples=23
+p-svr-default: mae=17.966/17.966, mstd=29.985, n_test_samples=23
+p-poly2: mae=22.776/22.776, mstd=33.423, n_test_samples=23
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+p-mlp5: mae=40592.896/40592.896, mstd=33.417, n_test_samples=23
+l-svr: mae=12.684/12.684, mstd=18.874, n_test_samples=23
+l-lr: mae=24.697/24.697, mstd=31.534, n_test_samples=23
+l-svr-default: mae=19.553/19.553, mstd=27.539, n_test_samples=23
+l-poly2: mae=25.569/25.569, mstd=28.935, n_test_samples=23
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+l-mlp5: mae=22.972/22.972, mstd=33.421, n_test_samples=23
+g-svr: mae=22.166/22.166, mstd=29.639, n_test_samples=23
+g-lr: mae=5344.399/5344.399, mstd=33.772, n_test_samples=23
+g-svr-default: mae=20.401/20.401, mstd=25.213, n_test_samples=23
+g-poly2: mae=2043.406/2043.406, mstd=105.333, n_test_samples=23
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+g-mlp5: mae=17.805/17.805, mstd=29.810, n_test_samples=23
+gl-svr: mae=47.160/47.160, mstd=10.420, n_test_samples=23
+gl-lr: mae=17.646/17.646, mstd=30.853, n_test_samples=23
+gl-svr-default: mae=19.589/19.589, mstd=27.492, n_test_samples=23
+gl-poly2: mae=49.455/49.455, mstd=17.902, n_test_samples=23
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gl-mlp5: mae=21.704/21.704, mstd=25.301, n_test_samples=23
+gp-svr: mae=44.214/44.214, mstd=17.616, n_test_samples=23
+gp-lr: mae=23.980/23.980, mstd=23.886, n_test_samples=23
+gp-svr-default: mae=17.958/17.958, mstd=30.001, n_test_samples=23
+gp-poly2: mae=22.776/22.776, mstd=33.423, n_test_samples=23
+gp-mlp5: mae=799.792/799.792, mstd=33.487, n_test_samples=23
+glp-svr: mae=32.813/32.813, mstd=20.000, n_test_samples=23
+glp-lr: mae=19.762/19.762, mstd=27.276, n_test_samples=23
+glp-svr-default: mae=17.959/17.959, mstd=30.000, n_test_samples=23
+glp-poly2: mae=22.177/22.177, mstd=33.423, n_test_samples=23
+glp-mlp5: mae=1322.615/1322.615, mstd=33.344, n_test_samples=23
+100%|██████████| 524/524 [00:00<00:00, 3516504.47it/s]
+100%|██████████| 14/14 [00:00<00:00, 827045.86it/s]
+p-svr: mae=17.601/17.601, mstd=10.627, n_test_samples=14
+p-lr: mae=16.305/16.305, mstd=10.375, n_test_samples=14
+p-svr-default: mae=11.425/11.425, mstd=6.032, n_test_samples=14
+p-poly2: mae=22.744/22.744, mstd=11.761, n_test_samples=14
+p-mlp5: mae=1490.337/1490.337, mstd=11.761, n_test_samples=14
+l-svr: mae=31.341/31.341, mstd=10.507, n_test_samples=14
+l-lr: mae=13.260/13.260, mstd=8.428, n_test_samples=14
+l-svr-default: mae=20.989/20.989, mstd=11.761, n_test_samples=14
+l-poly2: mae=19.133/19.133, mstd=8.283, n_test_samples=14
+l-mlp5: mae=10.369/10.369, mstd=7.785, n_test_samples=14
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+g-svr: mae=7.544/7.544, mstd=4.942, n_test_samples=14
+g-lr: mae=7950.245/7950.245, mstd=8.330, n_test_samples=14
+g-svr-default: mae=15.740/15.740, mstd=11.698, n_test_samples=14
+g-poly2: mae=1137.515/1137.515, mstd=6.652, n_test_samples=14
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+g-mlp5: mae=11.921/11.921, mstd=9.675, n_test_samples=14
+gl-svr: mae=18.916/18.916, mstd=10.725, n_test_samples=14
+gl-lr: mae=19.560/19.560, mstd=8.332, n_test_samples=14
+gl-svr-default: mae=20.933/20.933, mstd=11.761, n_test_samples=14
+gl-poly2: mae=5.737/5.737, mstd=4.267, n_test_samples=14
+gl-mlp5: mae=10.166/10.166, mstd=7.119, n_test_samples=14
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+gp-svr: mae=19.579/19.579, mstd=11.071, n_test_samples=14
+gp-lr: mae=16.305/16.305, mstd=10.375, n_test_samples=14
+gp-svr-default: mae=11.301/11.301, mstd=5.894, n_test_samples=14
+gp-poly2: mae=22.744/22.744, mstd=11.761, n_test_samples=14
+gp-mlp5: mae=11.774/11.774, mstd=6.545, n_test_samples=14
+glp-svr: mae=10.999/10.999, mstd=5.668, n_test_samples=14
+glp-lr: mae=14.593/14.593, mstd=9.582, n_test_samples=14
+glp-svr-default: mae=11.300/11.300, mstd=5.894, n_test_samples=14
+glp-poly2: mae=10.171/10.171, mstd=6.463, n_test_samples=14
+/opt/homebrew/Caskroom/miniforge/base/envs/torch38/lib/python3.8/site-packages/sklearn/neural_network/_multilayer_perceptron.py:692: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+glp-mlp5: mae=110.858/110.858, mstd=11.761, n_test_samples=14
+
+done
+
+# unseen arch - ~593 set
 
 ## densenet161 65
 embedding generation time, mean: 1.62s, std: 1.46s

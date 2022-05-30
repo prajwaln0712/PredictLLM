@@ -66,13 +66,13 @@ def main():
     # previously seen archs
     ids, y_test, y_train = generate_splits(results)
     x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results)
-    train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train)
+    train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, verbose=False)
 
     # unseen archs
     for j, unseen_arch in enumerate(unseen_archs):
         ids, y_test, y_train = generate_unseen_splits(results, unseen_arch, y_test, y_train)
         x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results, unseen_arch+'-train', unseen_arch+'-test')
-        train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, unseen_arch+'-test')
+        train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, unseen_arch+'-test', verbose=False)
 
     # save predictions to the file
     update_json_file(original_results, results)
@@ -127,14 +127,18 @@ def get_embeddings(archs=["resnet18"], cached_embeddings={}):
 def generate_unseen_splits(results, unseen_arch, y_test, y_train):
     ids, val_targets, test_targets, results[unseen_arch+'-train'], results[unseen_arch+'-test'] = [], [], [], {}, {}
     # results[unseen_arch + '-train'], results[unseen_arch + '-train'] = {}, {}
-    results[unseen_arch + '-test'] = {key: val for key, val in results[dataset].items() if
+    results[unseen_arch + '-test'] = {key: val.copy() for key, val in results[dataset].items() if
                                       val['model'] == unseen_arch}
+    # results[unseen_arch + '-train'] = {key: val for i, (key, val) in enumerate(results[dataset].items()) if
+    #                                    i % 2 == 0 and val['model'] != unseen_arch}
     results[unseen_arch + '-train'] = {key: val for i, (key, val) in enumerate(results[dataset].items()) if
-                                       i % 2 == 0 and val['model'] != unseen_arch}
+                                       val['model'] != unseen_arch}
     ids = [id for id in results[unseen_arch + '-test'].keys()]
     test_targets = [entry['time'] for entry in results[unseen_arch + '-test'].values()]
+    # val_targets = [entry['time'] for i, entry in enumerate(results[dataset].values()) if
+    #                                    i % 2 == 0 and entry['model'] != unseen_arch]
     val_targets = [entry['time'] for i, entry in enumerate(results[dataset].values()) if
-                                       i % 2 == 0 and entry['model'] != unseen_arch]
+                   entry['model'] != unseen_arch]
     # for i, (id, entry) in enumerate(results[dataset].items()):
     #     # unseen arch node entries will be in the testing
     #     if i % 2 == 0:
@@ -191,7 +195,7 @@ def train_models(ids, results, x_names, x_test_archs, x_test_envs, x_tests, x_tr
                 times.append(time() - tic)
                 results[test_key][ids[j]][prefix + model_names[i]] = f'{pred[0]:.2f}'
             y_pred = np.array(y_pred).flatten()
-            print(f'{prefix + model_names[i]} prediction time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
+            # print(f'{prefix + model_names[i]} prediction time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
 
             # score = kendalltau(y_test, y_pred)[0]  # rank correlation between prediction and test
             # score = mean_squared_error(y_test, y_pred)
@@ -231,7 +235,18 @@ def generate_splits(results):
     ids, val_targets, test_targets, results['train'], results['test'] = [], [], [], {}, {}
     for i, (id, entry) in enumerate(results[dataset].items()):
         # previously seen 12,24,36 node entries will be in the testing
-        if i % 2 == 0 and entry['nodes'] != 12 and entry['nodes'] != 24 and entry['nodes'] != 36:
+        # if i % 2 == 0 and entry['nodes'] != 12 and entry['nodes'] != 24 and entry['nodes'] != 36:
+        #     val_targets.append(entry['time'])
+        #     results['train'][id] = entry
+        # else:
+        #     test_targets.append(entry['time'])
+        #     results['test'][id] = entry
+        #     ids.append(id)
+        if entry['nodes'] == 12 or entry['nodes'] == 24 or entry['nodes'] == 36:
+            test_targets.append(entry['time'])
+            results['test'][id] = entry
+            ids.append(id)
+        elif i % 4 != 0:
             val_targets.append(entry['time'])
             results['train'][id] = entry
         else:
