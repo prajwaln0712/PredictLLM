@@ -46,6 +46,9 @@ is_imagenet = dataset == 'imagenet'
 embeddings_file = './predictml/cached_embeddings.pkl'
 unseen_archs = ['resnet18', 'densenet161', 'efficientnet_b0', 'mobilenet_v2', 'mobilenet_v3_large',
                 'mobilenet_v3_small', 'regnet_x_16gf']
+unseen_archs = [] #makes no update to unseen arch splits
+ratios = range(20,21)
+ratios = [] #makes no update to different splitting ratios
 
 # exclude models that currently ghn can not preprocess
 blacklisted_models = ['convnext_tiny', 'convnext_small', 'convnext_base', 'convnext_large']
@@ -67,6 +70,12 @@ def main():
     ids, y_test, y_train = generate_splits_with_ratio_and_prefix(results, ratio=4, prefix='', test_entries=[12,24,36])
     x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results)
     train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, verbose=False)
+
+    # different splitting ratios
+    for ratio in ratios:
+        ids, y_test, y_train = generate_splits_with_ratio_and_prefix(results, ratio=ratio, prefix=str(ratio), test_entries=[])
+        x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results, str(ratio)+'-train', str(ratio)+'-test')
+        train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, str(ratio)+'-test', verbose=False)
 
     # unseen archs
     for j, unseen_arch in enumerate(unseen_archs):
@@ -313,6 +322,10 @@ def update_json_file(original_results, results):
     for unseen_arch in unseen_archs:
         original_results[unseen_arch+'-train'] = results[unseen_arch+'-train']
         original_results[unseen_arch + '-test'] = results[unseen_arch + '-test']
+    for ratio in ratios:
+        original_results[str(ratio) + '-train'] = results[str(ratio) + '-train']
+        original_results[str(ratio) + '-test'] = results[str(ratio) + '-test']
+
     with open(json_file, "w") as outfile:
         json.dump(original_results, outfile)
 
