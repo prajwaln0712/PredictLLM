@@ -131,21 +131,25 @@ Machines, Predicted Time
 
 # graphs
 
+DONE
 scenario 1: per workload graph
 - black box models like ernest misses the predicted time, e.g. as much as 550% for squeezenet
 - takeaway: after trained, PredictML never need to see the same workload again to be able to predict, while
 ernest would need to see it again because it treat workloads as blackboxes 
 
+DONE
 scenario 2: more general, varying workloads
 - different workloads Ernest will perform poorly or require re-training
 - predictML only needs training for a given NN arch one time
 
+DONE
 graph x: evolving accuracy over splits
 - show different split results
 
+KEVIN WORKING ON IT
 graph w: different datasets and its influence, or integrate diff datasets in the same graphs we already have
 
-
+DO WE HAVE TIME?
 tentative graph y: accurate heterogeneous representation of a cluster compute capacity
 - this is affected by network, different cpus, gpus, etc
 - are we able to generate this data? probably not for the paper?
