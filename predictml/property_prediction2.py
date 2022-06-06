@@ -64,13 +64,13 @@ def main():
     remove_blacklisted_archs(results)
 
     # previously seen archs
-    ids, y_test, y_train = generate_splits(results)
+    ids, y_test, y_train = generate_splits_with_ratio_and_prefix(results, ratio=4, prefix='', test_entries=[12,24,36])
     x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results)
     train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, verbose=False)
 
     # unseen archs
     for j, unseen_arch in enumerate(unseen_archs):
-        ids, y_test, y_train = generate_unseen_splits(results, unseen_arch, y_test, y_train)
+        ids, y_test, y_train = generate_unseen_splits(results, unseen_arch)
         x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results, unseen_arch+'-train', unseen_arch+'-test')
         train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, unseen_arch+'-test', verbose=False)
 
@@ -124,29 +124,16 @@ def get_embeddings(archs=["resnet18"], cached_embeddings={}):
     return x
 
 
-def generate_unseen_splits(results, unseen_arch, y_test, y_train):
+def generate_unseen_splits(results, unseen_arch):
     ids, val_targets, test_targets, results[unseen_arch+'-train'], results[unseen_arch+'-test'] = [], [], [], {}, {}
-    # results[unseen_arch + '-train'], results[unseen_arch + '-train'] = {}, {}
     results[unseen_arch + '-test'] = {key: val.copy() for key, val in results[dataset].items() if
                                       val['model'] == unseen_arch}
-    # results[unseen_arch + '-train'] = {key: val for i, (key, val) in enumerate(results[dataset].items()) if
-    #                                    i % 2 == 0 and val['model'] != unseen_arch}
     results[unseen_arch + '-train'] = {key: val for i, (key, val) in enumerate(results[dataset].items()) if
                                        val['model'] != unseen_arch}
     ids = [id for id in results[unseen_arch + '-test'].keys()]
     test_targets = [entry['time'] for entry in results[unseen_arch + '-test'].values()]
-    # val_targets = [entry['time'] for i, entry in enumerate(results[dataset].values()) if
-    #                                    i % 2 == 0 and entry['model'] != unseen_arch]
     val_targets = [entry['time'] for i, entry in enumerate(results[dataset].values()) if
                    entry['model'] != unseen_arch]
-    # for i, (id, entry) in enumerate(results[dataset].items()):
-    #     # unseen arch node entries will be in the testing
-    #     if i % 2 == 0:
-    #         # training split will be all even samples that are not the unseen one (that will be the test)
-    #         # testing split will be the unseen architecture samples in this case
-    #         # if entry['model'] != unseen_arch:
-    #         val_targets.append(entry['time'])
-    #         # results[unseen_arch + '-train'][id] = entry
     y_test = np.array(test_targets)
     y_train = np.array(val_targets)
     return ids, y_test, y_train
@@ -257,6 +244,26 @@ def generate_splits(results):
     y_test = np.array(test_targets)
     return ids, y_test, y_train
 
+
+def generate_splits_with_ratio_and_prefix(results, ratio=4, prefix='', test_entries=[12,24,36]):
+    if prefix != '':
+        prefix += '-'
+    ids, val_targets, test_targets, results[prefix+'train'], results[prefix+'test'] = [], [], [], {}, {}
+    for i, (id, entry) in enumerate(results[dataset].items()):
+        if entry['nodes'] in test_entries:
+            test_targets.append(entry['time'])
+            results[prefix+'test'][id] = entry
+            ids.append(id)
+        elif i % ratio != 0:
+            val_targets.append(entry['time'])
+            results[prefix+'train'][id] = entry
+        else:
+            test_targets.append(entry['time'])
+            results[prefix+'test'][id] = entry
+            ids.append(id)
+    y_train = np.array(val_targets)
+    y_test = np.array(test_targets)
+    return ids, y_test, y_train
 
 def generate_features(cached_embeddings, results, train_key='train', test_key='test'):
     x_train_archs = [r['model'] for r in results[train_key].values()]
