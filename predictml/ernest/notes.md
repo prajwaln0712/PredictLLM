@@ -1,10 +1,14 @@
-#resnet18
+archs = [ 'resnet18', 'densenet161', 'efficientnet_b0', 'mobilenet_v2', 'googlenet', \
+           'resnext50_32x4d', 'shufflenet_v2_x1_0', 'squeezenet1_0', 'vgg16', 'wide_resnet50_2']
+
+
+# resnet18
 r = np.array([99.52, 102.36, 100.12, 100.54, 97.7, 102.77, 104.0, 98.79, 98.01, 116.43, 108.68, 103.75, 86.93, 89.06])
 np.mean(r)
 Out[12]: 100.61857142857143
 np.std(r)
 Out[13]: 6.994868381425728
-
+## details
 Fitting a model with  14  points
 Prediction ratios are 99.52%, 102.36%, 100.12%, 100.54%, 97.7%, 102.77%, 104.0%, 98.79%, 98.01%, 116.43%, 108.68%, 103.75%, 86.93%, 89.06%
 
@@ -25,14 +29,17 @@ Machines, Predicted Time
 56 5.715947708815745
 60 5.444236613393314
 
-#10archs
+
+
+
+# 10archs
 import numpy as np
 r = np.array([172.04, 167.17, 552.81, 62.74, 57.52, 56.07, 66.83, 253.29, 205.18, 166.13, 85.45, 174.23, 165.98, 159.92, 568.46, 55.85, 66.97, 253.16, 204.78, 167.07, 86.56, 167.67, 169.68, 558.91, 94.14, 57.75, 171.71, 41.73, 161.71, 243.09, 84.58, 67.53, 161.81, 60.22, 561.92, 67.09, 244.86, 166.3, 86.57, 41.1, 91.91, 72.78, 217.92, 50.3, 191.43, 284.94, 98.23, 77.76, 177.59, 176.23, 252.68, 93.98, 146.44, 59.91, 557.81, 68.8, 243.53, 213.38, 80.31, 36.99, 122.43, 552.06, 112.73, 58.36, 204.96, 36.28, 145.53, 57.44, 519.11, 66.02, 230.35, 195.5, 78.81, 34.87, 116.06, 64.94])
 np.mean(r)
 Out[8]: 167.6967105263158
 np.std(r)
 Out[9]: 139.2698690293149
-
+## details
 Fitting a model with  76  points
 Prediction ratios are 172.04%, 167.17%, 552.81%, 62.74%, 57.52%, 56.07%, 66.83%, 253.29%, 205.18%, 166.13%, 85.45%, 174.23%, 165.98%, 159.92%, 568.46%, 55.85%, 66.97%, 253.16%, 204.78%, 167.07%, 86.56%, 167.67%, 169.68%, 558.91%, 94.14%, 57.75%, 171.71%, 41.73%, 161.71%, 243.09%, 84.58%, 67.53%, 161.81%, 60.22%, 561.92%, 67.09%, 244.86%, 166.3%, 86.57%, 41.1%, 91.91%, 72.78%, 217.92%, 50.3%, 191.43%, 284.94%, 98.23%, 77.76%, 177.59%, 176.23%, 252.68%, 93.98%, 146.44%, 59.91%, 557.81%, 68.8%, 243.53%, 213.38%, 80.31%, 36.99%, 122.43%, 552.06%, 112.73%, 58.36%, 204.96%, 36.28%, 145.53%, 57.44%, 519.11%, 66.02%, 230.35%, 195.5%, 78.81%, 34.87%, 116.06%, 64.94%
 
@@ -54,13 +61,7 @@ Machines, Predicted Time
 60 10.554140500203692
 
 
-
-
-
-
-
-#experimental design
-
+# experimental design
 Machines, Cores, InputFraction, Partitions, Weight (1,100,100,100,2)
 1, 2, 0.062105, 7, 0.731909
 13, 26, 0.270526, 28, 0.722489
@@ -106,6 +107,8 @@ Machines, Predicted Time
 60 11.106574594519461
 
 
+# graphs
+
 scenario 1: same workload
 - same workload could be emulated by sticking to a single NN arch, so we could compare PredictML to Ernest
 - ernest would be fed with same split as PredictML
@@ -117,15 +120,13 @@ scenario 2: more general, varying workloads
 - different workloads Ernest will perform poorly or require re-training
 - predictML only needs training for a given NN arch one time
 
-
-
 graph x: evolving accuracy over splits
 - show different split results
 
 graph w: different datasets and its influence, or integrate diff datasets in the same graphs we already have
 
 
-tentative graph y: accurate representation of a cluster compute capacity
+tentative graph y: accurate heterogeneous representation of a cluster compute capacity
 - this is affected by network, different cpus, gpus, etc
 - are we able to generate this data? probably not for the paper?
 
