@@ -11,6 +11,7 @@ dataset = "cifar10"
 num_classes = 10
 ghn = GHN2(dataset)
 results = {}
+dataset_key = 'tailorml_val'
 
 
 def get_children(model: torch.nn.Module):
@@ -31,7 +32,7 @@ def main():
     with open("./" +results_file, "r") as f:
         results = json.load(f)
 
-    for k, entry in tqdm.tqdm(results['tailorml_val'].items()):
+    for k, entry in tqdm.tqdm(results[dataset_key].items()):
         arch = entry['model']
         kw_args = {'aux_logits': False,
                    'init_weights': False} if arch == 'googlenet' else {}  # ignore auxiliary outputs in googlenet
@@ -48,7 +49,7 @@ def main():
         # find out number of layers
         layer_list = get_children(model)
         layers = len(layer_list)
-        results['tailorml_val'][k]['layers'] = layers
+        results[dataset_key][k]['layers'] = layers
 
     with open(results_file, "w") as outfile:
         json.dump(results, outfile)
