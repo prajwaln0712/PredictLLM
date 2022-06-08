@@ -47,7 +47,7 @@ embeddings_file = './predictml/cached_embeddings.pkl'
 unseen_archs = ['resnet18', 'densenet161', 'efficientnet_b0', 'mobilenet_v2', 'mobilenet_v3_large',
                 'mobilenet_v3_small', 'regnet_x_16gf']
 unseen_archs = [] #makes no update to unseen arch splits
-ratios = range(20,21)
+ratios = range(2,3)
 ratios = [] #makes no update to different splitting ratios
 
 # exclude models that currently ghn can not preprocess
