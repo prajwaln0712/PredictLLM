@@ -1,0 +1,1131 @@
+{
+  "tailorml_val": {
+    "0": {
+      "model": "squeezenet1_0",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3908.6
+    },
+    "1": {
+      "model": "squeezenet1_0",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3976.54
+    },
+    "2": {
+      "model": "vgg16",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 11325.41
+    },
+    "3": {
+      "model": "mobilenet_v2",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3054.49
+    },
+    "4": {
+      "model": "mobilenet_v3_small",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2533.28
+    },
+    "5": {
+      "model": "vgg16",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5645.73
+    },
+    "6": {
+      "model": "squeezenet1_0",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1982.52
+    },
+    "7": {
+      "model": "efficientnet_b0",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4308.4
+    },
+    "8": {
+      "model": "efficientnet_b7",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 23737.57
+    },
+    "9": {
+      "model": "squeezenet1_0",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 994.91
+    },
+    "10": {
+      "model": "mobilenet_v2",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1525.19
+    },
+    "11": {
+      "model": "mobilenet_v3_small",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1266.64
+    },
+    "12": {
+      "model": "vgg16",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2809.79
+    },
+    "13": {
+      "model": "efficientnet_b0",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2180.9
+    },
+    "14": {
+      "model": "efficientnet_b7",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 11897.88
+    },
+    "15": {
+      "model": "squeezenet1_0",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 669.92
+    },
+    "16": {
+      "model": "mobilenet_v2",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1011.59
+    },
+    "17": {
+      "model": "mobilenet_v3_small",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 844.12
+    },
+    "18": {
+      "model": "vgg16",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1887.23
+    },
+    "19": {
+      "model": "efficientnet_b0",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1435.38
+    },
+    "20": {
+      "model": "efficientnet_b7",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 7934.51
+    },
+    "21": {
+      "model": "googlenet",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2500.52
+    },
+    "22": {
+      "model": "resnext50_32x4d",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4500.01
+    },
+    "23": {
+      "model": "regnet_y_400mf",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2503.96
+    },
+    "24": {
+      "model": "convnext_base",
+      "nodes": 4,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9355.92
+    },
+    "25": {
+      "model": "googlenet",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1249.81
+    },
+    "26": {
+      "model": "resnext50_32x4d",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2267.48
+    },
+    "27": {
+      "model": "regnet_y_400mf",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1259.01
+    },
+    "28": {
+      "model": "googlenet",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 831.78
+    },
+    "29": {
+      "model": "resnext50_32x4d",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1503.03
+    },
+    "30": {
+      "model": "regnet_y_400mf",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 837.87
+    },
+    "31": {
+      "model": "convnext_base",
+      "nodes": 8,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4666.89
+    },
+    "32": {
+      "model": "convnext_base",
+      "nodes": 12,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3148.36
+    },
+    "33": {
+      "model": "convnext_base",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3671.8
+    },
+    "34": {
+      "model": "googlenet",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 994.41
+    },
+    "35": {
+      "model": "resnext50_32x4d",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1801.1
+    },
+    "36": {
+      "model": "regnet_y_400mf",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1007.47
+    },
+    "37": {
+      "model": "squeezenet1_0",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 786.74
+    },
+    "38": {
+      "model": "mobilenet_v3_small",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1009.02
+    },
+    "39": {
+      "model": "mobilenet_v2",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1215.03
+    },
+    "40": {
+      "model": "vgg16",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2244.72
+    },
+    "41": {
+      "model": "efficientnet_b0",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1726.03
+    },
+    "42": {
+      "model": "efficientnet_b7",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 15985.02
+    },
+    "43": {
+      "model": "efficientnet_b7",
+      "nodes": 10,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9513.93
+    },
+    "44": {
+      "model": "squeezenet1_0",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1334.93
+    },
+    "45": {
+      "model": "mobilenet_v3_small",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1698.61
+    },
+    "46": {
+      "model": "mobilenet_v2",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2041.94
+    },
+    "47": {
+      "model": "vgg16",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3764.66
+    },
+    "48": {
+      "model": "efficientnet_b0",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2889.67
+    },
+    "49": {
+      "model": "googlenet",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1666.07
+    },
+    "50": {
+      "model": "resnext50_32x4d",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2996.69
+    },
+    "51": {
+      "model": "regnet_y_400mf",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1668.75
+    },
+    "52": {
+      "model": "convnext_base",
+      "nodes": 6,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6158.33
+    },
+    "53": {
+      "model": "mobilenet_v2",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6072.28
+    },
+    "54": {
+      "model": "mobilenet_v3_small",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5069.82
+    },
+    "55": {
+      "model": "efficientnet_b0",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 8658.8
+    },
+    "56": {
+      "model": "efficientnet_b7",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 47497.64
+    },
+    "57": {
+      "model": "googlenet",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4995.44
+    },
+    "58": {
+      "model": "resnext50_32x4d",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 9016.42
+    },
+    "59": {
+      "model": "regnet_y_400mf",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5001.95
+    },
+    "60": {
+      "model": "convnext_base",
+      "nodes": 2,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 18687.07
+    },
+    "61": {
+      "model": "squeezenet1_0",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 331.88
+    },
+    "62": {
+      "model": "squeezenet1_0",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 566.87
+    },
+    "63": {
+      "model": "squeezenet1_0",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 496.32
+    },
+    "64": {
+      "model": "squeezenet1_0",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 444.72
+    },
+    "65": {
+      "model": "squeezenet1_0",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 396.0
+    },
+    "66": {
+      "model": "squeezenet1_0",
+      "nodes": 22,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 362.44
+    },
+    "67": {
+      "model": "squeezenet1_0",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 330.56
+    },
+    "68": {
+      "model": "mobilenet_v2",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 864.24
+    },
+    "69": {
+      "model": "mobilenet_v2",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 759.04
+    },
+    "70": {
+      "model": "mobilenet_v2",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 677.98
+    },
+    "71": {
+      "model": "mobilenet_v2",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 606.81
+    },
+    "72": {
+      "model": "mobilenet_v2",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 508.61
+    },
+    "73": {
+      "model": "mobilenet_v3_small",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 724.51
+    },
+    "74": {
+      "model": "mobilenet_v3_small",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 640.53
+    },
+    "75": {
+      "model": "mobilenet_v3_small",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 566.31
+    },
+    "76": {
+      "model": "mobilenet_v3_small",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 509.31
+    },
+    "77": {
+      "model": "mobilenet_v3_small",
+      "nodes": 22,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 462.23
+    },
+    "78": {
+      "model": "mobilenet_v3_small",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 421.69
+    },
+    "79": {
+      "model": "vgg16",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1627.63
+    },
+    "80": {
+      "model": "vgg16",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1410.81
+    },
+    "81": {
+      "model": "vgg16",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1264.3
+    },
+    "82": {
+      "model": "vgg16",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1142.42
+    },
+    "83": {
+      "model": "vgg16",
+      "nodes": 22,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1036.45
+    },
+    "84": {
+      "model": "vgg16",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 941.01
+    },
+    "85": {
+      "model": "efficientnet_b0",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1231.08
+    },
+    "86": {
+      "model": "efficientnet_b0",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1077.7
+    },
+    "87": {
+      "model": "efficientnet_b0",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 961.09
+    },
+    "88": {
+      "model": "efficientnet_b0",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 874.51
+    },
+    "89": {
+      "model": "efficientnet_b0",
+      "nodes": 22,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 792.89
+    },
+    "90": {
+      "model": "efficientnet_b0",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 729.26
+    },
+    "91": {
+      "model": "googlenet",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 711.32
+    },
+    "92": {
+      "model": "googlenet",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 623.32
+    },
+    "93": {
+      "model": "googlenet",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 554.28
+    },
+    "94": {
+      "model": "googlenet",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 498.18
+    },
+    "95": {
+      "model": "googlenet",
+      "nodes": 22,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 462.87
+    },
+    "96": {
+      "model": "googlenet",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 418.95
+    },
+    "97": {
+      "model": "resnext50_32x4d",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1271.93
+    },
+    "98": {
+      "model": "resnext50_32x4d",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1131.88
+    },
+    "99": {
+      "model": "resnext50_32x4d",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 994.58
+    },
+    "100": {
+      "model": "resnext50_32x4d",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 900.69
+    },
+    "101": {
+      "model": "resnext50_32x4d",
+      "nodes": 22,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 827.26
+    },
+    "102": {
+      "model": "resnext50_32x4d",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 754.61
+    },
+    "103": {
+      "model": "regnet_y_400mf",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 719.59
+    },
+    "104": {
+      "model": "regnet_y_400mf",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 630.84
+    },
+    "105": {
+      "model": "regnet_y_400mf",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 560.95
+    },
+    "106": {
+      "model": "regnet_y_400mf",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 501.48
+    },
+    "107": {
+      "model": "regnet_y_400mf",
+      "nodes": 22,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 455.35
+    },
+    "108": {
+      "model": "regnet_y_400mf",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 422.53
+    },
+    "109": {
+      "model": "convnext_base",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2687.39
+    },
+    "110": {
+      "model": "convnext_base",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2366.65
+    },
+    "111": {
+      "model": "convnext_base",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 2106.06
+    },
+    "112": {
+      "model": "convnext_base",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1871.11
+    },
+    "113": {
+      "model": "convnext_base",
+      "nodes": 22,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1710.21
+    },
+    "114": {
+      "model": "convnext_base",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1569.52
+    },
+    "115": {
+      "model": "efficientnet_b7",
+      "nodes": 14,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 6799.36
+    },
+    "116": {
+      "model": "efficientnet_b7",
+      "nodes": 16,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5934.99
+    },
+    "117": {
+      "model": "efficientnet_b7",
+      "nodes": 18,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 5260.11
+    },
+    "118": {
+      "model": "efficientnet_b7",
+      "nodes": 20,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4826.21
+    },
+    "119": {
+      "model": "efficientnet_b7",
+      "nodes": 22,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 4336.24
+    },
+    "120": {
+      "model": "efficientnet_b7",
+      "nodes": 24,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3892.37
+    },
+    "121": {
+      "model": "squeezenet1_0",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 380.56
+    },
+    "122": {
+      "model": "squeezenet1_0",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 287.31
+    },
+    "123": {
+      "model": "squeezenet1_0",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 269.45
+    },
+    "124": {
+      "model": "squeezenet1_0",
+      "nodes": 32,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 255.03
+    },
+    "125": {
+      "model": "mobilenet_v2",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 472.66
+    },
+    "126": {
+      "model": "mobilenet_v2",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 438.47
+    },
+    "127": {
+      "model": "mobilenet_v2",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 410.93
+    },
+    "128": {
+      "model": "mobilenet_v2",
+      "nodes": 32,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 391.16
+    },
+    "129": {
+      "model": "mobilenet_v3_small",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 390.82
+    },
+    "130": {
+      "model": "mobilenet_v3_small",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 364.38
+    },
+    "131": {
+      "model": "mobilenet_v3_small",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 340.32
+    },
+    "132": {
+      "model": "mobilenet_v3_small",
+      "nodes": 32,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 320.51
+    },
+    "133": {
+      "model": "vgg16",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 887.01
+    },
+    "134": {
+      "model": "vgg16",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 854.05
+    },
+    "135": {
+      "model": "vgg16",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 812.6
+    },
+    "136": {
+      "model": "vgg16",
+      "nodes": 32,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 726.39
+    },
+    "137": {
+      "model": "efficientnet_b0",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 676.29
+    },
+    "138": {
+      "model": "efficientnet_b0",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 623.87
+    },
+    "139": {
+      "model": "efficientnet_b0",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 599.37
+    },
+    "140": {
+      "model": "efficientnet_b0",
+      "nodes": 32,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 561.46
+    },
+    "141": {
+      "model": "googlenet",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 395.01
+    },
+    "142": {
+      "model": "googlenet",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 367.23
+    },
+    "143": {
+      "model": "googlenet",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 344.82
+    },
+    "144": {
+      "model": "googlenet",
+      "nodes": 32,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 324.71
+    },
+    "145": {
+      "model": "resnext50_32x4d",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 713.64
+    },
+    "146": {
+      "model": "resnext50_32x4d",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 662.57
+    },
+    "147": {
+      "model": "resnext50_32x4d",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 619.92
+    },
+    "148": {
+      "model": "resnext50_32x4d",
+      "nodes": 32,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 575.92
+    },
+    "149": {
+      "model": "regnet_y_400mf",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 393.29
+    },
+    "150": {
+      "model": "regnet_y_400mf",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 364.95
+    },
+    "151": {
+      "model": "regnet_y_400mf",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 339.71
+    },
+    "152": {
+      "model": "regnet_y_400mf",
+      "nodes": 32,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 317.61
+    },
+    "153": {
+      "model": "convnext_base",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1478.06
+    },
+    "154": {
+      "model": "convnext_base",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1356.23
+    },
+    "155": {
+      "model": "convnext_base",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1291.19
+    },
+    "156": {
+      "model": "convnext_base",
+      "nodes": 32,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 1186.71
+    },
+    "157": {
+      "model": "efficientnet_b7",
+      "nodes": 26,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3682.82
+    },
+    "158": {
+      "model": "efficientnet_b7",
+      "nodes": 28,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3483.09
+    },
+    "159": {
+      "model": "efficientnet_b7",
+      "nodes": 30,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3254.36
+    },
+    "160": {
+      "model": "efficientnet_b7",
+      "nodes": 32,
+      "mflop_per_node": 20764,
+      "gbram_per_node": 256,
+      "time": 3035.7
+    }
+  }
+}

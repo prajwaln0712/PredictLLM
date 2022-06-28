@@ -5,7 +5,8 @@ from ppuda.ghn.nn import GHN2
 import torchvision
 import torch
 
-dataset = "cifar10"
+# dataset = "cifar10"
+dataset = "imagenet"
 num_classes = 10
 ghn = GHN2(dataset)
 results_file = f'results_{dataset}.json'

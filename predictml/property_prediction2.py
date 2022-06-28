@@ -38,12 +38,14 @@ import copy
 # dataset = sys.argv[1]  # cifar10, imagenet
 # ckpt = sys.argv[2]          # GHN checkpoint path
 # unseen_arch = None
-dataset = 'cifar10'
+# dataset = 'cifar10'
+dataset = 'imagenet'
+
 json_file = f'./predictml/results_{dataset}.json'
 ckpt = f'./checkpoints/ghn2_{dataset}.pt'
 ghn_device = 'cpu'  # little benefit of cuda in this experiment
 is_imagenet = dataset == 'imagenet'
-embeddings_file = './predictml/cached_embeddings.pkl'
+embeddings_file = f'./predictml/cached_embeddings_{dataset}.pkl'
 unseen_archs = ['resnet18', 'densenet161', 'efficientnet_b0', 'mobilenet_v2', 'mobilenet_v3_large',
                 'mobilenet_v3_small', 'regnet_x_16gf']
 unseen_archs = [] #makes no update to unseen arch splits
@@ -89,7 +91,7 @@ def main():
 
 
 def get_embeddings(archs=["resnet18"], cached_embeddings={}):
-    num_classes = 10
+    num_classes = 10 if dataset == 'cifar10' else 1000
     ghn = GHN2(dataset)
     x = []
     times = []
