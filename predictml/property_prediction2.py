@@ -54,6 +54,8 @@ ratios = [] #makes no update to different splitting ratios
 
 # exclude models that currently ghn can not preprocess
 blacklisted_models = ['convnext_tiny', 'convnext_small', 'convnext_base', 'convnext_large']
+# whitelisted_models = ['mobilenet_v2']
+whitelisted_models = ['densenet161', 'efficientnet_b0', 'googlenet', 'mobilenet_v2', 'resnet18', 'resnext50_32x4d', 'shufflenet_v2_x1_0', 'squeezenet', 'vgg16', 'wide_resnet50_2']
 
 grid_search_params = {
         'kernel': ['rbf'],
@@ -64,9 +66,12 @@ grid_search_params = {
 
 
 def main():
+    # tic = time()
+
     original_results, results = load_json_file()
     cached_embeddings = load_cached_embeddings()
     remove_blacklisted_archs(results)
+    select_whitelisted_archs(results)
 
     # previously seen archs
     ids, y_test, y_train = generate_splits_with_ratio_and_prefix(results, ratio=4, prefix='', test_entries=[12,24,36])
@@ -74,20 +79,21 @@ def main():
     train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, verbose=False)
 
     # different splitting ratios
-    for ratio in ratios:
-        ids, y_test, y_train = generate_splits_with_ratio_and_prefix(results, ratio=ratio, prefix=str(ratio), test_entries=[])
-        x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results, str(ratio)+'-train', str(ratio)+'-test')
-        train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, str(ratio)+'-test', verbose=False)
+    # for ratio in ratios:
+    #     ids, y_test, y_train = generate_splits_with_ratio_and_prefix(results, ratio=ratio, prefix=str(ratio), test_entries=[])
+    #     x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results, str(ratio)+'-train', str(ratio)+'-test')
+    #     train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, str(ratio)+'-test', verbose=False)
 
     # unseen archs
-    for j, unseen_arch in enumerate(unseen_archs):
-        ids, y_test, y_train = generate_unseen_splits(results, unseen_arch)
-        x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results, unseen_arch+'-train', unseen_arch+'-test')
-        train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, unseen_arch+'-test', verbose=False)
+    # for j, unseen_arch in enumerate(unseen_archs):
+    #     ids, y_test, y_train = generate_unseen_splits(results, unseen_arch)
+    #     x_test_names, x_test_archs, x_test_envs, x_tests, x_trains = generate_features(cached_embeddings, results, unseen_arch+'-train', unseen_arch+'-test')
+    #     train_models(ids, results, x_test_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, unseen_arch+'-test', verbose=False)
 
     # save predictions to the file
-    update_json_file(original_results, results)
+    # update_json_file(original_results, results)
     print('\ndone')
+    # print(f'{whitelisted_models[0]}: {(time() - tic):.2f}')
 
 
 def get_embeddings(archs=["resnet18"], cached_embeddings={}):
@@ -155,6 +161,10 @@ def remove_blacklisted_archs(results):
     results[dataset] = {key: val for key, val in results[dataset].items() if val['model'] not in blacklisted_models}
 
 
+def select_whitelisted_archs(results):
+    results[dataset] = {key: val for key, val in results[dataset].items() if val['model'] in whitelisted_models}
+
+
 def train_models(ids, results, x_names, x_test_archs, x_test_envs, x_tests, x_trains, y_test, y_train, test_key='test', verbose=True):
     for i, (x_train, x_test) in enumerate(zip(x_trains, x_tests)):
         models = []
@@ -171,32 +181,33 @@ def train_models(ids, results, x_names, x_test_archs, x_test_envs, x_tests, x_tr
         clf = GridSearchCV(SVR(), grid_search_params, cv=5, n_jobs=4)
         clf.fit(x_train[ind_rand], y_train[ind_rand])
 
-        models.append(SVR(**clf.best_params_).fit(x_train, y_train))
-        models.append(LinearRegression().fit(x_train, y_train))
-        models.append(SVR().fit(x_train, y_train))
+        # models.append(SVR(**clf.best_params_).fit(x_train, y_train))
+        # models.append(LinearRegression().fit(x_train, y_train))
+        # models.append(SVR().fit(x_train, y_train))
         models.append(
             Pipeline([('poly', PolynomialFeatures(degree=2)), ('linear', LinearRegression(fit_intercept=False))]))
-        models.append(MLPRegressor(hidden_layer_sizes=(5,)))
+        # models.append(MLPRegressor(hidden_layer_sizes=(5,)))
         # prefix = "unseen-"+unseen_arch if unseen_arch != None else x_names[i]
         prefix = x_names[i]
 
         for i, model in enumerate(models):
             model = model.fit(x_train, y_train)
             # print(model.named_steps['linear'].coef_)
-            # y_pred = model.predict(x_test)
+            y_pred = model.predict(x_test)
             y_pred = []
             times = []
             for j, (x, y) in enumerate(zip(x_test, y_test)):
                 tic = time()
                 pred = model.predict(x.reshape(1, -1))
-                y_pred.append(pred)
                 times.append(time() - tic)
-                results[test_key][ids[j]][prefix + model_names[i]] = f'{pred[0]:.2f}'
+                y_pred.append(pred)
+                # results[test_key][ids[j]][prefix + model_names[i]] = f'{pred[0]:.2f}'
             y_pred = np.array(y_pred).flatten()
-            # print(f'{prefix + model_names[i]} prediction time, mean: {np.mean(times):.2f}s, std: {np.std(times):.2f}s')
+            print(f'{prefix + model_names[i]} prediction time, mean: {np.mean(times):.4f}s, std: {np.std(times):.4f}s')
+            print(f'{times} {len(times)}')
 
             # score = kendalltau(y_test, y_pred)[0]  # rank correlation between prediction and test
-            # score = mean_squared_error(y_test, y_pred)
+            score = mean_squared_error(y_test, y_pred)
             sk_mae = mean_absolute_error(y_test, y_pred)
             ae = np.abs(np.array(y_test) - np.array(y_pred))
             mae = np.mean(ae)
