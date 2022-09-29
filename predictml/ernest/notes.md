@@ -1,3 +1,62 @@
+# data generation timings
+
+arch: vgg16, time: 11325.41, n_servers: 2
+arch: mobilenet_v2, time: 3054.49, n_servers: 4
+arch: vgg16, time: 5645.73, n_servers: 4
+arch: efficientnet_b0, time: 4308.4, n_servers: 4
+arch: mobilenet_v2, time: 1525.19, n_servers: 8
+arch: efficientnet_b0, time: 2180.9, n_servers: 8
+arch: googlenet, time: 2500.52, n_servers: 4
+arch: resnext50_32x4d, time: 4500.01, n_servers: 4
+arch: resnext50_32x4d, time: 2267.48, n_servers: 8
+arch: googlenet, time: 994.41, n_servers: 10
+arch: resnext50_32x4d, time: 1801.1, n_servers: 10
+arch: mobilenet_v2, time: 1215.03, n_servers: 10
+arch: efficientnet_b0, time: 1726.03, n_servers: 10
+arch: mobilenet_v2, time: 2041.94, n_servers: 6
+arch: vgg16, time: 3764.66, n_servers: 6
+arch: googlenet, time: 1666.07, n_servers: 6
+arch: resnext50_32x4d, time: 2996.69, n_servers: 6
+arch: efficientnet_b0, time: 8658.8, n_servers: 2
+arch: resnext50_32x4d, time: 9016.42, n_servers: 2
+arch: mobilenet_v2, time: 864.24, n_servers: 14
+arch: mobilenet_v2, time: 759.04, n_servers: 16
+arch: mobilenet_v2, time: 606.81, n_servers: 20
+arch: vgg16, time: 1627.63, n_servers: 14
+arch: vgg16, time: 1410.81, n_servers: 16
+arch: vgg16, time: 1264.3, n_servers: 18
+arch: vgg16, time: 1036.45, n_servers: 22
+arch: efficientnet_b0, time: 1231.08, n_servers: 14
+arch: efficientnet_b0, time: 961.09, n_servers: 18
+arch: efficientnet_b0, time: 874.51, n_servers: 20
+arch: efficientnet_b0, time: 792.89, n_servers: 22
+arch: googlenet, time: 711.32, n_servers: 14
+arch: googlenet, time: 623.32, n_servers: 16
+arch: googlenet, time: 554.28, n_servers: 18
+arch: googlenet, time: 462.87, n_servers: 22
+arch: resnext50_32x4d, time: 1271.93, n_servers: 14
+arch: resnext50_32x4d, time: 994.58, n_servers: 18
+arch: resnext50_32x4d, time: 900.69, n_servers: 20
+arch: resnext50_32x4d, time: 827.26, n_servers: 22
+arch: mobilenet_v2, time: 472.66, n_servers: 26
+arch: mobilenet_v2, time: 438.47, n_servers: 28
+arch: mobilenet_v2, time: 410.93, n_servers: 30
+arch: vgg16, time: 887.01, n_servers: 26
+arch: vgg16, time: 854.05, n_servers: 28
+arch: vgg16, time: 812.6, n_servers: 30
+arch: efficientnet_b0, time: 676.29, n_servers: 26
+arch: efficientnet_b0, time: 623.87, n_servers: 28
+arch: efficientnet_b0, time: 599.37, n_servers: 30
+arch: googlenet, time: 395.01, n_servers: 26
+arch: googlenet, time: 367.23, n_servers: 28
+arch: googlenet, time: 344.82, n_servers: 30
+arch: resnext50_32x4d, time: 713.64, n_servers: 26
+arch: resnext50_32x4d, time: 662.57, n_servers: 28
+arch: resnext50_32x4d, time: 619.92, n_servers: 30
+
+
+
+
 # ernest timings  (training only, training+testing)
 
 ## densenet161

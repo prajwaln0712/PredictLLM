@@ -69,6 +69,17 @@ def main():
     # tic = time()
 
     original_results, results = load_json_file()
+
+    for k, experiment in results['train'].items():
+        arch = experiment['model']
+        time = experiment['time']
+        nodes = experiment['nodes']
+        if arch in whitelisted_models:
+            print(f'arch: {arch}, time: {time}, n_servers: {nodes}')
+
+    print('hey')
+    return 0
+
     cached_embeddings = load_cached_embeddings()
     remove_blacklisted_archs(results)
     select_whitelisted_archs(results)
