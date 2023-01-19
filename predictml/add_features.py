@@ -5,11 +5,14 @@ from ppuda.ghn.nn import GHN2
 import torchvision
 import torch
 
-# dataset = "cifar10"
-dataset = "imagenet"
+dataset = "cifar10"
+# dataset = "imagenet"
+# dataset = "cifar10_gpu"
+# gpu = ''
+gpu = '_gpu'
 num_classes = 10
 ghn = GHN2(dataset)
-results_file = f'results_{dataset}.json'
+results_file = f'results_{dataset}{gpu}.json'
 results = {}
 
 def get_children(model: torch.nn.Module):
